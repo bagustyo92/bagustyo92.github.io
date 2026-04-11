@@ -1,0 +1,14 @@
+# Editor and IDE folders
+.claude/
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.log
+*~

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bagus Prasetyo — Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d14;
+      --bg2: #13131f;
+      --bg3: #1a1a2e;
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --accent3: #38bdf8;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: rgba(255,255,255,0.07);
+      --card: rgba(255,255,255,0.04);
+      --card-hover: rgba(255,255,255,0.08);
+      --gradient: linear-gradient(135deg, var(--accent), var(--accent2));
+      --radius: 14px;
+      --nav-h: 64px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(24px, 5vw);
+      background: rgba(13,13,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-weight: 700; font-size: 1.1rem;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s; position: relative; padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px;
+      background: var(--gradient); border-radius: 2px;
+      transform: scaleX(0); transition: transform 0.25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    /* Hamburger */
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-toggle span {
+      display: block; width: 22px; height: 2px; background: var(--text);
+      margin: 5px 0; transition: all 0.3s;
+    }
+
+    @media (max-width: 640px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        background: var(--bg2); flex-direction: column; gap: 0; padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li a { display: block; padding: 12px 24px; }
+    }
+
+    /* ── Sections ── */
+    section { padding: 100px max(24px, 5vw); max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800;
+      color: var(--text); margin-bottom: 48px; line-height: 1.2;
+    }
+    .section-title span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+      padding-top: calc(var(--nav-h) + 40px); position: relative; overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-blob-1 { width: 500px; height: 500px; background: var(--accent); top: -100px; right: -100px; }
+    .hero-blob-2 { width: 350px; height: 350px; background: var(--accent3); bottom: 50px; left: -100px; animation-delay: -4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 0.8rem; color: var(--accent2); font-weight: 600;
+      margin-bottom: 24px; width: fit-content;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+    .hero-tag::before { content: ''; width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 8px #4ade80; }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 900; line-height: 1.05;
+      color: var(--text); margin-bottom: 16px;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero-name .grad { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .hero-headline {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--text-muted); font-weight: 400;
+      max-width: 600px; margin-bottom: 40px;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.6s 0.35s forwards;
+    }
+
+    .hero-cta {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.6s 0.5s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--gradient); color: #fff;
+      box-shadow: 0 4px 24px rgba(108,99,255,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(108,99,255,0.5); }
+    .btn-secondary {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--card-hover); transform: translateY(-2px); }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── About ── */
+    #about { padding-top: 80px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; line-height: 1.8; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; text-align: center; transition: all 0.25s;
+    }
+    .stat-card:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-3px); }
+    .stat-num { font-size: 2.2rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Experience ── */
+    #experience { background: linear-gradient(to bottom, transparent, var(--bg2) 10%, var(--bg2) 90%, transparent); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+      width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+      border-radius: 2px;
+    }
+    .exp-item {
+      position: relative; margin-bottom: 48px;
+      opacity: 0; transform: translateX(-20px);
+      transition: all 0.5s ease;
+    }
+    .exp-item.visible { opacity: 1; transform: translateX(0); }
+    .exp-item::before {
+      content: ''; position: absolute; left: -38px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gradient); box-shadow: 0 0 12px rgba(108,99,255,0.6);
+    }
+    .exp-header { margin-bottom: 12px; }
+    .exp-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .exp-company { font-size: 0.95rem; color: var(--accent2); font-weight: 600; margin-top: 2px; }
+    .exp-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+    .exp-date, .exp-loc {
+      font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 5px;
+    }
+    .exp-body { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
+    .exp-body ul { padding-left: 18px; margin-top: 8px; }
+    .exp-body li { margin-bottom: 6px; }
+
+    /* ── Skills ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; transition: all 0.25s;
+      opacity: 0; transform: translateY(20px);
+    }
+    .skill-card.visible { opacity: 1; transform: translateY(0); }
+    .skill-card:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-4px); }
+    .skill-category { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .skill-card-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: rgba(108,99,255,0.12); color: var(--accent2);
+      border: 1px solid rgba(108,99,255,0.25); border-radius: 6px;
+      padding: 4px 10px; font-size: 0.8rem; font-weight: 500;
+    }
+
+    /* ── Projects ── */
+    #projects { background: linear-gradient(to bottom, transparent, var(--bg3) 10%, var(--bg3) 90%, transparent); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; gap: 16px;
+      transition: all 0.25s; cursor: default;
+      opacity: 0; transform: translateY(20px);
+    }
+    .project-card.visible { opacity: 1; transform: translateY(0); }
+    .project-card:hover { background: var(--card-hover); border-color: var(--accent2); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    .project-icon { font-size: 2rem; }
+    .project-name { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .project-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; flex: 1; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tech-chip {
+      background: rgba(56,189,248,0.1); color: var(--accent3);
+      border: 1px solid rgba(56,189,248,0.2); border-radius: 6px;
+      padding: 3px 10px; font-size: 0.78rem; font-weight: 500;
+    }
+    .project-links { display: flex; gap: 12px; }
+    .project-link {
+      font-size: 0.82rem; font-weight: 600; color: var(--accent2);
+      text-decoration: none; display: flex; align-items: center; gap: 5px;
+      transition: color 0.2s;
+    }
+    .project-link:hover { color: var(--text); }
+
+    /* ── Contact ── */
+    #contact { text-align: center; }
+    .contact-desc { color: var(--text-muted); font-size: 1.05rem; max-width: 480px; margin: -32px auto 40px; line-height: 1.7; }
+    .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 24px; text-decoration: none; color: var(--text);
+      font-weight: 600; font-size: 0.9rem; transition: all 0.25s;
+    }
+    .contact-link:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-3px); }
+    .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center; padding: 32px; color: var(--text-muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Reveal animation via IntersectionObserver ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">BP</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+
+  <div class="hero-tag" id="heroTag">Available for opportunities</div>
+  <h1 class="hero-name">Hi, I'm <span class="grad" id="heroName">Bagus Prasetyo</span></h1>
+  <p class="hero-headline" id="heroHeadline">Loading…</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#contact">Get in touch</a>
+    <a class="btn btn-secondary" href="#experience">View my work ↓</a>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <p class="section-label">Who I am</p>
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="about-grid">
+    <div class="about-text reveal" id="aboutText"></div>
+    <div class="stats-grid" id="statsGrid"></div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <p class="section-label">Career</p>
+  <h2 class="section-title">Work <span>Experience</span></h2>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <p class="section-label">Toolkit</p>
+  <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-title">Featured <span>Projects</span></h2>
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <p class="section-label">Say hello</p>
+  <h2 class="section-title">Get In <span>Touch</span></h2>
+  <p class="contact-desc" id="contactDesc"></p>
+  <div class="contact-links" id="contactLinks"></div>
+</section>
+
+<footer>
+  <p id="footerText"></p>
+</footer>
+
+<script>
+// ════════════════════════════════════════════════
+//  ✏️  EDIT YOUR CONTENT HERE — nothing else needs changing
+// ════════════════════════════════════════════════
+const DATA = {
+  name: "Bagus Prasetyo",
+  headline: "Go Backend Engineer with IoT roots — scaling systems across supply chain logistics, HR, and e-commerce at Indonesia's top tech companies.",
+  available: true,
+
+  about: [
+    "I'm a backend engineer specializing in Go, with an unconventional background in IoT and embedded systems. Over 7+ years I've shipped production systems at Shopee, TaniHub, Blue Bird Group, and Bukalapak — from 3PL logistics integrations handling millions of shipments to smart cashless vending machines powered by RFID.",
+    "I care deeply about system reliability, clean architecture, and developer experience. Whether it's designing RBAC auth systems, migrating legacy services to microservices, or integrating third-party payment providers, I focus on solutions that are robust, observable, and built to last.",
+    "I hold a Bachelor's in Computer Engineering from Universitas Brawijaya (2014–2018) and am GCP-certified with hands-on experience in Kubernetes. Currently open to new backend opportunities."
+  ],
+
+  stats: [
+    { num: "7+",  label: "Years Experience" },
+    { num: "7",   label: "Companies" },
+    { num: "15+", label: "Technologies" },
+    { num: "∞",   label: "Cups of Coffee" }
+  ],
+
+  experience: [
+    {
+      title: "Back End Developer",
+      company: "Shopee",
+      dates: "July 2022 – April 2025",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Led cross-border shipping integrations and managed seamless handovers from the Shenzhen to Indonesia supply chain team, optimizing 3PL logistics services.",
+        "Onboarded new logistics partners and improved system scalability; developed and maintained backend services with robust monitoring and on-duty debugging.",
+        "Mentored new team members for smooth onboarding and knowledge transfer.",
+        "Tech Stack: Go, Python (Django, Celery), Kafka, Docker, GORM, Redis, Grafana, gRPC, REST, JWT"
+      ]
+    },
+    {
+      title: "Back End Developer",
+      company: "TaniHub",
+      dates: "November 2021 – July 2022",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Worked on Customer Facing & B2B platforms — optimized backend services and improved system reliability across the Tanihub marketplace.",
+        "Led migration of legacy services to Go for better scalability; improved unit test coverage and implemented data sync processes for consistency.",
+        "Integrated order management with WMS and introduced event-driven architecture using RabbitMQ to enhance efficiency.",
+        "Tech Stack: Go, Node.js, NoSQL, MySQL, Redis, RabbitMQ, Docker, Kubernetes, GCP, Jenkins"
+      ]
+    },
+    {
+      title: "Back End Developer — Technical Lead, HR Squad",
+      company: "Blue Bird Group",
+      dates: "February 2021 – November 2021",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Led a cross-functional team building scalable HR solutions, reporting directly to the General Manager and Engineering Manager.",
+        "Delivered online driver recruitment, assessment systems, employee management, digital absence tracking, and SAP integration.",
+        "Designed a custom RBAC system for secure access control; maintained 80%+ unit test coverage for high code quality.",
+        "Tech Stack: Go, Docker, gRPC, REST, Redis, PostgreSQL, Google Pub/Sub, Kubernetes, Jenkins, SAP"
+      ]
+    },
+    {
+      title: "Back End Developer",
+      company: "PT Nusantara Sukses Teknologi (Nusatek.id)",
+      dates: "January 2020 – February 2021",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Built a new payment service integrating multiple providers: Nicepay, LinkAja, and DANA.",
+        "Launched a PPOB virtual product service for top-ups and bill payments via the Ayopop API.",
+        "Created a JWT-based RBAC authentication service; designed a facility reservation system with booking, payments, and dashboards.",
+        "Tech Stack: Go, GORM, MySQL, NoSQL, Echo Go, Firebase"
+      ]
+    },
+    {
+      title: "Embedded Engineer",
+      company: "Bukalapak",
+      dates: "June 2018 – September 2019",
+      location: "Greater Jakarta Area, Indonesia",
+      bullets: [
+        "Led O2O Technology Innovation to expand Bukalapak's user base, enhancing the experience for Mitra Bukalapak partners.",
+        "Developed BukaKiosk — a self-service retail solution for offices with QR payment integration.",
+        "Built an interactive Smart LED Display for real-time messaging at kiosks using ESP32 and MQTT.",
+        "Tech Stack: C, ESP32, QR payment, LCD UI, WiFi, MQTT, LED matrix"
+      ]
+    },
+    {
+      title: "Embedded System Engineer",
+      company: "PT. Delameta Bilano",
+      dates: "April 2018 – June 2018",
+      location: "Greater Jakarta Area, Indonesia",
+      bullets: [
+        "Modernized the Kain Wangi laundry payment system from cash to cashless using e-money and member cards.",
+        "Designed a smart queue system and integrated RFID/NFC for seamless transactions; built a Qt-based GUI for navigation and digital receipts.",
+        "Tech Stack: C#, Qt, MySQL, Python"
+      ]
+    },
+    {
+      title: "Information Technology Intern",
+      company: "PT WIKA Gedung Tbk",
+      dates: "July 2017 – October 2017",
+      location: "Greater Jakarta Area, Indonesia",
+      bullets: [
+        "Built the WG Dashboard Android app providing employees with real-time insights and data-driven decision-making.",
+        "Integrated a commenting system for team discussions and Firebase push notifications for real-time updates.",
+        "Tech Stack: Java (Android), Node.js, MySQL, Firebase"
+      ]
+    }
+  ],
+
+  skills: [
+    {
+      category: "Backend",
+      title: "Server-Side Development",
+      tags: ["Go", "Python", "Java", "Node.js", "Django", "Echo Go", "GORM"]
+    },
+    {
+      category: "Database",
+      title: "Data Storage",
+      tags: ["MySQL", "PostgreSQL", "Redis", "MongoDB / NoSQL", "Firebase"]
+    },
+    {
+      category: "Infrastructure",
+      title: "Cloud & DevOps",
+      tags: ["Docker", "Kubernetes", "GCP", "Jenkins", "Grafana", "Google Pub/Sub"]
+    },
+    {
+      category: "Messaging & APIs",
+      title: "Event-Driven & Protocols",
+      tags: ["Kafka", "RabbitMQ", "gRPC", "REST", "MQTT", "JWT"]
+    },
+    {
+      category: "Embedded / IoT",
+      title: "Hardware & Firmware",
+      tags: ["C", "C++", "C#", "ESP32", "Arduino", "Qt", "RFID/NFC"]
+    },
+    {
+      category: "Architecture",
+      title: "System Design",
+      tags: ["Microservices", "RBAC", "Event-Driven", "3PL Integration", "SAP Integration"]
+    }
+  ],
+
+  projects: [
+    {
+      icon: "🛒",
+      name: "Kain Wangi Cashier GUI",
+      desc: "Qt/C++ POS application for a laundry franchise chain, featuring TCP socket connectivity for networked multi-machine operation, cashless payments via RFID/NFC, and a smart queue management system.",
+      tech: ["C++", "Qt", "TCP Sockets", "RFID/NFC"],
+      live: "",
+      repo: "https://github.com/bagustyo92/QT_Project"
+    },
+    {
+      icon: "📱",
+      name: "WG Dashboard Android App",
+      desc: "Android dashboard app for PT WIKA Gedung employees — delivers real-time business insights, a team commenting system, and Firebase push notifications for informed decision-making.",
+      tech: ["Java", "Android", "Node.js", "Firebase", "MySQL"],
+      live: "",
+      repo: "https://github.com/bagustyo92/WGDashboard"
+    },
+    {
+      icon: "🅿️",
+      name: "Parking Lot System (Go)",
+      desc: "Clean-architecture parking lot simulation in Go — a take-home coding challenge demonstrating idiomatic Go, OOP principles, slot allocation algorithms, and thorough test coverage.",
+      tech: ["Go", "Clean Architecture", "TDD"],
+      live: "",
+      repo: "https://github.com/bagustyo92/gojek-parking-lot"
+    },
+    {
+      icon: "🧠",
+      name: "Learn Deep Learning",
+      desc: "From-scratch Python implementations of gradient descent, linear regression, and neural network fundamentals using NumPy — a personal deep dive into the math behind ML.",
+      tech: ["Python", "NumPy", "Deep Learning"],
+      live: "",
+      repo: "https://github.com/bagustyo92/LearnDeepLearning"
+    },
+    {
+      icon: "🤖",
+      name: "Davraz Playpoint Telegram Bot",
+      desc: "Serverless Telegram bot built with Google Apps Script that automates playpoint tracking and sends notifications — lightweight, event-driven automation without a dedicated server.",
+      tech: ["JavaScript", "Google Apps Script", "Telegram API"],
+      live: "",
+      repo: "https://github.com/bagustyo92/davraz-playpoint-telegram-bot"
+    },
+    {
+      icon: "⚡",
+      name: "Arduino IoT Projects",
+      desc: "A collection of Arduino/ESP32-based IoT experiments including sensor networks, actuator control, and MQTT-based message brokering — the roots of my embedded systems career.",
+      tech: ["C++", "Arduino", "ESP32", "MQTT"],
+      live: "",
+      repo: "https://github.com/bagustyo92/ArduinoProject"
+    }
+  ],
+
+  contact: {
+    desc: "Open to interesting conversations, collaborations, and new backend opportunities. My inbox is always open.",
+    email: "bagustyo92@gmail.com",
+    linkedin: "https://www.linkedin.com/in/bagus-prasetyo-697476131/",
+    github: "https://github.com/bagustyo92"
+  }
+};
+// ════════════════════════════════════════════════
+//  END OF EDITABLE CONTENT
+// ════════════════════════════════════════════════
+
+
+// ── Render helpers ────────────────────────────
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === 'class') node.className = v;
+    else if (k === 'html') node.innerHTML = v;
+    else node.setAttribute(k, v);
+  });
+  children.flat().forEach(c => c && node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return node;
+}
+
+// ── Populate page ─────────────────────────────
+document.querySelector('#heroHeadline').textContent = DATA.headline;
+if (!DATA.available) document.querySelector('#heroTag').style.display = 'none';
+
+// About text
+const aboutDiv = document.getElementById('aboutText');
+DATA.about.forEach(p => {
+  const para = el('p', {}, p);
+  if (p.startsWith('TODO')) para.style.cssText = 'background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.4);border-radius:8px;padding:12px 16px;color:#fb923c;';
+  aboutDiv.appendChild(para);
+});
+
+// Stats
+const statsDiv = document.getElementById('statsGrid');
+DATA.stats.forEach(s => {
+  statsDiv.appendChild(el('div', {class: 'stat-card reveal'},
+    el('div', {class: 'stat-num'}, s.num),
+    el('div', {class: 'stat-label'}, s.label)
+  ));
+});
+
+// Experience
+const timeline = document.getElementById('timeline');
+DATA.experience.forEach(exp => {
+  const bullets = el('ul', {});
+  exp.bullets.forEach(b => {
+    const li = el('li', {}, b);
+    if (b.startsWith('TODO')) li.style.cssText = 'color:#fb923c;background:rgba(251,146,60,0.1);border-radius:4px;padding:2px 6px;list-style:none;';
+    bullets.appendChild(li);
+  });
+
+  const item = el('div', {class: 'exp-item'},
+    el('div', {class: 'exp-header'},
+      el('div', {class: 'exp-title'}, todoStyle(exp.title)),
+      el('div', {class: 'exp-company'}, todoStyle(exp.company)),
+      el('div', {class: 'exp-meta'},
+        el('span', {class: 'exp-date'}, '📅 ' + exp.dates),
+        exp.location ? el('span', {class: 'exp-loc'}, '📍 ' + exp.location) : null
+      )
+    ),
+    el('div', {class: 'exp-body'}, bullets)
+  );
+  timeline.appendChild(item);
+});
+
+// Skills
+const skillsGrid = document.getElementById('skillsGrid');
+DATA.skills.forEach((sk, i) => {
+  const tags = el('div', {class: 'skill-tags'});
+  sk.tags.forEach(t => {
+    const chip = el('span', {class: 'skill-tag'}, t);
+    if (t.startsWith('TODO')) chip.style.cssText = 'background:rgba(251,146,60,0.15);color:#fb923c;border-color:rgba(251,146,60,0.4);';
+    tags.appendChild(chip);
+  });
+  const card = el('div', {class: 'skill-card'},
+    el('div', {class: 'skill-category'}, sk.category),
+    el('div', {class: 'skill-card-title'}, sk.title),
+    tags
+  );
+  card.style.transitionDelay = `${i * 0.07}s`;
+  skillsGrid.appendChild(card);
+});
+
+// Projects
+const projectsGrid = document.getElementById('projectsGrid');
+DATA.projects.forEach((p, i) => {
+  const tech = el('div', {class: 'project-tech'});
+  p.tech.forEach(t => {
+    const chip = el('span', {class: 'tech-chip'}, t);
+    if (t.startsWith('TODO')) chip.style.cssText = 'background:rgba(251,146,60,0.1);color:#fb923c;border-color:rgba(251,146,60,0.3);';
+    tech.appendChild(chip);
+  });
+  const links = el('div', {class: 'project-links'});
+  if (p.live) links.appendChild(el('a', {class: 'project-link', href: p.live, target: '_blank'}, '↗ Live'));
+  if (p.repo) links.appendChild(el('a', {class: 'project-link', href: p.repo, target: '_blank'}, '⌥ Repo'));
+
+  const nameEl = todoStyle(p.name);
+  const descEl = el('p', {class: 'project-desc'}, p.desc);
+  if (p.desc.startsWith('TODO')) descEl.style.cssText = 'color:#fb923c;';
+
+  const card = el('div', {class: 'project-card'},
+    el('div', {class: 'project-icon'}, p.icon),
+    el('div', {class: 'project-name'}, nameEl),
+    descEl,
+    tech,
+    links.children.length ? links : null
+  );
+  card.style.transitionDelay = `${i * 0.1}s`;
+  projectsGrid.appendChild(card);
+});
+
+// Contact
+document.getElementById('contactDesc').textContent = DATA.contact.desc;
+const contactLinks = document.getElementById('contactLinks');
+
+if (DATA.contact.email) {
+  contactLinks.appendChild(el('a', {class: 'contact-link', href: `mailto:${DATA.contact.email}`},
+    svgIcon('email'), DATA.contact.email
+  ));
+}
+if (DATA.contact.linkedin) {
+  contactLinks.appendChild(el('a', {class: 'contact-link', href: DATA.contact.linkedin, target: '_blank'},
+    svgIcon('linkedin'), 'LinkedIn'
+  ));
+}
+if (DATA.contact.github) {
+  contactLinks.appendChild(el('a', {class: 'contact-link', href: DATA.contact.github, target: '_blank'},
+    svgIcon('github'), 'GitHub'
+  ));
+}
+
+document.getElementById('footerText').textContent =
+  `© ${new Date().getFullYear()} ${DATA.name} · Built with love & plain HTML`;
+
+// ── Helpers ───────────────────────────────────
+function todoStyle(text) {
+  if (typeof text === 'string' && text.startsWith('TODO')) {
+    const s = document.createElement('span');
+    s.textContent = text;
+    s.style.cssText = 'background:rgba(251,146,60,0.2);color:#fb923c;border-radius:4px;padding:1px 6px;';
+    return s;
+  }
+  return text;
+}
+
+function svgIcon(name) {
+  const paths = {
+    email: '<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    linkedin: '<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/>',
+    github: '<path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="currentColor" clip-rule="evenodd"/>'
+  };
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.innerHTML = paths[name] || '';
+  return svg;
+}
+
+// ── Nav toggle ────────────────────────────────
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ── Active nav on scroll ──────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navAs.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+  });
+}, { passive: true });
+
+// ── Scroll reveal ─────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .exp-item, .skill-card, .project-card').forEach(el => {
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
