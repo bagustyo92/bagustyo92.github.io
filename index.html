@@ -3,742 +3,1254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bagus Prasetyo — Portfolio</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Bagus Prasetyo — Backend Engineer at Mekari Talenta. Go, distributed systems, device integrations, credential security, LMS delivery and platform reliability." />
+  <meta property="og:title" content="Bagus Prasetyo — Backend Engineer" />
+  <meta property="og:description" content="Backend engineer on Mekari Talenta. Go services, a PHP/Yii core, device integrations, credential security, and the reliability work underneath them." />
+  <meta property="og:type" content="profile" />
+  <title>Bagus Prasetyo — Backend Engineer</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    /* Set theme before first paint to avoid a flash. */
+    (function () {
+      try {
+        var stored = localStorage.getItem('bp-theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* ════════════════════════════════════════════════════════════
+       PALETTE — change these six lines to re-skin the whole page.
+       Light is the default (and what prints). Dark mirrors it.
+       ════════════════════════════════════════════════════════════ */
     :root {
-      --bg: #0d0d14;
-      --bg2: #13131f;
-      --bg3: #1a1a2e;
-      --accent: #6c63ff;
-      --accent2: #a78bfa;
-      --accent3: #38bdf8;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --border: rgba(255,255,255,0.07);
-      --card: rgba(255,255,255,0.04);
-      --card-hover: rgba(255,255,255,0.08);
-      --gradient: linear-gradient(135deg, var(--accent), var(--accent2));
-      --radius: 14px;
-      --nav-h: 64px;
+      --paper:        #f7f9fc;
+      --card:         #ffffff;
+      --ink:          #0f172a;
+      --ink-2:        #475569;
+      --ink-3:        #6b7688;
+      --line:         rgba(15, 23, 42, 0.10);
+      --line-2:       rgba(15, 23, 42, 0.20);
+      --accent:       #4f46e5;
+      --accent-2:     #0891b2;
+      --accent-ink:   #ffffff;
+      --accent-soft:  rgba(79, 70, 229, 0.075);
+      --accent-line:  rgba(79, 70, 229, 0.30);
+      --shadow:       0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.08);
+      --grid:         rgba(15, 23, 42, 0.045);
+      --glow:         rgba(79, 70, 229, 0.13);
+      color-scheme: light;
     }
 
-    html { scroll-behavior: smooth; }
+    :root[data-theme="dark"] {
+      --paper:        #080b12;
+      --card:         #11151f;
+      --ink:          #e8edf5;
+      --ink-2:        #97a3b6;
+      --ink-3:        #7d8a9e;
+      --line:         rgba(232, 237, 245, 0.11);
+      --line-2:       rgba(232, 237, 245, 0.22);
+      --accent:       #818cf8;
+      --accent-2:     #22d3ee;
+      --accent-ink:   #0b1020;
+      --accent-soft:  rgba(129, 140, 248, 0.13);
+      --accent-line:  rgba(129, 140, 248, 0.34);
+      --shadow:       0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 40px rgba(0, 0, 0, 0.42);
+      --grid:         rgba(232, 237, 245, 0.045);
+      --glow:         rgba(129, 140, 248, 0.17);
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper:        #080b12;
+        --card:         #11151f;
+        --ink:          #e8edf5;
+        --ink-2:        #97a3b6;
+        --ink-3:        #7d8a9e;
+        --line:         rgba(232, 237, 245, 0.11);
+        --line-2:       rgba(232, 237, 245, 0.22);
+        --accent:       #818cf8;
+        --accent-2:     #22d3ee;
+        --accent-ink:   #0b1020;
+        --accent-soft:  rgba(129, 140, 248, 0.13);
+        --accent-line:  rgba(129, 140, 248, 0.34);
+        --shadow:       0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 40px rgba(0, 0, 0, 0.42);
+        --grid:         rgba(232, 237, 245, 0.045);
+        --glow:         rgba(129, 140, 248, 0.17);
+        color-scheme: dark;
+      }
+    }
+
+    :root {
+      --display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      --wrap: 1080px;
+      --nav-h: 60px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
 
-    /* ── Scrollbar ── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+    a { color: inherit; }
+    p, li, h1, h2, h3 { overflow-wrap: break-word; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; border: 3px solid var(--paper); }
 
-    /* ── Nav ── */
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ─────────────── Nav ─────────────── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      position: sticky; top: 0; z-index: 60;
       height: var(--nav-h);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 max(24px, 5vw);
-      background: rgba(13,13,20,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.3s;
+      gap: 16px;
+      padding: 0 max(20px, 4vw);
+      background: color-mix(in srgb, var(--paper) 86%, transparent);
+      backdrop-filter: blur(14px) saturate(1.4);
+      border-bottom: 1px solid var(--line);
     }
-    .nav-logo {
-      font-weight: 700; font-size: 1.1rem;
-      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      text-decoration: none;
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-family: var(--display);
+      font-weight: 600; letter-spacing: -0.015em; font-size: 0.98rem;
+      white-space: nowrap;
     }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .brand-mark {
+      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+      background: var(--ink); color: var(--paper);
+      display: grid; place-items: center;
+      font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0;
+    }
+    .nav-right { display: flex; align-items: center; gap: 6px; }
+    .nav-links { display: flex; gap: 2px; list-style: none; }
     .nav-links a {
-      text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500;
-      transition: color 0.2s; position: relative; padding-bottom: 2px;
+      text-decoration: none; color: var(--ink-2);
+      font-size: 0.855rem; font-weight: 500;
+      padding: 6px 11px; border-radius: 7px;
+      transition: color 0.18s, background 0.18s;
     }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px;
-      background: var(--gradient); border-radius: 2px;
-      transform: scaleX(0); transition: transform 0.25s;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
+    .nav-links a.active { color: var(--accent); }
 
-    /* Hamburger */
-    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
-    .nav-toggle span {
-      display: block; width: 22px; height: 2px; background: var(--text);
-      margin: 5px 0; transition: all 0.3s;
+    .ibtn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid var(--line); background: transparent;
+      color: var(--ink-2); cursor: pointer;
+      display: grid; place-items: center;
+      transition: color 0.18s, border-color 0.18s, background 0.18s;
     }
+    .ibtn:hover { color: var(--ink); border-color: var(--line-2); background: var(--card); }
+    .ibtn svg { width: 16px; height: 16px; }
+    .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .icon-sun { display: block; }
+      :root:not([data-theme="light"]) .icon-moon { display: none; }
+    }
+    #navToggle { display: none; }
 
-    @media (max-width: 640px) {
-      .nav-toggle { display: block; }
+    @media (max-width: 800px) {
+      #navToggle { display: grid; }
       .nav-links {
         display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
-        background: var(--bg2); flex-direction: column; gap: 0; padding: 8px 0;
-        border-bottom: 1px solid var(--border);
+        flex-direction: column; gap: 2px; padding: 10px;
+        background: var(--paper); border-bottom: 1px solid var(--line);
       }
       .nav-links.open { display: flex; }
-      .nav-links li a { display: block; padding: 12px 24px; }
+      .nav-links a { padding: 10px 12px; }
     }
 
-    /* ── Sections ── */
-    section { padding: 100px max(24px, 5vw); max-width: 1080px; margin: 0 auto; }
-    .section-label {
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800;
-      color: var(--text); margin-bottom: 48px; line-height: 1.2;
-    }
-    .section-title span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    /* ─────────────── Layout ─────────────── */
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 max(20px, 5vw); }
+    section { padding: 84px 0; }
+    section + section { border-top: 1px solid var(--line); }
 
-    /* ── Hero ── */
+    .shead {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px;
+      margin-bottom: 40px;
+    }
+    .shead .idx { color: var(--accent); flex-shrink: 0; }
+    .shead h2 {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 3vw, 1.95rem);
+      font-weight: 600; letter-spacing: -0.028em; line-height: 1.1;
+      flex-shrink: 0;
+    }
+    .shead .rule { flex: 1 1 24px; height: 1px; background: var(--line); transform: translateY(-4px); }
+    /* Wraps onto its own line rather than pushing past the viewport. */
+    .shead .note { color: var(--ink-3); flex-shrink: 1; text-align: right; line-height: 1.5; }
+    @media (max-width: 900px) {
+      .shead .note { flex-basis: 100%; text-align: left; margin-top: -6px; }
+    }
+
+    /* ─────────────── Hero ─────────────── */
     #hero {
-      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
-      padding-top: calc(var(--nav-h) + 40px); position: relative; overflow: hidden;
+      position: relative;
+      padding-top: 72px; padding-bottom: 72px;
+      border-top: none;
     }
-    .hero-blob {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; pointer-events: none;
-      animation: float 8s ease-in-out infinite;
+    #hero::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 65% 80% at 78% 25%, black, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 65% 80% at 78% 25%, black, transparent 72%);
     }
-    .hero-blob-1 { width: 500px; height: 500px; background: var(--accent); top: -100px; right: -100px; }
-    .hero-blob-2 { width: 350px; height: 350px; background: var(--accent3); bottom: 50px; left: -100px; animation-delay: -4s; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--ink-2); margin-bottom: 26px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+      50%      { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.02); }
+    }
+    h1.name {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 7.2vw, 4.25rem);
+      font-weight: 800; letter-spacing: -0.042em; line-height: 1.0;
+      margin-bottom: 20px;
+    }
+    .role {
+      font-family: var(--display);
+      font-size: clamp(1.05rem, 2.4vw, 1.32rem);
+      font-weight: 500; letter-spacing: -0.02em;
+      color: var(--ink); margin-bottom: 18px;
+    }
+    .role em {
+      font-style: normal; color: var(--accent);
+      background: linear-gradient(96deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .summary {
+      color: var(--ink-2); font-size: 1.03rem; line-height: 1.75;
+      max-width: 62ch; margin-bottom: 34px;
+    }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-30px) scale(1.05); }
-    }
-
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 100px; padding: 6px 16px;
-      font-size: 0.8rem; color: var(--accent2); font-weight: 600;
-      margin-bottom: 24px; width: fit-content;
-      opacity: 0; transform: translateY(20px);
-      animation: fadeUp 0.6s 0.1s forwards;
-    }
-    .hero-tag::before { content: ''; width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 8px #4ade80; }
-
-    .hero-name {
-      font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 900; line-height: 1.05;
-      color: var(--text); margin-bottom: 16px;
-      opacity: 0; transform: translateY(20px);
-      animation: fadeUp 0.6s 0.2s forwards;
-    }
-    .hero-name .grad { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-    .hero-headline {
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--text-muted); font-weight: 400;
-      max-width: 600px; margin-bottom: 40px;
-      opacity: 0; transform: translateY(20px);
-      animation: fadeUp 0.6s 0.35s forwards;
-    }
-
-    .hero-cta {
-      display: flex; gap: 16px; flex-wrap: wrap;
-      opacity: 0; transform: translateY(20px);
-      animation: fadeUp 0.6s 0.5s forwards;
-    }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 56px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
-      text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+      padding: 10px 17px; border-radius: 9px;
+      font-size: 0.875rem; font-weight: 600; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer;
+      font-family: var(--body);
+      transition: transform 0.18s var(--ease), background 0.18s, border-color 0.18s, color 0.18s;
     }
-    .btn-primary {
-      background: var(--gradient); color: #fff;
-      box-shadow: 0 4px 24px rgba(108,99,255,0.35);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(108,99,255,0.5); }
-    .btn-secondary {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { background: var(--card-hover); transform: translateY(-2px); }
+    .btn svg { width: 15px; height: 15px; }
+    .btn-solid { background: var(--ink); color: var(--paper); }
+    .btn-solid:hover { transform: translateY(-1px); background: var(--accent); color: var(--accent-ink); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+    .btn-ghost:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent); }
 
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .metric { padding: 22px 20px 20px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: none; }
+    .metric-v {
+      font-family: var(--mono); font-weight: 700;
+      font-size: clamp(1.5rem, 3.4vw, 2.05rem);
+      letter-spacing: -0.03em; line-height: 1; color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-l { margin-top: 9px; color: var(--ink-2); font-size: 0.8rem; line-height: 1.4; }
+    .metric-n { margin-top: 3px; color: var(--ink-3); font-size: 0.72rem; font-family: var(--mono); }
+    @media (max-width: 720px) {
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric:nth-child(2) { border-right: none; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     }
 
-    /* ── About ── */
-    #about { padding-top: 80px; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-    .about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; line-height: 1.8; }
-    .about-text p:last-child { margin-bottom: 0; }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .stat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; text-align: center; transition: all 0.25s;
+    /* ─────────────── Now strip ─────────────── */
+    #now { padding: 34px 0; }
+    .now-box {
+      display: grid; grid-template-columns: 132px 1fr; gap: 22px; align-items: start;
     }
-    .stat-card:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-3px); }
-    .stat-num { font-size: 2.2rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
-    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .now-box .mono { color: var(--accent); padding-top: 5px; }
+    .now-list { list-style: none; display: grid; gap: 9px; }
+    .now-list li {
+      color: var(--ink-2); font-size: 0.95rem; line-height: 1.6;
+      padding-left: 18px; position: relative;
+    }
+    .now-list li::before {
+      content: ''; position: absolute; left: 0; top: 0.62em;
+      width: 6px; height: 1px; background: var(--accent-line);
+    }
+    .now-list strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) { .now-box { grid-template-columns: 1fr; gap: 12px; } }
 
+    /* ─────────────── Case studies ─────────────── */
+    .cases { display: grid; gap: 16px; }
+    .case {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 26px 28px;
+      position: relative; overflow: hidden;
+      transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s var(--ease);
+    }
+    .case::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+      opacity: 0; transition: opacity 0.22s; z-index: 2;
+    }
+    /* A soft light that tracks the cursor inside the hovered card. Sits under
+       the text (z-index 0 vs 1) so it tints the surface, never the words. */
+    .case::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%),
+                                  var(--accent-soft), transparent 68%);
+      opacity: 0; transition: opacity 0.35s var(--ease);
+    }
+    .case:hover::after { opacity: 1; }
+    .case > * { position: relative; z-index: 1; }
+    .case:hover { border-color: var(--line-2); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .case:hover::before { opacity: 1; }
+    .case-kicker { color: var(--accent); margin-bottom: 10px; }
+    .case-title {
+      font-family: var(--display); font-size: 1.22rem; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 18px;
+    }
+    .case-rows { display: grid; gap: 12px; margin-bottom: 20px; }
+    .case-row { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: start; }
+    .case-row .mono { color: var(--ink-3); padding-top: 3px; font-size: 0.66rem; }
+    .case-row p { color: var(--ink-2); font-size: 0.945rem; line-height: 1.72; }
+    .case-row.outcome p { color: var(--ink); font-weight: 500; }
     @media (max-width: 700px) {
-      .about-grid { grid-template-columns: 1fr; }
+      .case { padding: 22px 20px; }
+      .case-row { grid-template-columns: 1fr; gap: 4px; }
     }
 
-    /* ── Experience ── */
-    #experience { background: linear-gradient(to bottom, transparent, var(--bg2) 10%, var(--bg2) 90%, transparent); }
-    .timeline { position: relative; padding-left: 32px; }
-    .timeline::before {
-      content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
-      width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
-      border-radius: 2px;
-    }
-    .exp-item {
-      position: relative; margin-bottom: 48px;
-      opacity: 0; transform: translateX(-20px);
-      transition: all 0.5s ease;
-    }
-    .exp-item.visible { opacity: 1; transform: translateX(0); }
-    .exp-item::before {
-      content: ''; position: absolute; left: -38px; top: 6px;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--gradient); box-shadow: 0 0 12px rgba(108,99,255,0.6);
-    }
-    .exp-header { margin-bottom: 12px; }
-    .exp-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
-    .exp-company { font-size: 0.95rem; color: var(--accent2); font-weight: 600; margin-top: 2px; }
-    .exp-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
-    .exp-date, .exp-loc {
-      font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 5px;
-    }
-    .exp-body { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
-    .exp-body ul { padding-left: 18px; margin-top: 8px; }
-    .exp-body li { margin-bottom: 6px; }
-
-    /* ── Skills ── */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    .skill-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; transition: all 0.25s;
-      opacity: 0; transform: translateY(20px);
-    }
-    .skill-card.visible { opacity: 1; transform: translateY(0); }
-    .skill-card:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-4px); }
-    .skill-category { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-    .skill-card-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 12px; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-tag {
-      background: rgba(108,99,255,0.12); color: var(--accent2);
-      border: 1px solid rgba(108,99,255,0.25); border-radius: 6px;
-      padding: 4px 10px; font-size: 0.8rem; font-weight: 500;
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+      color: var(--ink-2); border: 1px solid var(--line);
+      border-radius: 6px; padding: 3px 8px; white-space: nowrap;
     }
 
-    /* ── Projects ── */
-    #projects { background: linear-gradient(to bottom, transparent, var(--bg3) 10%, var(--bg3) 90%, transparent); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-    .project-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 28px; display: flex; flex-direction: column; gap: 16px;
-      transition: all 0.25s; cursor: default;
-      opacity: 0; transform: translateY(20px);
+    /* ─────────────── Experience ─────────────── */
+    .job {
+      display: grid; grid-template-columns: 210px 1fr; gap: 28px;
+      padding: 30px 0; border-top: 1px solid var(--line);
     }
-    .project-card.visible { opacity: 1; transform: translateY(0); }
-    .project-card:hover { background: var(--card-hover); border-color: var(--accent2); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
-    .project-icon { font-size: 2rem; }
-    .project-name { font-size: 1.1rem; font-weight: 700; color: var(--text); }
-    .project-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; flex: 1; }
-    .project-tech { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tech-chip {
-      background: rgba(56,189,248,0.1); color: var(--accent3);
-      border: 1px solid rgba(56,189,248,0.2); border-radius: 6px;
-      padding: 3px 10px; font-size: 0.78rem; font-weight: 500;
+    .job:first-child { border-top: none; padding-top: 0; }
+    .job-aside { display: flex; flex-direction: column; gap: 5px; }
+    .job-co {
+      font-family: var(--display); font-size: 1.02rem; font-weight: 600;
+      letter-spacing: -0.02em; color: var(--ink);
     }
-    .project-links { display: flex; gap: 12px; }
-    .project-link {
-      font-size: 0.82rem; font-weight: 600; color: var(--accent2);
-      text-decoration: none; display: flex; align-items: center; gap: 5px;
-      transition: color 0.2s;
+    .job-dates { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.02em; }
+    .job-loc { font-size: 0.78rem; color: var(--ink-3); }
+    .job-role {
+      font-family: var(--display); font-size: 1.06rem; font-weight: 600;
+      letter-spacing: -0.02em; margin-bottom: 12px;
     }
-    .project-link:hover { color: var(--text); }
+    .job-body { list-style: none; display: grid; gap: 9px; margin-bottom: 14px; }
+    .job-body li {
+      color: var(--ink-2); font-size: 0.94rem; line-height: 1.7;
+      padding-left: 17px; position: relative;
+    }
+    .job-body li::before {
+      content: ''; position: absolute; left: 0; top: 0.68em;
+      width: 5px; height: 5px; border-radius: 50%;
+      border: 1px solid var(--line-2);
+    }
+    .job-body li b { color: var(--ink); font-weight: 600; }
+    .job.compact .job-body { gap: 6px; }
+    @media (max-width: 760px) {
+      .job { grid-template-columns: 1fr; gap: 14px; }
+      .job-aside { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+    }
 
-    /* ── Contact ── */
-    #contact { text-align: center; }
-    .contact-desc { color: var(--text-muted); font-size: 1.05rem; max-width: 480px; margin: -32px auto 40px; line-height: 1.7; }
-    .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-    .contact-link {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px 24px; text-decoration: none; color: var(--text);
-      font-weight: 600; font-size: 0.9rem; transition: all 0.25s;
+    /* ─────────────── Toolkit ─────────────── */
+    /* Border-collapse grid: the inner wrapper's negative margin tucks the last
+       column/row separators under the frame, so a half-empty final row leaves
+       no stray block. */
+    .kit {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r); overflow: hidden;
     }
-    .contact-link:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-3px); }
-    .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .kit-inner {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      margin: 0 -1px -1px 0;
+    }
+    .kit-cell {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .kit-cell .mono { color: var(--accent); margin-bottom: 13px; display: block; }
+    .kit-cell .chips { gap: 6px; }
 
-    /* ── Footer ── */
+    /* ─────────────── Contact ─────────────── */
+    /* Cap the gutter so the 4 social cards keep one row on wide screens —
+       .wrap's 5vw padding is sized for full-width sections, not this one. */
+    #contact .wrap { max-width: 940px; padding-inline: clamp(20px, 5vw, 40px); }
+    .contact-lead {
+      font-family: var(--display); font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+      font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 14px;
+    }
+    .contact-sub { color: var(--ink-2); font-size: 1rem; line-height: 1.7; max-width: 52ch; margin-bottom: 30px; }
+
+    /* 190px floor keeps every column wide enough for the full email address,
+       so it never breaks mid-word at any column count. */
+    .social { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .social-card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+      padding: 20px; text-decoration: none;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease);
+    }
+    .social-card:hover {
+      border-color: var(--accent-line); box-shadow: var(--shadow); transform: translateY(-2px);
+    }
+    .social-ic {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent);
+      transition: background 0.2s, color 0.2s;
+    }
+    .social-ic svg { width: 19px; height: 19px; }
+    .social-card:hover .social-ic { background: var(--accent); color: var(--accent-ink); }
+    .social-name { color: var(--ink-3); }
+    .social-handle {
+      font-size: 0.86rem; font-weight: 600; letter-spacing: -0.012em;
+      overflow-wrap: anywhere; line-height: 1.35;
+    }
+    .social-card:hover .social-handle { color: var(--accent); }
+
+    /* ─────────────── Outline sidebar ───────────────
+       Sits collapsed as a tick rail in the left gutter, expands on hover,
+       and can be pinned open. Below 1200px it hides entirely and opens as
+       a drawer from the nav button instead. */
+    #outline {
+      position: fixed; left: 10px; top: 50%; transform: translateY(-50%);
+      z-index: 58; width: 46px;
+      max-height: min(80vh, 780px);
+      display: flex; flex-direction: column;
+      border: 1px solid transparent; border-radius: 14px;
+      background: transparent; overflow: hidden;
+      transition: width 0.28s var(--ease), background 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+    #outline:hover, #outline.is-open {
+      width: 286px; background: var(--card);
+      border-color: var(--line); box-shadow: var(--shadow);
+    }
+    .ol-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 12px 12px 8px;
+      opacity: 0; transition: opacity 0.2s;
+      pointer-events: none; flex-shrink: 0;
+    }
+    #outline:hover .ol-head, #outline.is-open .ol-head { opacity: 1; pointer-events: auto; }
+    .ol-head .mono { color: var(--ink-3); white-space: nowrap; }
+    .ol-pin {
+      background: none; border: none; cursor: pointer; color: var(--ink-3);
+      display: grid; place-items: center; padding: 4px; border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .ol-pin:hover { color: var(--ink); background: var(--accent-soft); }
+    #outline.is-pinned .ol-pin { color: var(--accent); }
+    .ol-pin svg { width: 15px; height: 15px; }
+
+    .ol-list {
+      list-style: none; overflow-y: auto; overflow-x: hidden;
+      padding: 4px 0 12px; scrollbar-width: thin;
+    }
+    .ol-list::-webkit-scrollbar { width: 6px; }
+    .ol-list::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; border: none; }
+    .ol-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 3px 12px; text-decoration: none;
+      color: var(--ink-2); white-space: nowrap;
+    }
+    .ol-tick {
+      display: block; height: 2px; width: 16px; border-radius: 2px; flex-shrink: 0;
+      background: var(--line-2);
+      transition: width 0.2s var(--ease), background 0.2s;
+    }
+    .ol-item.group .ol-tick { width: 22px; background: var(--ink-3); }
+    .ol-label {
+      font-size: 0.83rem; opacity: 0;
+      overflow: hidden; text-overflow: ellipsis;
+      transition: opacity 0.2s;
+    }
+    .ol-item.group .ol-label { font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    /* Each .ol-item is the only child of its <li>, so :first-child on the
+       item itself would match every group — scope it to the list instead. */
+    .ol-item.group { padding-top: 13px; }
+    .ol-list > li:first-child .ol-item.group { padding-top: 4px; }
+    #outline:hover .ol-label, #outline.is-open .ol-label { opacity: 1; }
+    .ol-item:hover .ol-tick { background: var(--accent); width: 24px; }
+    .ol-item:hover .ol-label { color: var(--accent); }
+    .ol-item.current .ol-tick { background: var(--accent); width: 24px; }
+    .ol-item.current .ol-label { color: var(--accent); font-weight: 600; }
+
+    .ol-backdrop {
+      position: fixed; inset: 0; z-index: 57; display: none;
+      background: rgba(0, 0, 0, 0.34); backdrop-filter: blur(2px);
+    }
+    .ol-backdrop.show { display: block; }
+
+    @media (max-width: 1199px) {
+      #outline { display: none; }
+      #outline.is-open {
+        display: flex; left: 12px; width: min(300px, 82vw);
+      }
+    }
+    @media (min-width: 1200px) {
+      .ol-backdrop { display: none !important; }
+      /* Hover-expand overlays the page; pinning makes room instead. */
+      nav, main { transition: padding-left 0.28s var(--ease); }
+      body.ol-pinned nav, body.ol-pinned main { padding-left: 306px; }
+    }
+
     footer {
-      text-align: center; padding: 32px; color: var(--text-muted); font-size: 0.82rem;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
+      padding: 26px max(20px, 5vw) 40px;
+      display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      max-width: var(--wrap); margin: 0 auto;
+      color: var(--ink-3);
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ─────────────── Cursor glow ───────────────
+       One soft ambient light easing along behind the content. Pointer-only,
+       and off entirely for reduced-motion or touch. */
+    #cursorGlow {
+      position: fixed; top: 0; left: 0; z-index: 0;
+      width: 540px; height: 540px; margin: -270px 0 0 -270px;
+      border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, var(--glow), transparent 62%);
+      opacity: 0; transition: opacity 0.6s ease;
+      will-change: transform;
+    }
+    #cursorGlow.on { opacity: 1; }
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+      #cursorGlow { display: none; }
     }
 
-    /* ── Reveal animation via IntersectionObserver ── */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* ─────────────── Motion ─────────────── */
+    .rise { opacity: 0; transform: translateY(14px); transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); }
+    .rise.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .rise { opacity: 1; transform: none; }
+    }
+
+    /* ─────────────── Print → clean PDF ─────────────── */
+    @media print {
+      :root {
+        --paper: #ffffff; --card: #ffffff; --ink: #000000; --ink-2: #2b2b2b; --ink-3: #555555;
+        --line: #d4d4d4; --line-2: #b0b0b0; --accent: #312e81; --accent-2: #312e81;
+        --accent-soft: transparent; --accent-line: #312e81; --shadow: none;
+        --grid: transparent; --glow: transparent;
+      }
+      @page { size: A4; margin: 13mm 12mm; }
+      html { font-size: 10.2px; }
+      body { background: #fff; }
+      nav, .cta, #navToggle, .dot, footer .foot-links,
+      #outline, .ol-backdrop, #cursorGlow { display: none !important; }
+      .case::after { display: none; }
+      .role em { background: none; -webkit-text-fill-color: var(--accent); color: var(--accent); }
+      #hero::before { display: none; }
+      section { padding: 14px 0; break-inside: auto; }
+      section + section { border-top: 1px solid var(--line); }
+      #hero { padding: 0 0 14px; }
+      #now { padding: 14px 0; }
+      .wrap { max-width: none; padding: 0; }
+      h1.name { font-size: 2.1rem; margin-bottom: 8px; }
+      .eyebrow { margin-bottom: 10px; }
+      .summary { margin-bottom: 16px; max-width: none; }
+      .metrics { border-color: var(--line); }
+      .metric { padding: 10px 12px; }
+      .case, .kit-cell, .social-card { break-inside: avoid; page-break-inside: avoid; }
+      .social-card { border: 1px solid var(--line); box-shadow: none; transform: none; padding: 12px; }
+      .case { border: 1px solid var(--line); box-shadow: none; padding: 14px 16px; transform: none; }
+      .cases { gap: 10px; }
+      .job { break-inside: avoid; page-break-inside: avoid; padding: 14px 0; }
+      .rise { opacity: 1 !important; transform: none !important; }
+      .shead { margin-bottom: 18px; }
+      a { text-decoration: none; }
+    }
   </style>
 </head>
+
 <body>
 
-<!-- ── NAV ── -->
-<nav id="navbar">
-  <a class="nav-logo" href="#hero">BP</a>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<nav>
+  <a class="brand" href="#hero">
+    <span class="brand-mark">BP</span>
+    <span>Bagus Prasetyo</span>
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="ibtn" id="outlineBtn" type="button" aria-label="Toggle outline" title="Outline" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h4M4 12h4M4 18h4M11 6h9M11 12h9M11 18h9"/></svg>
+    </button>
+    <button class="ibtn" id="printBtn" type="button" aria-label="Print or save as PDF" title="Print / save as PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+    </button>
+    <button class="ibtn" id="themeBtn" type="button" aria-label="Toggle colour theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button class="ibtn" id="navToggle" type="button" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
 </nav>
 
-<!-- ── HERO ── -->
-<section id="hero">
-  <div class="hero-blob hero-blob-1"></div>
-  <div class="hero-blob hero-blob-2"></div>
+<div id="cursorGlow" aria-hidden="true"></div>
+<div class="ol-backdrop" id="olBackdrop"></div>
 
-  <div class="hero-tag" id="heroTag">Available for opportunities</div>
-  <h1 class="hero-name">Hi, I'm <span class="grad" id="heroName">Bagus Prasetyo</span></h1>
-  <p class="hero-headline" id="heroHeadline">Loading…</p>
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="#contact">Get in touch</a>
-    <a class="btn btn-secondary" href="#experience">View my work ↓</a>
+<aside id="outline" aria-label="Page outline">
+  <div class="ol-head">
+    <span class="mono">Outline</span>
+    <button class="ol-pin" id="olPin" type="button" aria-label="Keep outline open" title="Keep open">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/></svg>
+    </button>
   </div>
-</section>
+  <ul class="ol-list" id="olList"></ul>
+</aside>
 
-<!-- ── ABOUT ── -->
-<section id="about">
-  <p class="section-label">Who I am</p>
-  <h2 class="section-title">About <span>Me</span></h2>
-  <div class="about-grid">
-    <div class="about-text reveal" id="aboutText"></div>
-    <div class="stats-grid" id="statsGrid"></div>
-  </div>
-</section>
+<main>
 
-<!-- ── EXPERIENCE ── -->
-<section id="experience">
-  <p class="section-label">Career</p>
-  <h2 class="section-title">Work <span>Experience</span></h2>
-  <div class="timeline" id="timeline"></div>
-</section>
+  <section id="hero">
+    <div class="wrap">
+      <div class="eyebrow mono" id="eyebrow"></div>
+      <h1 class="name" id="pName"></h1>
+      <p class="role" id="pRole"></p>
+      <p class="summary" id="pSummary"></p>
+      <div class="cta" id="cta"></div>
+      <div class="metrics" id="metrics"></div>
+    </div>
+  </section>
 
-<!-- ── SKILLS ── -->
-<section id="skills">
-  <p class="section-label">Toolkit</p>
-  <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
-  <div class="skills-grid" id="skillsGrid"></div>
-</section>
+  <section id="now">
+    <div class="wrap">
+      <div class="now-box">
+        <span class="mono">Currently</span>
+        <ul class="now-list" id="nowList"></ul>
+      </div>
+    </div>
+  </section>
 
-<!-- ── PROJECTS ── -->
-<section id="projects">
-  <p class="section-label">Selected Work</p>
-  <h2 class="section-title">Featured <span>Projects</span></h2>
-  <div class="projects-grid" id="projectsGrid"></div>
-</section>
+  <section id="work">
+    <div class="wrap">
+      <div class="shead">
+        <span class="idx mono">01</span>
+        <h2>Selected engineering work</h2>
+        <span class="rule"></span>
+        <span class="note mono">Mekari · Talenta</span>
+      </div>
+      <div class="cases" id="cases"></div>
+    </div>
+  </section>
 
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <p class="section-label">Say hello</p>
-  <h2 class="section-title">Get In <span>Touch</span></h2>
-  <p class="contact-desc" id="contactDesc"></p>
-  <div class="contact-links" id="contactLinks"></div>
-</section>
+  <section id="experience">
+    <div class="wrap">
+      <div class="shead">
+        <span class="idx mono">02</span>
+        <h2>Experience</h2>
+        <span class="rule"></span>
+        <span class="note mono" id="expNote"></span>
+      </div>
+      <div id="jobs"></div>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="wrap">
+      <div class="shead">
+        <span class="idx mono">03</span>
+        <h2>Toolkit</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="kit"><div class="kit-inner" id="kit"></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="shead">
+        <span class="idx mono">04</span>
+        <h2>Contact</h2>
+        <span class="rule"></span>
+      </div>
+      <p class="contact-lead" id="contactLead"></p>
+      <p class="contact-sub" id="contactSub"></p>
+      <div class="social" id="social"></div>
+    </div>
+  </section>
+
+</main>
 
 <footer>
-  <p id="footerText"></p>
+  <span id="footLeft"></span>
+  <span class="foot-links">
+    <a href="index-previous.html">Previous theme</a>
+    <a href="index-legacy.html">Legacy theme</a>
+  </span>
 </footer>
 
 <script>
-// ════════════════════════════════════════════════
-//  ✏️  EDIT YOUR CONTENT HERE — nothing else needs changing
-// ════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════════════
+   EDIT CONTENT HERE — everything below the DATA object is rendering.
+   Figures verified 2026-08-07 against local git history across the
+   Talenta workspace (author bagus.prasetyo@mekari.com).
+   ══════════════════════════════════════════════════════════════════ */
 const DATA = {
   name: "Bagus Prasetyo",
-  headline: "Go Backend Engineer with IoT roots — scaling systems across supply chain logistics, HR, and e-commerce at Indonesia's top tech companies.",
+  role: "Backend Engineer — <em>Go, distributed systems, platform reliability</em>",
+  status: "Jakarta, Indonesia · Open to backend roles",
   available: true,
 
-  about: [
-    "I'm a backend engineer specializing in Go, with an unconventional background in IoT and embedded systems. Over 7+ years I've shipped production systems at Shopee, TaniHub, Blue Bird Group, and Bukalapak — from 3PL logistics integrations handling millions of shipments to smart cashless vending machines powered by RFID.",
-    "I care deeply about system reliability, clean architecture, and developer experience. Whether it's designing RBAC auth systems, migrating legacy services to microservices, or integrating third-party payment providers, I focus on solutions that are robust, observable, and built to last.",
-    "I hold a Bachelor's in Computer Engineering from Universitas Brawijaya (2014–2018) and am GCP-certified with hands-on experience in Kubernetes. Currently open to new backend opportunities."
+  summary:
+    "I build and harden Mekari Talenta, Indonesia's HR and payroll platform. Day to day that means Go services, a large PHP/Yii core, and the seams between them — attendance-device integrations, credential security, payroll and forms APIs, LMS delivery, and the graceful-shutdown/tracing/coverage work that keeps all of it boring in production.",
+
+  metrics: [
+    { v: "441",   l: "commits merged",     n: "Aug 2025 → now" },
+    { v: "166",   l: "pull requests",      n: "reviewed & merged" },
+    { v: "12",    l: "repositories",       n: "Go · PHP · Vue" },
+    { v: "97.1%", l: "unit-test coverage", n: "gate raised from 95.8%" }
   ],
 
-  stats: [
-    { num: "7+",  label: "Years Experience" },
-    { num: "7",   label: "Companies" },
-    { num: "15+", label: "Technologies" },
-    { num: "∞",   label: "Cups of Coffee" }
+  now: [
+    "Shipping <strong>Knowledge Base &amp; Encyclopedia</strong> for Talenta LMS — Gacoan Phase-2, backend and front end.",
+    "Moving touchless device endpoints off the PHP core into <strong>integration-service</strong> (Go, hexagonal, sqlc-only).",
+    "Hardening the <strong>company-identity cache</strong> — bounding TTL by super-admin resign date (TD-10260)."
   ],
 
-  experience: [
+  cases: [
     {
-      title: "Back End Developer",
+      kicker: "Security · TD-8328 → TD-9900",
+      short: "Credential encryption at rest",
+      title: "Encrypting touchless device credentials at rest, across a PHP monolith and a Go service",
+      problem:
+        "A security audit found five database columns holding attendance-device credentials in plaintext — Hikvision username and password, ZKTeco access token, Fingerspot API token, officeless integration token. Every one of them was read by both a PHP/Yii monolith and a Go service, so nothing could be changed on one side alone.",
+      approach:
+        "Wrote the RFC and a Fingerspot-only proof of concept that established AES-256-CBC interoperability between PHP and Go from a shared key and IV derivation. Shipped it as a phased, reversible rollout: additive encrypted columns, dual writes, a CredentialDecryptor wrapper on the Go side, a feature flag per device vendor, and read guards that survive the plaintext columns being dropped.",
+      outcome:
+        "All three device vendors encrypted across talenta-core, its upstream API and talenta-data-api. When the pre-production plaintext drop crashed unrelated sync crons, I audited every read path in both codebases, wrote up the impact, and landed the fixes before the production drop.",
+      tech: ["Go", "PHP / Yii", "MySQL", "AES-256-CBC", "Feature flags", "Helm"]
+    },
+    {
+      kicker: "LMS · TD-10125 → TD-10139",
+      short: "LMS Knowledge Base mode",
+      title: "Knowledge Base mode for Talenta LMS, without forking the course model",
+      problem:
+        "Product needed a course to become a Knowledge Base article — no enrollment, no grading, no due dates, no certificate — without duplicating the course model or breaking the many code paths that assume every course is trainable.",
+      approach:
+        "Delivered it as one migration plus one toggle, then chased that toggle through every downstream surface: KB list and detail endpoints, course-list exclusion with redirect, media-stream arming, async auto-complete and grading guards, admin-report metric exclusion, cron due/overdue suppression, and learning-path assignment rules. Built the matching admin configuration, sidebar, listing and confirmation modals on the front end.",
+      outcome:
+        "Fifteen backend and four front-end tickets merged inside two weeks. Knowledge Base courses are invisible to every learner-progress mechanism by construction rather than by patching each report after the fact.",
+      tech: ["Go", "Vue", "MySQL", "Cron workers", "Feature flags"]
+    },
+    {
+      kicker: "form-service · TD-9002 / TD-9225",
+      short: "Constant-memory exports",
+      title: "Constant-memory submission exports, rolled out behind a flag",
+      problem:
+        "Single-form submission exports buffered every row in memory before uploading, and large tenants were OOM-killing the export worker.",
+      approach:
+        "Built an isolated streaming path behind EXPORT_STREAM_WRITER_ENABLED: an io.Pipe upload and a fully page-scoped report builder that fetches submissions, details, approval notes and employees per page, preceded by a one-time probe pass to fix the dynamic approval-note column count. The legacy buffered path was left completely untouched so the flag is a true switch, not a rewrite.",
+      outcome:
+        "Exports run in constant memory. Rolled out flag-first with load testing on pre-production and a revert path that got used twice before the final enable — and the one real trade-off, a row order that differs from the buffered path, is documented rather than discovered later.",
+      tech: ["Go", "io.Pipe", "Object storage", "Feature flags", "Load testing"]
+    },
+    {
+      kicker: "Platform · TD-7386 / TD-6555",
+      short: "Fleet reliability & tracing",
+      title: "Making the Go fleet survivable and diagnosable",
+      problem:
+        "Services were being killed mid-work on every deploy, and Kafka consumer-lag spikes had no traceable cause — messages were disappearing with nothing to point at.",
+      approach:
+        "Added graceful shutdown to HTTP servers, four cron binaries and the disbursement service, with panic recovery per command. Instrumented a traced HTTP client and middleware spans with OpenTelemetry, added runtime metrics to HTTP and consumer processes, and split /health into a real readiness probe. Root-caused the consumer-lag and message-loss incident, then wrote the dead-letter-queue design deep-dive that followed — including the honest argument for when a DLQ isn't worth its operational cost.",
+      outcome:
+        "No more truncated cron runs on deploy, and lag incidents became diagnosable instead of anecdotal. Pushed the repository's unit-test coverage gate from 95.8% to 97.1% along the way.",
+      tech: ["Go", "OpenTelemetry", "Kafka", "Grafana", "Kubernetes"]
+    },
+    {
+      kicker: "Architecture · TD-8968 / TD-8344",
+      short: "integration-service greenfield",
+      title: "integration-service — greenfield, and the first endpoints off the monolith",
+      problem:
+        "talenta-core carries touchless device endpoints that keep loading a PHP monolith nobody wants to grow. Standing up a new service that calls core over HTTP would just move the load, not remove it.",
+      approach:
+        "Built integration-service from an empty repository: hexagonal layout, auth middleware, mockery-based tests, and sqlc-only data access reading core's MySQL directly. Core's tables are read-only from here, so their DDL lives in a separate external schema file that the migration tooling never touches. Migrated the Hikvision device-employee and device-log endpoints with response-parity checks against core.",
+      outcome:
+        "A boilerplate other engineers now build on, and the first endpoints serving identical responses without core in the path.",
+      tech: ["Go", "sqlc", "mockery", "MySQL", "Hexagonal architecture"]
+    },
+    {
+      kicker: "Tooling",
+      short: "Mock Service — 13 auth gates",
+      title: "Mock Service — thirteen auth gates in one Go binary",
+      problem:
+        "Talenta sits behind thirteen distinct inbound auth patterns. Front-end and integration work stalled every time the real upstream wasn't ready, and hand-rolled mocks never reproduced the auth layer correctly.",
+      approach:
+        "Wrote a Go mock API server with an embedded admin UI. Thirteen pluggable auth strategies — JWT, Kong HMAC, SSO headers and client hash, backyard keys, scheduler and notification keys, session cookie, internal-service headers, API key, static bearer, auth code — plus dynamic mock definitions with path-variable templating, namespaces, a cURL import wizard, and JSON-Schema response validation.",
+      outcome:
+        "Shipped embedded inside talenta-data-api and deployed to pre-production via Helm. Front-end and backend now progress in parallel instead of queueing behind whichever upstream is late.",
+      tech: ["Go", "Chi", "GORM", "SQLite / MySQL", "Helm"]
+    },
+    {
+      kicker: "Tooling · AI-assisted engineering",
+      short: "MCP servers & review bar",
+      title: "Three MCP servers, and a review bar that travels with them",
+      problem:
+        "Code review, PR creation and release bookkeeping were manual and inconsistent across a dozen repositories — every engineer's review depth and every release doc looked different.",
+      approach:
+        "Built three Model Context Protocol servers: a TypeScript Bitbucket code-review server, a Go superset that also opens PRs from description templates, and a Go deployment-tools server that detects merges not yet released, cuts release tags, generates Confluence deployment docs, triggers pipelines and posts to Google Chat. Backed them with review protocols I designed — severity-grouped findings scored 0–100, each carrying a concrete fix, and a merge-safety verdict on the summary.",
+      outcome:
+        "The same review bar and the same release paperwork across every repository, driven from the editor, and shared across Claude Code, Cursor and VS Code.",
+      tech: ["Go", "TypeScript", "MCP", "Bitbucket API", "Confluence API"]
+    }
+  ],
+
+  jobs: [
+    {
+      company: "Mekari",
+      role: "Backend Engineer — Talenta",
+      dates: "May 2025 — Present",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Ship across <b>12 repositories</b> of the Talenta HR platform — Go services (talenta-data-api, form-service, disbursement-service, notification-service, integration-service, talenta-lms-be), a PHP/Yii core, Laravel backyard APIs and Vue front ends — <b>441 commits and 166 merged pull requests</b> to date.",
+        "<b>Touchless &amp; device integrations:</b> authored the RFC, POC and phased rollout for at-rest credential encryption across Hikvision, ZKTeco and Fingerspot; built the Fingerspot attendance integration end to end (sync, backdate API, Kafka consumer, deployment templates, split-fetch backfill); migrated Hikvision endpoints onto integration-service.",
+        "<b>Talenta LMS (Gacoan Phase-2):</b> delivered Knowledge Base / Encyclopedia across backend and front end, plus learning-path workflows — supervisor notifications on incomplete paths, assignment emails, certificate-based completion, due-date reminder ticks and an on-demand cron trigger for testing.",
+        "<b>Payroll, forms &amp; billing:</b> v3 payroll report and payroll-info list endpoints with matching Kong/MAG gateway scopes, overtime and leave-compensation rule API v3, streaming form exports, batched approval-note fetching, and solution/billing integration across core and backyard including Kafka event publishers.",
+        "<b>Reliability:</b> graceful shutdown across HTTP and cron binaries, OpenTelemetry tracing and runtime metrics, readiness probes, Kafka lag and DLQ root-cause analysis, production panic fixes, and a unit-test coverage gate raised from 95.8% to 97.1%.",
+        "<b>Developer tooling:</b> three MCP servers for review, PR and deployment automation; a 13-strategy mock API server; and shared code-review protocols adopted across editors."
+      ],
+      tech: ["Go", "PHP (Yii)", "PHP (Laravel)", "Vue", "TypeScript", "MySQL", "Redis", "Kafka", "RabbitMQ", "sqlc", "GORM", "Docker", "Kubernetes", "Helm", "OpenTelemetry", "Grafana", "Bitbucket Pipelines"]
+    },
+    {
+      company: "eDOT",
+      role: "Tech Lead — AI Platform (Freelance)",
+      dates: "Aug 2025 — May 2026",
+      location: "Jakarta, Indonesia",
+      compact: true,
+      bullets: [
+        "Led the AI platform engineering team as freelance tech lead, bridging data-company pipelines into in-house AI modules and owning system-design review.",
+        "Greenfielded fs-automation-service — a hexagonal Go service for financial-statement automation: project lifecycle, multi-version calculation engines, imports and exports, and approval flows with e-sign webhooks.",
+        "Engagement ended May 2026 with a company-wide efficiency layoff across Engineering."
+      ],
+      tech: ["Go", "Fiber", "MongoDB", "RabbitMQ", "gRPC", "AWS S3", "OpenTelemetry", "Kubernetes"]
+    },
+    {
       company: "Shopee",
-      dates: "July 2022 – April 2025",
+      role: "Backend Engineer",
+      dates: "Jul 2022 — Apr 2025",
       location: "Jakarta, Indonesia",
+      compact: true,
       bullets: [
-        "Led cross-border shipping integrations and managed seamless handovers from the Shenzhen to Indonesia supply chain team, optimizing 3PL logistics services.",
-        "Onboarded new logistics partners and improved system scalability; developed and maintained backend services with robust monitoring and on-duty debugging.",
-        "Mentored new team members for smooth onboarding and knowledge transfer.",
-        "Tech Stack: Go, Python (Django, Celery), Kafka, Docker, GORM, Redis, Grafana, gRPC, REST, JWT"
-      ]
+        "Led cross-border shipping integrations and ran the handover from the Shenzhen supply-chain team to Indonesia, optimising 3PL logistics services.",
+        "Onboarded new logistics partners, improved system scalability, and carried on-duty debugging with production monitoring.",
+        "Mentored new joiners through onboarding and knowledge transfer."
+      ],
+      tech: ["Go", "Python", "Django", "Celery", "Kafka", "gRPC", "Redis", "Grafana", "Docker"]
     },
     {
-      title: "Back End Developer",
       company: "TaniHub",
-      dates: "November 2021 – July 2022",
+      role: "Backend Engineer",
+      dates: "Nov 2021 — Jul 2022",
       location: "Jakarta, Indonesia",
+      compact: true,
       bullets: [
-        "Worked on Customer Facing & B2B platforms — optimized backend services and improved system reliability across the Tanihub marketplace.",
-        "Led migration of legacy services to Go for better scalability; improved unit test coverage and implemented data sync processes for consistency.",
-        "Integrated order management with WMS and introduced event-driven architecture using RabbitMQ to enhance efficiency.",
-        "Tech Stack: Go, Node.js, NoSQL, MySQL, Redis, RabbitMQ, Docker, Kubernetes, GCP, Jenkins"
-      ]
+        "Worked customer-facing and B2B marketplace platforms; led the migration of legacy services to Go for scalability.",
+        "Integrated order management with the warehouse system and introduced event-driven flows over RabbitMQ; raised unit-test coverage and built data-sync processes for consistency."
+      ],
+      tech: ["Go", "Node.js", "MySQL", "Redis", "RabbitMQ", "Kubernetes", "GCP", "Jenkins"]
     },
     {
-      title: "Back End Developer — Technical Lead, HR Squad",
       company: "Blue Bird Group",
-      dates: "February 2021 – November 2021",
+      role: "Backend Engineer — Technical Lead, HR Squad",
+      dates: "Feb 2021 — Nov 2021",
       location: "Jakarta, Indonesia",
+      compact: true,
       bullets: [
-        "Led a cross-functional team building scalable HR solutions, reporting directly to the General Manager and Engineering Manager.",
-        "Delivered online driver recruitment, assessment systems, employee management, digital absence tracking, and SAP integration.",
-        "Designed a custom RBAC system for secure access control; maintained 80%+ unit test coverage for high code quality.",
-        "Tech Stack: Go, Docker, gRPC, REST, Redis, PostgreSQL, Google Pub/Sub, Kubernetes, Jenkins, SAP"
-      ]
+        "Led a cross-functional squad building HR systems, reporting to the General Manager and Engineering Manager.",
+        "Delivered online driver recruitment, assessment, employee management, digital absence tracking and SAP integration; designed a custom RBAC system and held 80%+ unit-test coverage."
+      ],
+      tech: ["Go", "PostgreSQL", "gRPC", "Redis", "Google Pub/Sub", "Kubernetes", "Jenkins", "SAP"]
     },
     {
-      title: "Back End Developer",
-      company: "PT Nusantara Sukses Teknologi (Nusatek.id)",
-      dates: "January 2020 – February 2021",
+      company: "Nusatek.id",
+      role: "Backend Engineer",
+      dates: "Jan 2020 — Feb 2021",
       location: "Jakarta, Indonesia",
+      compact: true,
       bullets: [
-        "Built a new payment service integrating multiple providers: Nicepay, LinkAja, and DANA.",
-        "Launched a PPOB virtual product service for top-ups and bill payments via the Ayopop API.",
-        "Created a JWT-based RBAC authentication service; designed a facility reservation system with booking, payments, and dashboards.",
-        "Tech Stack: Go, GORM, MySQL, NoSQL, Echo Go, Firebase"
-      ]
+        "Built a payment service integrating Nicepay, LinkAja and DANA, and a PPOB virtual-product service for top-ups and bill payments.",
+        "Created a JWT-based RBAC authentication service and a facility reservation system with booking, payments and dashboards."
+      ],
+      tech: ["Go", "Echo", "GORM", "MySQL", "Firebase"]
     },
     {
-      title: "Embedded Engineer",
       company: "Bukalapak",
-      dates: "June 2018 – September 2019",
-      location: "Greater Jakarta Area, Indonesia",
+      role: "Embedded Engineer",
+      dates: "Jun 2018 — Sep 2019",
+      location: "Greater Jakarta, Indonesia",
+      compact: true,
       bullets: [
-        "Led O2O Technology Innovation to expand Bukalapak's user base, enhancing the experience for Mitra Bukalapak partners.",
-        "Developed BukaKiosk — a self-service retail solution for offices with QR payment integration.",
-        "Built an interactive Smart LED Display for real-time messaging at kiosks using ESP32 and MQTT.",
-        "Tech Stack: C, ESP32, QR payment, LCD UI, WiFi, MQTT, LED matrix"
-      ]
+        "Led O2O technology innovation for Mitra Bukalapak partners; developed BukaKiosk, a self-service retail kiosk with QR payment.",
+        "Built an interactive smart LED display for real-time kiosk messaging on ESP32 and MQTT."
+      ],
+      tech: ["C", "ESP32", "MQTT", "QR payment", "LED matrix"]
     },
     {
-      title: "Embedded System Engineer",
-      company: "PT. Delameta Bilano",
-      dates: "April 2018 – June 2018",
-      location: "Greater Jakarta Area, Indonesia",
+      company: "Earlier",
+      role: "Embedded Systems Engineer · IT Intern",
+      dates: "2017 — 2018",
+      location: "PT Delameta Bilano · PT WIKA Gedung Tbk",
+      compact: true,
       bullets: [
-        "Modernized the Kain Wangi laundry payment system from cash to cashless using e-money and member cards.",
-        "Designed a smart queue system and integrated RFID/NFC for seamless transactions; built a Qt-based GUI for navigation and digital receipts.",
-        "Tech Stack: C#, Qt, MySQL, Python"
-      ]
-    },
-    {
-      title: "Information Technology Intern",
-      company: "PT WIKA Gedung Tbk",
-      dates: "July 2017 – October 2017",
-      location: "Greater Jakarta Area, Indonesia",
-      bullets: [
-        "Built the WG Dashboard Android app providing employees with real-time insights and data-driven decision-making.",
-        "Integrated a commenting system for team discussions and Firebase push notifications for real-time updates.",
-        "Tech Stack: Java (Android), Node.js, MySQL, Firebase"
-      ]
+        "Modernised the Kain Wangi laundry payment system from cash to cashless with e-money and member cards, a smart queue system, RFID/NFC and a Qt-based cashier GUI.",
+        "Built the WG Dashboard Android app for PT WIKA Gedung employees, with a team commenting system and Firebase push notifications."
+      ],
+      tech: ["C++", "Qt", "C#", "Java (Android)", "MySQL", "Firebase"]
     }
   ],
 
-  skills: [
-    {
-      category: "Backend",
-      title: "Server-Side Development",
-      tags: ["Go", "Python", "Java", "Node.js", "Django", "Echo Go", "GORM"]
-    },
-    {
-      category: "Database",
-      title: "Data Storage",
-      tags: ["MySQL", "PostgreSQL", "Redis", "MongoDB / NoSQL", "Firebase"]
-    },
-    {
-      category: "Infrastructure",
-      title: "Cloud & DevOps",
-      tags: ["Docker", "Kubernetes", "GCP", "Jenkins", "Grafana", "Google Pub/Sub"]
-    },
-    {
-      category: "Messaging & APIs",
-      title: "Event-Driven & Protocols",
-      tags: ["Kafka", "RabbitMQ", "gRPC", "REST", "MQTT", "JWT"]
-    },
-    {
-      category: "Embedded / IoT",
-      title: "Hardware & Firmware",
-      tags: ["C", "C++", "C#", "ESP32", "Arduino", "Qt", "RFID/NFC"]
-    },
-    {
-      category: "Architecture",
-      title: "System Design",
-      tags: ["Microservices", "RBAC", "Event-Driven", "3PL Integration", "SAP Integration"]
-    }
-  ],
-
-  projects: [
-    {
-      icon: "🛒",
-      name: "Kain Wangi Cashier GUI",
-      desc: "Qt/C++ POS application for a laundry franchise chain, featuring TCP socket connectivity for networked multi-machine operation, cashless payments via RFID/NFC, and a smart queue management system.",
-      tech: ["C++", "Qt", "TCP Sockets", "RFID/NFC"],
-      live: "",
-      repo: "https://github.com/bagustyo92/QT_Project"
-    },
-    {
-      icon: "📱",
-      name: "WG Dashboard Android App",
-      desc: "Android dashboard app for PT WIKA Gedung employees — delivers real-time business insights, a team commenting system, and Firebase push notifications for informed decision-making.",
-      tech: ["Java", "Android", "Node.js", "Firebase", "MySQL"],
-      live: "",
-      repo: "https://github.com/bagustyo92/WGDashboard"
-    },
-    {
-      icon: "🅿️",
-      name: "Parking Lot System (Go)",
-      desc: "Clean-architecture parking lot simulation in Go — a take-home coding challenge demonstrating idiomatic Go, OOP principles, slot allocation algorithms, and thorough test coverage.",
-      tech: ["Go", "Clean Architecture", "TDD"],
-      live: "",
-      repo: "https://github.com/bagustyo92/gojek-parking-lot"
-    },
-    {
-      icon: "🧠",
-      name: "Learn Deep Learning",
-      desc: "From-scratch Python implementations of gradient descent, linear regression, and neural network fundamentals using NumPy — a personal deep dive into the math behind ML.",
-      tech: ["Python", "NumPy", "Deep Learning"],
-      live: "",
-      repo: "https://github.com/bagustyo92/LearnDeepLearning"
-    },
-    {
-      icon: "🤖",
-      name: "Davraz Playpoint Telegram Bot",
-      desc: "Serverless Telegram bot built with Google Apps Script that automates playpoint tracking and sends notifications — lightweight, event-driven automation without a dedicated server.",
-      tech: ["JavaScript", "Google Apps Script", "Telegram API"],
-      live: "",
-      repo: "https://github.com/bagustyo92/davraz-playpoint-telegram-bot"
-    },
-    {
-      icon: "⚡",
-      name: "Arduino IoT Projects",
-      desc: "A collection of Arduino/ESP32-based IoT experiments including sensor networks, actuator control, and MQTT-based message brokering — the roots of my embedded systems career.",
-      tech: ["C++", "Arduino", "ESP32", "MQTT"],
-      live: "",
-      repo: "https://github.com/bagustyo92/ArduinoProject"
-    }
+  kit: [
+    { label: "Languages",   items: ["Go", "PHP", "TypeScript", "Python", "Java", "C / C++"] },
+    { label: "Backend",     items: ["Chi", "Echo", "Fiber", "Yii", "Laravel", "Vue", "gRPC", "REST"] },
+    { label: "Data",        items: ["MySQL", "PostgreSQL", "Redis", "MongoDB", "sqlc", "GORM", "Firebase"] },
+    { label: "Messaging",   items: ["Kafka", "RabbitMQ", "Google Pub/Sub", "MQTT"] },
+    { label: "Platform",    items: ["Docker", "Kubernetes", "Helm", "GCP", "Bitbucket Pipelines", "Jenkins", "OpenTelemetry", "Grafana"] },
+    { label: "Practices",   items: ["Hexagonal architecture", "Feature-flagged rollout", "RFC / ADR", "TDD & coverage gates", "RBAC", "SSO · HMAC · JWT"] },
+    { label: "AI-assisted", items: ["Claude Code", "MCP servers", "Agent skills", "Review protocols"] },
+    { label: "Domains",     items: ["HR & payroll", "LMS", "Attendance devices", "Payments", "3PL logistics", "Embedded / IoT"] }
   ],
 
   contact: {
-    desc: "Open to interesting conversations, collaborations, and new backend opportunities. My inbox is always open.",
+    lead: "Let's talk.",
+    sub: "Open to backend and platform roles, and to interesting conversations about Go, distributed systems and the unglamorous work that keeps them up.",
     email: "bagustyo92@gmail.com",
-    linkedin: "https://www.linkedin.com/in/bagus-prasetyo-697476131/",
-    github: "https://github.com/bagustyo92"
-  }
+    location: "Jakarta, Indonesia",
+    socials: [
+      { icon: "mail",      name: "Email",     handle: "bagustyo92@gmail.com", href: "mailto:bagustyo92@gmail.com" },
+      { icon: "linkedin",  name: "LinkedIn",  handle: "bagus-prasetyo",       href: "https://www.linkedin.com/in/bagus-prasetyo-697476131/" },
+      { icon: "github",    name: "GitHub",    handle: "@bagustyo92",          href: "https://github.com/bagustyo92" },
+      { icon: "instagram", name: "Instagram", handle: "@bagusptyo",           href: "https://instagram.com/bagusptyo" }
+    ]
+  },
+
+  education: "B.Eng. Computer Engineering, Universitas Brawijaya (2014–2018) · Google Cloud certified"
 };
-// ════════════════════════════════════════════════
-//  END OF EDITABLE CONTENT
-// ════════════════════════════════════════════════
 
+/* ══════════════════════ END OF EDITABLE CONTENT ══════════════════════ */
 
-// ── Render helpers ────────────────────────────
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  Object.entries(attrs).forEach(([k, v]) => {
-    if (k === 'class') node.className = v;
-    else if (k === 'html') node.innerHTML = v;
-    else node.setAttribute(k, v);
-  });
-  children.flat().forEach(c => c && node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
-  return node;
-}
-
-// ── Populate page ─────────────────────────────
-document.querySelector('#heroHeadline').textContent = DATA.headline;
-if (!DATA.available) document.querySelector('#heroTag').style.display = 'none';
-
-// About text
-const aboutDiv = document.getElementById('aboutText');
-DATA.about.forEach(p => {
-  const para = el('p', {}, p);
-  if (p.startsWith('TODO')) para.style.cssText = 'background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.4);border-radius:8px;padding:12px 16px;color:#fb923c;';
-  aboutDiv.appendChild(para);
-});
-
-// Stats
-const statsDiv = document.getElementById('statsGrid');
-DATA.stats.forEach(s => {
-  statsDiv.appendChild(el('div', {class: 'stat-card reveal'},
-    el('div', {class: 'stat-num'}, s.num),
-    el('div', {class: 'stat-label'}, s.label)
-  ));
-});
-
-// Experience
-const timeline = document.getElementById('timeline');
-DATA.experience.forEach(exp => {
-  const bullets = el('ul', {});
-  exp.bullets.forEach(b => {
-    const li = el('li', {}, b);
-    if (b.startsWith('TODO')) li.style.cssText = 'color:#fb923c;background:rgba(251,146,60,0.1);border-radius:4px;padding:2px 6px;list-style:none;';
-    bullets.appendChild(li);
-  });
-
-  const item = el('div', {class: 'exp-item'},
-    el('div', {class: 'exp-header'},
-      el('div', {class: 'exp-title'}, todoStyle(exp.title)),
-      el('div', {class: 'exp-company'}, todoStyle(exp.company)),
-      el('div', {class: 'exp-meta'},
-        el('span', {class: 'exp-date'}, '📅 ' + exp.dates),
-        exp.location ? el('span', {class: 'exp-loc'}, '📍 ' + exp.location) : null
-      )
-    ),
-    el('div', {class: 'exp-body'}, bullets)
-  );
-  timeline.appendChild(item);
-});
-
-// Skills
-const skillsGrid = document.getElementById('skillsGrid');
-DATA.skills.forEach((sk, i) => {
-  const tags = el('div', {class: 'skill-tags'});
-  sk.tags.forEach(t => {
-    const chip = el('span', {class: 'skill-tag'}, t);
-    if (t.startsWith('TODO')) chip.style.cssText = 'background:rgba(251,146,60,0.15);color:#fb923c;border-color:rgba(251,146,60,0.4);';
-    tags.appendChild(chip);
-  });
-  const card = el('div', {class: 'skill-card'},
-    el('div', {class: 'skill-category'}, sk.category),
-    el('div', {class: 'skill-card-title'}, sk.title),
-    tags
-  );
-  card.style.transitionDelay = `${i * 0.07}s`;
-  skillsGrid.appendChild(card);
-});
-
-// Projects
-const projectsGrid = document.getElementById('projectsGrid');
-DATA.projects.forEach((p, i) => {
-  const tech = el('div', {class: 'project-tech'});
-  p.tech.forEach(t => {
-    const chip = el('span', {class: 'tech-chip'}, t);
-    if (t.startsWith('TODO')) chip.style.cssText = 'background:rgba(251,146,60,0.1);color:#fb923c;border-color:rgba(251,146,60,0.3);';
-    tech.appendChild(chip);
-  });
-  const links = el('div', {class: 'project-links'});
-  if (p.live) links.appendChild(el('a', {class: 'project-link', href: p.live, target: '_blank'}, '↗ Live'));
-  if (p.repo) links.appendChild(el('a', {class: 'project-link', href: p.repo, target: '_blank'}, '⌥ Repo'));
-
-  const nameEl = todoStyle(p.name);
-  const descEl = el('p', {class: 'project-desc'}, p.desc);
-  if (p.desc.startsWith('TODO')) descEl.style.cssText = 'color:#fb923c;';
-
-  const card = el('div', {class: 'project-card'},
-    el('div', {class: 'project-icon'}, p.icon),
-    el('div', {class: 'project-name'}, nameEl),
-    descEl,
-    tech,
-    links.children.length ? links : null
-  );
-  card.style.transitionDelay = `${i * 0.1}s`;
-  projectsGrid.appendChild(card);
-});
-
-// Contact
-document.getElementById('contactDesc').textContent = DATA.contact.desc;
-const contactLinks = document.getElementById('contactLinks');
-
-if (DATA.contact.email) {
-  contactLinks.appendChild(el('a', {class: 'contact-link', href: `mailto:${DATA.contact.email}`},
-    svgIcon('email'), DATA.contact.email
-  ));
-}
-if (DATA.contact.linkedin) {
-  contactLinks.appendChild(el('a', {class: 'contact-link', href: DATA.contact.linkedin, target: '_blank'},
-    svgIcon('linkedin'), 'LinkedIn'
-  ));
-}
-if (DATA.contact.github) {
-  contactLinks.appendChild(el('a', {class: 'contact-link', href: DATA.contact.github, target: '_blank'},
-    svgIcon('github'), 'GitHub'
-  ));
-}
-
-document.getElementById('footerText').textContent =
-  `© ${new Date().getFullYear()} ${DATA.name} · Built with love & plain HTML`;
-
-// ── Helpers ───────────────────────────────────
-function todoStyle(text) {
-  if (typeof text === 'string' && text.startsWith('TODO')) {
-    const s = document.createElement('span');
-    s.textContent = text;
-    s.style.cssText = 'background:rgba(251,146,60,0.2);color:#fb923c;border-radius:4px;padding:1px 6px;';
-    return s;
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'html') n.innerHTML = v;
+    else n.setAttribute(k, v);
   }
-  return text;
-}
+  kids.flat().forEach(c => c && n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return n;
+};
+const chips = (items) => el('div', { class: 'chips' }, items.map(t => el('span', { class: 'chip' }, t)));
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-function svgIcon(name) {
-  const paths = {
-    email: '<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    linkedin: '<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/>',
-    github: '<path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="currentColor" clip-rule="evenodd"/>'
-  };
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.innerHTML = paths[name] || '';
-  return svg;
-}
+const ICON = {
+  mail: '<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  linkedin: '<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/>',
+  github: '<path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="currentColor"/>',
+  print: '<path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  instagram: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2" stroke="currentColor" stroke-width="1.9" fill="none"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.9" fill="none"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/>',
+  layers: '<path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  briefcase: '<path d="M20 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M2 12h20" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrow: '<path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const svg = (name) => {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = ICON[name] || '';
+  return s;
+};
 
-// ── Nav toggle ────────────────────────────────
-document.getElementById('navToggle').addEventListener('click', () => {
-  document.getElementById('navLinks').classList.toggle('open');
+/* ── Hero ── */
+$('pName').textContent = DATA.name;
+$('pRole').innerHTML = DATA.role;
+$('pSummary').textContent = DATA.summary;
+$('eyebrow').append(
+  ...(DATA.available ? [el('span', { class: 'dot' })] : []),
+  document.createTextNode(DATA.status)
+);
+
+$('cta').append(
+  el('a', { class: 'btn btn-solid', href: '#contact' }, svg('mail'), 'Get in touch'),
+  el('a', { class: 'btn btn-ghost', href: '#work' }, svg('layers'), 'Recent work'),
+  el('a', { class: 'btn btn-ghost', href: '#experience' }, svg('briefcase'), 'See the experience'),
+  el('button', { class: 'btn btn-ghost', type: 'button', id: 'pdfBtn' }, svg('print'), 'Save as PDF')
+);
+
+DATA.metrics.forEach(m => $('metrics').appendChild(
+  el('div', { class: 'metric' },
+    el('div', { class: 'metric-v' }, m.v),
+    el('div', { class: 'metric-l' }, m.l),
+    el('div', { class: 'metric-n' }, m.n)
+  )
+));
+
+/* ── Now ── */
+DATA.now.forEach(t => $('nowList').appendChild(el('li', { html: t })));
+
+/* ── Case studies ── */
+DATA.cases.forEach(c => {
+  const rows = el('div', { class: 'case-rows' },
+    el('div', { class: 'case-row' }, el('span', { class: 'mono' }, 'Problem'),  el('p', {}, c.problem)),
+    el('div', { class: 'case-row' }, el('span', { class: 'mono' }, 'Approach'), el('p', {}, c.approach)),
+    el('div', { class: 'case-row outcome' }, el('span', { class: 'mono' }, 'Outcome'), el('p', {}, c.outcome))
+  );
+  $('cases').appendChild(
+    el('article', { class: 'case rise', id: 'case-' + slug(c.short) },
+      el('div', { class: 'case-kicker mono' }, c.kicker),
+      el('h3', { class: 'case-title' }, c.title),
+      rows,
+      chips(c.tech)
+    )
+  );
 });
 
-// ── Active nav on scroll ──────────────────────
-const sections = document.querySelectorAll('section[id]');
-const navAs = document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 100) current = s.id;
-  });
-  navAs.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
-  });
-}, { passive: true });
+/* ── Experience ── */
+$('expNote').textContent = DATA.education;
+DATA.jobs.forEach(j => {
+  const body = el('ul', { class: 'job-body' }, j.bullets.map(b => el('li', { html: b })));
+  $('jobs').appendChild(
+    el('div', { class: 'job rise' + (j.compact ? ' compact' : ''), id: 'job-' + slug(j.company) },
+      el('div', { class: 'job-aside' },
+        el('div', { class: 'job-co' }, j.company),
+        el('div', { class: 'job-dates' }, j.dates),
+        el('div', { class: 'job-loc' }, j.location)
+      ),
+      el('div', { class: 'job-main' },
+        el('div', { class: 'job-role' }, j.role),
+        body,
+        chips(j.tech)
+      )
+    )
+  );
+});
 
-// ── Scroll reveal ─────────────────────────────
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      observer.unobserve(e.target);
+/* ── Toolkit ── */
+DATA.kit.forEach(k => $('kit').appendChild(
+  el('div', { class: 'kit-cell rise' }, el('span', { class: 'mono' }, k.label), chips(k.items))
+));
+
+/* ── Contact ── */
+$('contactLead').textContent = DATA.contact.lead;
+$('contactSub').textContent = DATA.contact.sub;
+DATA.contact.socials.forEach(s => $('social').appendChild(
+  el('a', {
+      class: 'social-card', href: s.href, 'aria-label': `${s.name}: ${s.handle}`,
+      ...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
+    },
+    el('span', { class: 'social-ic' }, svg(s.icon)),
+    el('span', { class: 'social-name mono' }, s.name),
+    el('span', { class: 'social-handle' }, s.handle)
+  )
+));
+
+$('footLeft').textContent = `© ${new Date().getFullYear()} ${DATA.name} · ${DATA.contact.location}`;
+
+/* ── Outline ──
+   Built from the same DATA that renders the page, so it can never drift
+   from the sections it points at. */
+const OUTLINE = [
+  { id: 'work',       label: 'Selected engineering work', idx: '01',
+    kids: DATA.cases.map(c => ({ id: 'case-' + slug(c.short), label: c.short })) },
+  { id: 'experience', label: 'Experience', idx: '02',
+    kids: DATA.jobs.map(j => ({ id: 'job-' + slug(j.company), label: j.company })) },
+  { id: 'toolkit',    label: 'Toolkit', idx: '03', kids: [] },
+  { id: 'contact',    label: 'Contact', idx: '04', kids: [] }
+];
+
+const olList = $('olList');
+OUTLINE.forEach(g => {
+  const row = (item, isGroup) => el('li', {},
+    el('a', { class: 'ol-item' + (isGroup ? ' group' : ''), href: `#${item.id}`, title: item.label },
+      el('span', { class: 'ol-tick' }),
+      el('span', { class: 'ol-label' }, isGroup ? `${g.idx} · ${item.label}` : item.label)
+    )
+  );
+  olList.appendChild(row(g, true));
+  g.kids.forEach(k => olList.appendChild(row(k, false)));
+});
+
+const outline = $('outline');
+const olBackdrop = $('olBackdrop');
+const olBtn = $('outlineBtn');
+const isWide = () => matchMedia('(min-width: 1200px)').matches;
+
+function setOutline(open) {
+  const pinned = open && isWide();
+  outline.classList.toggle('is-open', open);
+  outline.classList.toggle('is-pinned', pinned);
+  document.body.classList.toggle('ol-pinned', pinned);
+  olBtn.setAttribute('aria-expanded', String(open));
+  olBackdrop.classList.toggle('show', open && !isWide());
+}
+const toggleOutline = () => setOutline(!outline.classList.contains('is-open'));
+
+olBtn.addEventListener('click', toggleOutline);
+$('olPin').addEventListener('click', toggleOutline);
+olBackdrop.addEventListener('click', () => setOutline(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setOutline(false); });
+olList.addEventListener('click', e => {
+  if (e.target.closest('.ol-item') && !isWide()) setOutline(false);
+});
+matchMedia('(min-width: 1200px)').addEventListener('change', () => setOutline(false));
+
+/* Highlight the deepest outline entry scrolled past. */
+const olLinks = [...olList.querySelectorAll('.ol-item')];
+let olQueued = false;
+function syncOutline() {
+  olQueued = false;
+  const y = window.scrollY + 150;
+  let hit = -1;
+  olLinks.forEach((a, i) => {
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t && t.getBoundingClientRect().top + window.scrollY <= y) hit = i;
+  });
+  olLinks.forEach((a, i) => a.classList.toggle('current', i === hit));
+  const active = olLinks[hit];
+  if (active && (outline.classList.contains('is-open') || outline.matches(':hover'))) {
+    const box = olList.getBoundingClientRect(), row = active.getBoundingClientRect();
+    if (row.top < box.top || row.bottom > box.bottom) {
+      active.scrollIntoView({ block: 'nearest' });
     }
-  });
-}, { threshold: 0.1 });
+  }
+}
+window.addEventListener('scroll', () => {
+  if (!olQueued) { olQueued = true; requestAnimationFrame(syncOutline); }
+}, { passive: true });
+syncOutline();
 
-document.querySelectorAll('.reveal, .exp-item, .skill-card, .project-card').forEach(el => {
-  observer.observe(el);
+/* ── Cursor glow ──
+   Eases toward the pointer and stops the loop once it has caught up, so
+   there is no permanent rAF running. */
+const glow = $('cursorGlow');
+if (glow && matchMedia('(hover: hover)').matches
+         && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty, running = false;
+  const drift = () => {
+    cx += (tx - cx) * 0.11;
+    cy += (ty - cy) * 0.11;
+    glow.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(drift);
+    else running = false;
+  };
+  window.addEventListener('pointermove', e => {
+    tx = e.clientX; ty = e.clientY;
+    glow.classList.add('on');
+    if (!running) { running = true; requestAnimationFrame(drift); }
+  }, { passive: true });
+}
+
+/* Per-card light follows the cursor within the hovered case study. */
+document.querySelectorAll('.case').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+});
+
+/* ── Theme ── */
+const root = document.documentElement;
+const currentTheme = () =>
+  root.getAttribute('data-theme') ||
+  (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+$('themeBtn').addEventListener('click', () => {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('bp-theme', next); } catch (e) {}
+});
+
+/* ── Print ── */
+const doPrint = () => window.print();
+$('printBtn').addEventListener('click', doPrint);
+$('pdfBtn').addEventListener('click', doPrint);
+
+/* ── Mobile menu ── */
+const links = $('navLinks');
+$('navToggle').addEventListener('click', () => links.classList.toggle('open'));
+links.addEventListener('click', e => { if (e.target.tagName === 'A') links.classList.remove('open'); });
+
+/* ── Scroll spy ── */
+const navAnchors = [...document.querySelectorAll('.nav-links a')];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+['work', 'experience', 'toolkit', 'contact'].forEach(id => { const s = $(id); if (s) spy.observe(s); });
+
+/* ── Reveal ── */
+const reveal = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    reveal.unobserve(e.target);
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rise').forEach((n, i) => {
+  n.style.transitionDelay = `${Math.min(i, 5) * 0.04}s`;
+  reveal.observe(n);
 });
 </script>
 </body>

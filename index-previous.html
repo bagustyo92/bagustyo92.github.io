@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="description" content="Bagus Prasetyo — Go Backend Engineer & Tech Lead. Mekari Talenta, eDOT AI Platform, Shopee." />
+  <title>Bagus Prasetyo — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Prevent theme flash
+    (function () {
+      try {
+        var stored = localStorage.getItem('bp-theme');
+        var theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-h: 68px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max: 1100px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0a0d12;
+      --bg-elevated: #11161e;
+      --bg-soft: #161c26;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.07);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #e8eef6;
+      --text-muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-2: #38bdf8;
+      --accent-text: #042f2e;
+      --glow: rgba(45, 212, 191, 0.18);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --hero-mesh-1: rgba(45, 212, 191, 0.16);
+      --hero-mesh-2: rgba(56, 189, 248, 0.12);
+      --grid-line: rgba(148, 163, 184, 0.06);
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f5f8;
+      --bg-elevated: #ffffff;
+      --bg-soft: #e9eef4;
+      --surface: rgba(15, 23, 42, 0.03);
+      --surface-hover: rgba(15, 23, 42, 0.055);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --accent-2: #0369a1;
+      --accent-text: #f0fdfa;
+      --glow: rgba(15, 118, 110, 0.12);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --hero-mesh-1: rgba(15, 118, 110, 0.12);
+      --hero-mesh-2: rgba(3, 105, 161, 0.1);
+      --grid-line: rgba(15, 23, 42, 0.05);
+      color-scheme: light;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 20%, transparent 75%);
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.4;
+      background:
+        radial-gradient(ellipse 50% 40% at 85% 10%, var(--hero-mesh-1), transparent 60%),
+        radial-gradient(ellipse 40% 35% at 10% 30%, var(--hero-mesh-2), transparent 55%);
+    }
+
+    ::selection { background: var(--accent); color: var(--accent-text); }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    a { color: inherit; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(20px, 4vw);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(16px) saturate(1.2);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em;
+      text-decoration: none; color: var(--text);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .nav-logo-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      display: grid; place-items: center;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.875rem; font-weight: 500;
+      padding: 8px 12px; border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text); background: var(--surface);
+    }
+
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer;
+      display: grid; place-items: center;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .icon-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: translateY(-1px); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .theme-btn .icon-sun { display: none; }
+    html[data-theme="light"] .theme-btn .icon-moon { display: none; }
+    html[data-theme="light"] .theme-btn .icon-sun { display: block; }
+
+    .nav-toggle { display: none; }
+
+    @media (max-width: 760px) {
+      .nav-toggle { display: grid; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        background: var(--bg-elevated); flex-direction: column; gap: 4px;
+        padding: 12px; border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 14px; border-radius: 10px; }
+    }
+
+    /* ── Layout ── */
+    main { position: relative; z-index: 1; }
+    section {
+      padding: 104px max(20px, 5vw);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 2.6rem); font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 40px;
+    }
+    .section-title span { color: var(--accent); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+      padding-top: calc(var(--nav-h) + 48px); padding-bottom: 80px;
+      position: relative;
+    }
+    .hero-panel {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(28px, 5vw, 48px);
+      background:
+        linear-gradient(160deg, var(--surface), transparent 55%),
+        var(--bg-elevated);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-panel::before {
+      content: '';
+      position: absolute; inset: auto -20% -40% 40%;
+      height: 280px;
+      background: radial-gradient(circle, var(--glow), transparent 65%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      border-radius: 999px; padding: 7px 14px;
+      font-size: 0.8rem; font-weight: 600; width: fit-content;
+      margin-bottom: 22px;
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 0.65s 0.05s var(--ease) forwards;
+    }
+    .hero-tag::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 8vw, 4.8rem); font-weight: 700;
+      letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 18px;
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 0.65s 0.15s var(--ease) forwards;
+    }
+    .hero-name .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-headline {
+      font-size: clamp(1.05rem, 2.2vw, 1.28rem); color: var(--text-muted);
+      max-width: 640px; margin-bottom: 32px; line-height: 1.7;
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 0.65s 0.28s var(--ease) forwards;
+    }
+    .hero-cta {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 0.65s 0.4s var(--ease) forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px;
+      font-weight: 600; font-size: 0.92rem; text-decoration: none;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s, border-color 0.2s;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2)));
+      color: var(--accent-text);
+      box-shadow: 0 10px 28px var(--glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); transform: translateY(-2px); border-color: var(--border-strong); }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18); }
+      50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.05); }
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: start;
+    }
+    .about-text p {
+      color: var(--text-muted); margin-bottom: 16px; font-size: 1.02rem; line-height: 1.8;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 18px; text-align: center;
+      transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.1rem; font-weight: 700; letter-spacing: -0.03em;
+      color: var(--accent); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.74rem; color: var(--text-muted); margin-top: 8px;
+      text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+    }
+    @media (max-width: 760px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Experience ── */
+    #experience {
+      background: linear-gradient(to bottom, transparent, var(--bg-soft) 8%, var(--bg-soft) 92%, transparent);
+      max-width: none; padding-left: 0; padding-right: 0;
+    }
+    #experience .section-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 max(20px, 5vw);
+    }
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
+      border-radius: 2px; opacity: 0.7;
+    }
+    .exp-item {
+      position: relative; margin-bottom: 28px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 24px;
+      opacity: 0; transform: translateX(-18px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease), border-color 0.25s, box-shadow 0.25s;
+    }
+    .exp-item.visible { opacity: 1; transform: translateX(0); }
+    .exp-item:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .exp-item::before {
+      content: ''; position: absolute; left: -27px; top: 28px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2.5px solid var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .exp-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem; font-weight: 650; letter-spacing: -0.02em;
+    }
+    .exp-company { font-size: 0.95rem; color: var(--accent); font-weight: 650; margin-top: 4px; }
+    .exp-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; margin-bottom: 12px; }
+    .exp-date, .exp-loc {
+      font-size: 0.8rem; color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 10px;
+    }
+    .exp-body { color: var(--text-muted); font-size: 0.94rem; line-height: 1.7; }
+    .exp-body ul { padding-left: 18px; }
+    .exp-body li { margin-bottom: 7px; }
+    .exp-body li:last-child { margin-bottom: 0; color: var(--text); font-weight: 500; }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+    }
+    .skill-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), border-color 0.25s, box-shadow 0.25s;
+    }
+    .skill-card.visible { opacity: 1; transform: translateY(0); }
+    .skill-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); transform: translateY(-3px); }
+    .skill-category {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    .skill-card-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem; font-weight: 650; margin-bottom: 14px; letter-spacing: -0.02em;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; font-weight: 550;
+    }
+
+    /* ── Projects ── */
+    #projects {
+      background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg-elevated) 70%, transparent) 10%, color-mix(in srgb, var(--bg-elevated) 70%, transparent) 90%, transparent);
+      max-width: none; padding-left: 0; padding-right: 0;
+    }
+    #projects .section-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 max(20px, 5vw);
+    }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
+    }
+    .project-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), border-color 0.25s, box-shadow 0.25s;
+    }
+    .project-card.visible { opacity: 1; transform: translateY(0); }
+    .project-card:hover {
+      border-color: color-mix(in srgb, var(--accent-2) 45%, var(--border));
+      box-shadow: var(--shadow); transform: translateY(-5px);
+    }
+    .project-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.35rem;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3;
+    }
+    .project-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; flex: 1; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tech-chip {
+      background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+      color: var(--accent-2);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 22%, transparent);
+      border-radius: 8px; padding: 4px 9px; font-size: 0.74rem; font-weight: 550;
+    }
+    .project-links { display: flex; gap: 14px; }
+    .project-link {
+      font-size: 0.82rem; font-weight: 650; color: var(--accent);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .project-link:hover { color: var(--text); }
+
+    /* ── Contact ── */
+    #contact { text-align: center; padding-bottom: 80px; }
+    .contact-panel {
+      border: 1px solid var(--border); border-radius: 28px;
+      background: var(--bg-elevated); padding: clamp(32px, 5vw, 48px);
+      box-shadow: var(--shadow);
+    }
+    .contact-desc {
+      color: var(--text-muted); font-size: 1.05rem; max-width: 480px;
+      margin: -24px auto 32px; line-height: 1.7;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 18px; text-decoration: none;
+      color: var(--text); font-weight: 600; font-size: 0.88rem;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .contact-link:hover {
+      background: var(--surface-hover); border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 28px 20px 40px;
+      color: var(--text-muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+    <span class="nav-logo-mark">BP</span>
+    <span>Bagus Prasetyo</span>
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+<section id="hero">
+  <div class="hero-panel">
+    <div class="hero-tag" id="heroTag">Available for opportunities</div>
+    <h1 class="hero-name">Hi, I'm <span class="grad" id="heroName">Bagus Prasetyo</span></h1>
+    <p class="hero-headline" id="heroHeadline">Loading…</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+      <a class="btn btn-secondary" href="#experience">View my work ↓</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <p class="section-label">Who I am</p>
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="about-grid">
+    <div class="about-text reveal" id="aboutText"></div>
+    <div class="stats-grid" id="statsGrid"></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="section-label">Toolkit</p>
+  <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-panel">
+    <p class="section-label">Say hello</p>
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <p class="contact-desc" id="contactDesc"></p>
+    <div class="contact-links" id="contactLinks"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p id="footerText"></p>
+</footer>
+
+<script>
+// ════════════════════════════════════════════════
+//  ✏️  EDIT YOUR CONTENT HERE — nothing else needs changing
+// ════════════════════════════════════════════════
+const DATA = {
+  name: "Bagus Prasetyo",
+  headline: "Backend Engineer & Tech Lead — Go, distributed systems, and platform reliability across Mekari Talenta and eDOT's AI platform.",
+  available: true,
+
+  about: [
+    "I build and harden Mekari Talenta, Indonesia's HR and payroll platform. Day to day that means Go services, a large PHP/Yii core, and the seams between them — attendance-device integrations, credential security, payroll and forms APIs, LMS delivery, and the graceful-shutdown/tracing/coverage work that keeps all of it boring in production.",
+    "Currently focused on: Shipping Knowledge Base & Encyclopedia for Talenta LMS — Gacoan Phase-2, backend and front end. Moving touchless device endpoints off the PHP core into integration-service (Go, hexagonal, sqlc-only). Hardening the company-identity cache — bounding TTL by super-admin resign date (TD-10260).",
+    "Earlier I shipped production systems at Shopee, TaniHub, Blue Bird Group, Bukalapak and beyond — from 3PL logistics integrations to embedded IoT. I care about system reliability, clean architecture, feature-flagged rollouts, and the unglamorous work that keeps services boring in production.",
+    "B.Eng. Computer Engineering, Universitas Brawijaya (2014–2018) · Google Cloud certified. Currently open to new backend opportunities.",
+  ],
+
+  stats: [
+    { num: "441",  label: "commits merged" },
+    { num: "166",  label: "pull requests" },
+    { num: "12",  label: "repositories" },
+    { num: "97.1%",  label: "unit-test coverage" },
+  ],
+
+  experience: [
+    {
+      title: "Backend Engineer — Talenta",
+      company: "Mekari",
+      dates: "May 2025 – Present",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Ship across 12 repositories of the Talenta HR platform — Go services (talenta-data-api, form-service, disbursement-service, notification-service, integration-service, talenta-lms-be), a PHP/Yii core, Laravel backyard APIs and Vue front ends — 441 commits and 166 merged pull requests to date.",
+        "Touchless & device integrations: authored the RFC, POC and phased rollout for at-rest credential encryption across Hikvision, ZKTeco and Fingerspot; built the Fingerspot attendance integration end to end (sync, backdate API, Kafka consumer, deployment templates, split-fetch backfill); migrated Hikvision endpoints onto integration-service.",
+        "Talenta LMS (Gacoan Phase-2): delivered Knowledge Base / Encyclopedia across backend and front end, plus learning-path workflows — supervisor notifications on incomplete paths, assignment emails, certificate-based completion, due-date reminder ticks and an on-demand cron trigger for testing.",
+        "Payroll, forms & billing: v3 payroll report and payroll-info list endpoints with matching Kong/MAG gateway scopes, overtime and leave-compensation rule API v3, streaming form exports, batched approval-note fetching, and solution/billing integration across core and backyard including Kafka event publishers.",
+        "Reliability: graceful shutdown across HTTP and cron binaries, OpenTelemetry tracing and runtime metrics, readiness probes, Kafka lag and DLQ root-cause analysis, production panic fixes, and a unit-test coverage gate raised from 95.8% to 97.1%.",
+        "Developer tooling: three MCP servers for review, PR and deployment automation; a 13-strategy mock API server; and shared code-review protocols adopted across editors.",
+        "Tech Stack: Go, PHP (Yii), PHP (Laravel), Vue, TypeScript, MySQL, Redis, Kafka, RabbitMQ, sqlc, GORM, Docker, Kubernetes, Helm, OpenTelemetry, Grafana, Bitbucket Pipelines",
+      ]
+    },
+    {
+      title: "Tech Lead — AI Platform (Freelance)",
+      company: "eDOT",
+      dates: "Aug 2025 – May 2026",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Led the AI platform engineering team as freelance tech lead, bridging data-company pipelines into in-house AI modules and owning system-design review.",
+        "Greenfielded fs-automation-service — a hexagonal Go service for financial-statement automation: project lifecycle, multi-version calculation engines, imports and exports, and approval flows with e-sign webhooks.",
+        "Engagement ended May 2026 with a company-wide efficiency layoff across Engineering.",
+        "Tech Stack: Go, Fiber, MongoDB, RabbitMQ, gRPC, AWS S3, OpenTelemetry, Kubernetes",
+      ]
+    },
+    {
+      title: "Backend Engineer",
+      company: "Shopee",
+      dates: "Jul 2022 – Apr 2025",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Led cross-border shipping integrations and ran the handover from the Shenzhen supply-chain team to Indonesia, optimising 3PL logistics services.",
+        "Onboarded new logistics partners, improved system scalability, and carried on-duty debugging with production monitoring.",
+        "Mentored new joiners through onboarding and knowledge transfer.",
+        "Tech Stack: Go, Python, Django, Celery, Kafka, gRPC, Redis, Grafana, Docker",
+      ]
+    },
+    {
+      title: "Backend Engineer",
+      company: "TaniHub",
+      dates: "Nov 2021 – Jul 2022",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Worked customer-facing and B2B marketplace platforms; led the migration of legacy services to Go for scalability.",
+        "Integrated order management with the warehouse system and introduced event-driven flows over RabbitMQ; raised unit-test coverage and built data-sync processes for consistency.",
+        "Tech Stack: Go, Node.js, MySQL, Redis, RabbitMQ, Kubernetes, GCP, Jenkins",
+      ]
+    },
+    {
+      title: "Backend Engineer — Technical Lead, HR Squad",
+      company: "Blue Bird Group",
+      dates: "Feb 2021 – Nov 2021",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Led a cross-functional squad building HR systems, reporting to the General Manager and Engineering Manager.",
+        "Delivered online driver recruitment, assessment, employee management, digital absence tracking and SAP integration; designed a custom RBAC system and held 80%+ unit-test coverage.",
+        "Tech Stack: Go, PostgreSQL, gRPC, Redis, Google Pub/Sub, Kubernetes, Jenkins, SAP",
+      ]
+    },
+    {
+      title: "Backend Engineer",
+      company: "Nusatek.id",
+      dates: "Jan 2020 – Feb 2021",
+      location: "Jakarta, Indonesia",
+      bullets: [
+        "Built a payment service integrating Nicepay, LinkAja and DANA, and a PPOB virtual-product service for top-ups and bill payments.",
+        "Created a JWT-based RBAC authentication service and a facility reservation system with booking, payments and dashboards.",
+        "Tech Stack: Go, Echo, GORM, MySQL, Firebase",
+      ]
+    },
+    {
+      title: "Embedded Engineer",
+      company: "Bukalapak",
+      dates: "Jun 2018 – Sep 2019",
+      location: "Greater Jakarta, Indonesia",
+      bullets: [
+        "Led O2O technology innovation for Mitra Bukalapak partners; developed BukaKiosk, a self-service retail kiosk with QR payment.",
+        "Built an interactive smart LED display for real-time kiosk messaging on ESP32 and MQTT.",
+        "Tech Stack: C, ESP32, MQTT, QR payment, LED matrix",
+      ]
+    },
+    {
+      title: "Embedded Systems Engineer · IT Intern",
+      company: "Earlier",
+      dates: "2017 – 2018",
+      location: "PT Delameta Bilano · PT WIKA Gedung Tbk",
+      bullets: [
+        "Modernised the Kain Wangi laundry payment system from cash to cashless with e-money and member cards, a smart queue system, RFID/NFC and a Qt-based cashier GUI.",
+        "Built the WG Dashboard Android app for PT WIKA Gedung employees, with a team commenting system and Firebase push notifications.",
+        "Tech Stack: C++, Qt, C#, Java (Android), MySQL, Firebase",
+      ]
+    },
+  ],
+
+  skills: [
+    {
+      category: "Languages",
+      title: "Languages",
+      tags: ["Go", "PHP", "TypeScript", "Python", "Java", "C / C++"]
+    },
+    {
+      category: "Backend",
+      title: "Backend",
+      tags: ["Chi", "Echo", "Fiber", "Yii", "Laravel", "Vue", "gRPC", "REST"]
+    },
+    {
+      category: "Data",
+      title: "Data",
+      tags: ["MySQL", "PostgreSQL", "Redis", "MongoDB", "sqlc", "GORM", "Firebase"]
+    },
+    {
+      category: "Messaging",
+      title: "Messaging",
+      tags: ["Kafka", "RabbitMQ", "Google Pub/Sub", "MQTT"]
+    },
+    {
+      category: "Platform",
+      title: "Platform",
+      tags: ["Docker", "Kubernetes", "Helm", "GCP", "Bitbucket Pipelines", "Jenkins", "OpenTelemetry", "Grafana"]
+    },
+    {
+      category: "Practices",
+      title: "Practices",
+      tags: ["Hexagonal architecture", "Feature-flagged rollout", "RFC / ADR", "TDD & coverage gates", "RBAC", "SSO · HMAC · JWT"]
+    },
+    {
+      category: "AI-assisted",
+      title: "AI-assisted",
+      tags: ["Claude Code", "MCP servers", "Agent skills", "Review protocols"]
+    },
+    {
+      category: "Domains",
+      title: "Domains",
+      tags: ["HR & payroll", "LMS", "Attendance devices", "Payments", "3PL logistics", "Embedded / IoT"]
+    },
+  ],
+
+  projects: [
+    {
+      icon: "🔒",
+      name: "Encrypting touchless device credentials at rest, across a PHP monolith and a Go service",
+      desc: "A security audit found five database columns holding attendance-device credentials in plaintext — Hikvision username and password, ZKTeco access token, Fingerspot API token, officeless integration token. Every one of them was read by both a PHP/Yii monolith and a Go service, so nothing could be changed on one side alone. All three device vendors encrypted across talenta-core, its upstream API and talenta-data-api. When the pre-production plaintext drop crashed unrelated…",
+      tech: ["Go", "PHP / Yii", "MySQL", "AES-256-CBC", "Feature flags", "Helm"],
+      live: "",
+      repo: ""
+    },
+    {
+      icon: "📚",
+      name: "Knowledge Base mode for Talenta LMS, without forking the course model",
+      desc: "Product needed a course to become a Knowledge Base article — no enrollment, no grading, no due dates, no certificate — without duplicating the course model or breaking the many code paths that assume every course is trainable. Fifteen backend and four front-end tickets merged inside two weeks. Knowledge Base courses are invisible to every learner-progress mechanism by construction rather than by patching each report after the fact.",
+      tech: ["Go", "Vue", "MySQL", "Cron workers", "Feature flags"],
+      live: "",
+      repo: ""
+    },
+    {
+      icon: "📤",
+      name: "Constant-memory submission exports, rolled out behind a flag",
+      desc: "Single-form submission exports buffered every row in memory before uploading, and large tenants were OOM-killing the export worker. Exports run in constant memory. Rolled out flag-first with load testing on pre-production and a revert path that got used twice before the final enable — and the one real trade-off, a row order that differs from the buffered path, is documented rather than discovered later.",
+      tech: ["Go", "io.Pipe", "Object storage", "Feature flags", "Load testing"],
+      live: "",
+      repo: ""
+    },
+    {
+      icon: "📡",
+      name: "Making the Go fleet survivable and diagnosable",
+      desc: "Services were being killed mid-work on every deploy, and Kafka consumer-lag spikes had no traceable cause — messages were disappearing with nothing to point at. No more truncated cron runs on deploy, and lag incidents became diagnosable instead of anecdotal. Pushed the repository's unit-test coverage gate from 95.8% to 97.1% along the way.",
+      tech: ["Go", "OpenTelemetry", "Kafka", "Grafana", "Kubernetes"],
+      live: "",
+      repo: ""
+    },
+    {
+      icon: "🏗️",
+      name: "integration-service — greenfield, and the first endpoints off the monolith",
+      desc: "talenta-core carries touchless device endpoints that keep loading a PHP monolith nobody wants to grow. Standing up a new service that calls core over HTTP would just move the load, not remove it. A boilerplate other engineers now build on, and the first endpoints serving identical responses without core in the path.",
+      tech: ["Go", "sqlc", "mockery", "MySQL", "Hexagonal architecture"],
+      live: "",
+      repo: ""
+    },
+    {
+      icon: "🧪",
+      name: "Mock Service — thirteen auth gates in one Go binary",
+      desc: "Talenta sits behind thirteen distinct inbound auth patterns. Front-end and integration work stalled every time the real upstream wasn't ready, and hand-rolled mocks never reproduced the auth layer correctly. Shipped embedded inside talenta-data-api and deployed to pre-production via Helm. Front-end and backend now progress in parallel instead of queueing behind whichever upstream is late.",
+      tech: ["Go", "Chi", "GORM", "SQLite / MySQL", "Helm"],
+      live: "",
+      repo: ""
+    },
+    {
+      icon: "🤖",
+      name: "Three MCP servers, and a review bar that travels with them",
+      desc: "Code review, PR creation and release bookkeeping were manual and inconsistent across a dozen repositories — every engineer's review depth and every release doc looked different. The same review bar and the same release paperwork across every repository, driven from the editor, and shared across Claude Code, Cursor and VS Code.",
+      tech: ["Go", "TypeScript", "MCP", "Bitbucket API", "Confluence API"],
+      live: "",
+      repo: ""
+    },
+    {
+      icon: "📊",
+      name: "fs-automation-service — Financial Statement Automation (eDOT)",
+      desc: "Greenfielded as Freelance Tech Lead on eDOT's AI platform team. Hexagonal Go service for financial-statement automation: project lifecycle, multi-version calculation engines, imports and exports, approval flows with e-sign webhooks, and a runtime of Fiber gateway, RabbitMQ consumers, cron workers, MongoDB, Redis, S3, and OpenTelemetry on Kubernetes. Engagement bridged data-company pipelines into in-house AI modules; ended May 2026 with a company-wide efficiency layoff across Engineering.",
+      tech: ["Go", "Fiber", "MongoDB", "RabbitMQ", "gRPC", "AWS S3", "OpenTelemetry", "Kubernetes"],
+      live: "",
+      repo: ""
+    },
+  ],
+
+  contact: {
+    desc: "Open to backend and platform roles, and to interesting conversations about Go, distributed systems and the unglamorous work that keeps them up.",
+    email: "bagustyo92@gmail.com",
+    linkedin: "https://www.linkedin.com/in/bagus-prasetyo-697476131/",
+    github: "https://github.com/bagustyo92"
+  }
+};
+
+
+// ════════════════════════════════════════════════
+//  END OF EDITABLE CONTENT
+// ════════════════════════════════════════════════
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === 'class') node.className = v;
+    else if (k === 'html') node.innerHTML = v;
+    else node.setAttribute(k, v);
+  });
+  children.flat().forEach(c => c && node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return node;
+}
+
+document.querySelector('#heroHeadline').textContent = DATA.headline;
+document.querySelector('#heroName').textContent = DATA.name;
+if (!DATA.available) document.querySelector('#heroTag').style.display = 'none';
+
+const aboutDiv = document.getElementById('aboutText');
+DATA.about.forEach(p => {
+  const para = el('p', {}, p);
+  if (p.startsWith('TODO')) para.style.cssText = 'background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.4);border-radius:8px;padding:12px 16px;color:#fb923c;';
+  aboutDiv.appendChild(para);
+});
+
+const statsDiv = document.getElementById('statsGrid');
+DATA.stats.forEach(s => {
+  statsDiv.appendChild(el('div', {class: 'stat-card reveal'},
+    el('div', {class: 'stat-num'}, s.num),
+    el('div', {class: 'stat-label'}, s.label)
+  ));
+});
+
+const timeline = document.getElementById('timeline');
+DATA.experience.forEach(exp => {
+  const bullets = el('ul', {});
+  exp.bullets.forEach(b => {
+    const li = el('li', {}, b);
+    if (b.startsWith('TODO')) li.style.cssText = 'color:#fb923c;background:rgba(251,146,60,0.1);border-radius:4px;padding:2px 6px;list-style:none;';
+    bullets.appendChild(li);
+  });
+
+  const item = el('div', {class: 'exp-item'},
+    el('div', {class: 'exp-header'},
+      el('div', {class: 'exp-title'}, todoStyle(exp.title)),
+      el('div', {class: 'exp-company'}, todoStyle(exp.company)),
+      el('div', {class: 'exp-meta'},
+        el('span', {class: 'exp-date'}, exp.dates),
+        exp.location ? el('span', {class: 'exp-loc'}, exp.location) : null
+      )
+    ),
+    el('div', {class: 'exp-body'}, bullets)
+  );
+  timeline.appendChild(item);
+});
+
+const skillsGrid = document.getElementById('skillsGrid');
+DATA.skills.forEach((sk, i) => {
+  const tags = el('div', {class: 'skill-tags'});
+  sk.tags.forEach(t => {
+    const chip = el('span', {class: 'skill-tag'}, t);
+    if (t.startsWith('TODO')) chip.style.cssText = 'background:rgba(251,146,60,0.15);color:#fb923c;border-color:rgba(251,146,60,0.4);';
+    tags.appendChild(chip);
+  });
+  const card = el('div', {class: 'skill-card'},
+    el('div', {class: 'skill-category'}, sk.category),
+    el('div', {class: 'skill-card-title'}, sk.title),
+    tags
+  );
+  card.style.transitionDelay = `${i * 0.06}s`;
+  skillsGrid.appendChild(card);
+});
+
+const projectsGrid = document.getElementById('projectsGrid');
+DATA.projects.forEach((p, i) => {
+  const tech = el('div', {class: 'project-tech'});
+  p.tech.forEach(t => {
+    const chip = el('span', {class: 'tech-chip'}, t);
+    if (t.startsWith('TODO')) chip.style.cssText = 'background:rgba(251,146,60,0.1);color:#fb923c;border-color:rgba(251,146,60,0.3);';
+    tech.appendChild(chip);
+  });
+  const links = el('div', {class: 'project-links'});
+  if (p.live) links.appendChild(el('a', {class: 'project-link', href: p.live, target: '_blank', rel: 'noopener'}, '↗ Live'));
+  if (p.repo) links.appendChild(el('a', {class: 'project-link', href: p.repo, target: '_blank', rel: 'noopener'}, '⌥ Repo'));
+
+  const nameEl = todoStyle(p.name);
+  const descEl = el('p', {class: 'project-desc'}, p.desc);
+  if (p.desc.startsWith('TODO')) descEl.style.cssText = 'color:#fb923c;';
+
+  const card = el('div', {class: 'project-card'},
+    el('div', {class: 'project-icon'}, p.icon),
+    el('div', {class: 'project-name'}, nameEl),
+    descEl,
+    tech,
+    links.children.length ? links : null
+  );
+  card.style.transitionDelay = `${i * 0.07}s`;
+  projectsGrid.appendChild(card);
+});
+
+document.getElementById('contactDesc').textContent = DATA.contact.desc;
+const contactLinks = document.getElementById('contactLinks');
+if (DATA.contact.email) {
+  contactLinks.appendChild(el('a', {class: 'contact-link', href: `mailto:${DATA.contact.email}`},
+    svgIcon('email'), DATA.contact.email
+  ));
+}
+if (DATA.contact.linkedin) {
+  contactLinks.appendChild(el('a', {class: 'contact-link', href: DATA.contact.linkedin, target: '_blank', rel: 'noopener'},
+    svgIcon('linkedin'), 'LinkedIn'
+  ));
+}
+if (DATA.contact.github) {
+  contactLinks.appendChild(el('a', {class: 'contact-link', href: DATA.contact.github, target: '_blank', rel: 'noopener'},
+    svgIcon('github'), 'GitHub'
+  ));
+}
+
+document.getElementById('footerText').innerHTML =
+  `© ${new Date().getFullYear()} ${DATA.name} · <a href="index-legacy.html">Legacy theme</a>`;
+
+function todoStyle(text) {
+  if (typeof text === 'string' && text.startsWith('TODO')) {
+    const s = document.createElement('span');
+    s.textContent = text;
+    s.style.cssText = 'background:rgba(251,146,60,0.2);color:#fb923c;border-radius:4px;padding:1px 6px;';
+    return s;
+  }
+  return text;
+}
+
+function svgIcon(name) {
+  const paths = {
+    email: '<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    linkedin: '<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/>',
+    github: '<path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="currentColor" clip-rule="evenodd"/>'
+  };
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.innerHTML = paths[name] || '';
+  return svg;
+}
+
+// Theme toggle
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('bp-theme', next); } catch (e) {}
+});
+
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navAs.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+  });
+}, { passive: true });
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .exp-item, .skill-card, .project-card').forEach(node => {
+  observer.observe(node);
+});
+</script>
+</body>
+</html>
