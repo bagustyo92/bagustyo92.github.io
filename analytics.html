@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" id="metaDesc" content="Live GitHub release and project analytics for Bagus Prasetyo's shipped apps and portfolio." />
+  <title>Analytics | Bagus Prasetyo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('bp-theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent" id="skipLink">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">BP</span>
+        <span>Bagus Prasetyo</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#launchpad" id="navLaunchpad">Launchpad</a></li>
+          <li><a href="index.html#story" id="navStory">Experience</a></li>
+          <li><a href="index.html#systems" id="navSystems">Systems Work</a></li>
+          <li><a href="analytics.html" aria-current="page" id="navAnalytics">Analytics</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="false">ID</button>
+        </div>
+
+        <a class="icon-btn desktop-only" href="index.html" id="backPortfolioBtn" style="text-decoration:none; padding:0 12px;"></a>
+
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="menuToggleLabel">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html" id="mNavHome">Back to Portfolio</a></li>
+        <li><a href="index.html#launchpad" id="mNavLaunchpad">Launchpad</a></li>
+        <li><a href="index.html#story" id="mNavStory">Experience</a></li>
+        <li><a href="analytics.html" aria-current="page" id="mNavAnalytics">Analytics</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="mainContent">
+    <section class="dash-hero">
+      <div class="wrap dash-hero-row">
+        <div>
+          <span class="chapter-num" id="dashKicker"></span>
+          <h1 class="dash-title" id="dashTitle"></h1>
+          <p class="dash-sub" id="dashSub"></p>
+        </div>
+        <div class="dash-meta">
+          <span class="status-pill status-live" id="ghStatusPill"></span>
+          <button type="button" class="btn btn-secondary" id="refreshBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Live GitHub Releases (AgentNotch) -->
+    <section class="dash-section" aria-labelledby="releasesHeading">
+      <div class="wrap">
+        <div class="band-head" style="margin-bottom: 22px;">
+          <div>
+            <span class="chapter-num" id="relKicker"></span>
+            <h2 class="band-title" id="releasesHeading" style="font-size: clamp(1.4rem, 2.8vw, 1.95rem);"></h2>
+          </div>
+          <span class="mono" style="font-size:0.78rem; color:var(--ink-3);" id="lastSynced"></span>
+        </div>
+
+        <div id="releasesContainer"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Live Shipped Repositories Registry -->
+    <section class="dash-section" aria-labelledby="reposHeading">
+      <div class="wrap">
+        <div class="band-head" style="margin-bottom: 22px;">
+          <div>
+            <span class="chapter-num" id="repoKicker"></span>
+            <h2 class="band-title" id="reposHeading" style="font-size: clamp(1.4rem, 2.8vw, 1.95rem);"></h2>
+          </div>
+          <p class="band-intro" id="repoIntro"></p>
+        </div>
+
+        <div id="reposContainer"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Cross-Site Visitors, Project Clicks & Retention (Collector-ready / Honest Coming Soon) -->
+    <section class="dash-section" aria-labelledby="trafficHeading">
+      <div class="wrap">
+        <div class="band-head" style="margin-bottom: 22px;">
+          <div>
+            <span class="chapter-num" id="trafficKicker"></span>
+            <h2 class="band-title" id="trafficHeading" style="font-size: clamp(1.4rem, 2.8vw, 1.95rem);"></h2>
+          </div>
+          <span class="status-pill status-soon" id="collectorStatusPill"></span>
+        </div>
+
+        <div id="collectorContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span id="footerCopy"></span>
+      <div class="footer-links">
+        <a href="index.html" id="footHome">Back to Portfolio</a>
+        <a href="https://github.com/bagustyo92" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const CFG = window.ANALYTICS_CONFIG;
+      const PROFILE = window.PORTFOLIO_DATA.profile;
+      const $ = (id) => document.getElementById(id);
+
+      const COPY = {
+        en: {
+          pageTitle: 'Analytics | Bagus Prasetyo',
+          skip: 'Skip to main content',
+          nav: { launchpad: 'Launchpad', story: 'Experience', systems: 'Systems Work', analytics: 'Analytics', back: 'Back to Portfolio', menu: 'Menu', close: 'Close', theme: 'Toggle light and dark theme' },
+          hero: {
+            kicker: 'Public Telemetry · Verified Data Only',
+            title: 'Project & Portfolio Analytics',
+            sub: 'Live distribution metrics fetched directly from the GitHub API for shipped projects, paired with collector-ready panels for cross-site visitors and retention.',
+            livePill: 'GitHub API: Live',
+            loadingPill: 'GitHub API: Loading',
+            errPill: 'GitHub API: Unavailable',
+            refresh: 'Refresh live data'
+          },
+          releases: {
+            kicker: '01 / Native macOS Distribution',
+            title: 'AgentNotch Release Downloads',
+            loading: 'Loading release download counts from GitHub API...',
+            empty: 'No published releases found for agent-notch yet.',
+            error: 'Could not reach GitHub API right now (rate limit or offline).',
+            retry: 'Retry fetch',
+            totalDownloads: 'Total release downloads',
+            totalNote: 'Across all published AgentNotch assets',
+            latestVersion: 'Latest release',
+            published: 'Published',
+            releasesCount: 'Published releases',
+            releasesNote: 'Tracked via GitHub Releases API',
+            chartTitle: 'Downloads by AgentNotch release version',
+            chartSub: 'Exact asset download counts (DMG / archives)',
+            downloadsUnit: 'dl'
+          },
+          repos: {
+            kicker: '02 / Shipped Projects Registry',
+            title: 'Live GitHub Repository Activity',
+            intro: 'Real-time stars, primary language, and last push date across the landing page and shipped personal projects.',
+            loading: 'Loading live repository metadata from GitHub API...',
+            error: 'Could not load repository metadata from GitHub API.',
+            colProject: 'Project',
+            colCategory: 'Type',
+            colLang: 'Language',
+            colStars: 'Stars',
+            colUpdated: 'Last Pushed',
+            colLinks: 'Links',
+            openLive: 'Live',
+            openRepo: 'Repo'
+          },
+          traffic: {
+            kicker: '03 / Cross-Site Web Telemetry',
+            title: 'Visitors, Project Launches & Retention',
+            soonPill: 'Collector: Coming soon',
+            connectedPill: 'Collector: Connected',
+            cards: [
+              {
+                title: 'Total & Unique Visitors',
+                badge: 'Coming soon',
+                desc: 'Daily and 30-day unique visitors across bagustyo92.github.io, KiddoPlay, House Airflow 3D, and WAiNK Web. No numbers are displayed until a real collector endpoint is wired.'
+              },
+              {
+                title: 'Project Launch Click-Throughs',
+                badge: 'Coming soon',
+                desc: 'Tracks which live apps visitors open from the Launchpad and compares adoption across AgentNotch, WAiNK, KiddoPlay, and House Airflow 3D.'
+              },
+              {
+                title: '7-Day & 30-Day Returning Retention',
+                badge: 'Coming soon',
+                desc: 'Privacy-preserving returning-visitor cohorts computed via daily rotating hashes (zero cookies, zero PII), ready to render once the collector backend is deployed.'
+              }
+            ],
+            specSummary: 'Collector Integration Spec (Ready in data.js -> ANALYTICS_CONFIG.collectorEndpoint)',
+            specNote: 'Deploy a lightweight collector (for example Vercel Serverless + Upstash Redis or Cloudflare Worker) that serves GET /stats returning this JSON shape, then paste its URL into ANALYTICS_CONFIG.collectorEndpoint in data.js. This page will switch from Coming soon to live charts automatically.'
+          },
+          synced: 'Updated at'
+        },
+        id: {
+          pageTitle: 'Analitik | Bagus Prasetyo',
+          skip: 'Langsung ke konten utama',
+          nav: { launchpad: 'Proyek Live', story: 'Pengalaman', systems: 'Studi Kasus', analytics: 'Analitik', back: 'Kembali ke Portfolio', menu: 'Menu', close: 'Tutup', theme: 'Ganti tema terang dan gelap' },
+          hero: {
+            kicker: 'Telemetri Publik · Hanya Data Nyata',
+            title: 'Analitik Proyek & Portfolio',
+            sub: 'Metrik distribusi live yang diambil langsung dari GitHub API untuk proyek yang sudah rilis, dilengkapi panel siap sambung untuk trafik pengunjung dan retensi lintas proyek.',
+            livePill: 'GitHub API: Live',
+            loadingPill: 'GitHub API: Memuat',
+            errPill: 'GitHub API: Gagal Memuat',
+            refresh: 'Muat ulang data'
+          },
+          releases: {
+            kicker: '01 / Distribusi Native macOS',
+            title: 'Unduhan Rilis AgentNotch',
+            loading: 'Memuat jumlah unduhan rilis dari GitHub API...',
+            empty: 'Belum ada rilis publik yang ditemukan untuk agent-notch.',
+            error: 'Tidak dapat menghubungi GitHub API saat ini (rate limit atau koneksi terputus).',
+            retry: 'Coba lagi',
+            totalDownloads: 'Total unduhan rilis',
+            totalNote: 'Gabungan seluruh aset rilis AgentNotch',
+            latestVersion: 'Rilis terbaru',
+            published: 'Dirilis',
+            releasesCount: 'Jumlah rilis publik',
+            releasesNote: 'Diambil langsung dari GitHub Releases API',
+            chartTitle: 'Unduhan per versi rilis AgentNotch',
+            chartSub: 'Jumlah unduhan aset nyata (DMG / arsip)',
+            downloadsUnit: 'unduh'
+          },
+          repos: {
+            kicker: '02 / Registri Proyek Live',
+            title: 'Aktivitas Repositori GitHub',
+            intro: 'Data bintang, bahasa utama, dan tanggal push terakhir secara live untuk beranda ini serta proyek personal yang sudah rilis.',
+            loading: 'Memuat metadata repositori dari GitHub API...',
+            error: 'Gagal memuat metadata repositori dari GitHub API.',
+            colProject: 'Proyek',
+            colCategory: 'Kategori',
+            colLang: 'Bahasa',
+            colStars: 'Stars',
+            colUpdated: 'Push Terakhir',
+            colLinks: 'Tautan',
+            openLive: 'Live',
+            openRepo: 'Repo'
+          },
+          traffic: {
+            kicker: '03 / Telemetri Web Lintas Proyek',
+            title: 'Pengunjung, Klik Proyek & Retensi',
+            soonPill: 'Collector: Segera hadir',
+            connectedPill: 'Collector: Terhubung',
+            cards: [
+              {
+                title: 'Total & Pengunjung Unik',
+                badge: 'Segera hadir',
+                desc: 'Menghitung pengunjung harian dan 30 hari terakhir di bagustyo92.github.io, KiddoPlay, House Airflow 3D, dan WAiNK Web. Tidak ada angka tiruan sampai endpoint collector aktif.'
+              },
+              {
+                title: 'Klik Peluncuran Proyek',
+                badge: 'Segera hadir',
+                desc: 'Melacak aplikasi mana yang paling sering dibuka pengunjung dari Launchpad (AgentNotch, WAiNK, KiddoPlay, dan House Airflow 3D).'
+              },
+              {
+                title: 'Retensi Pengunjung 7 Hari & 30 Hari',
+                badge: 'Segera hadir',
+                desc: 'Kohort pengunjung kembali yang ramah privasi berbasis hash harian (tanpa cookie dan tanpa PII), siap tampil otomatis setelah backend collector di-deploy.'
+              }
+            ],
+            specSummary: 'Spesifikasi Integrasi Collector (Siap di data.js -> ANALYTICS_CONFIG.collectorEndpoint)',
+            specNote: 'Deploy collector ringan (misalnya Vercel Serverless + Upstash Redis atau Cloudflare Worker) yang menyediakan GET /stats dengan format JSON berikut, lalu masukkan URL-nya ke ANALYTICS_CONFIG.collectorEndpoint di data.js. Halaman ini akan otomatis beralih dari Segera hadir ke data live.'
+          },
+          synced: 'Diperbarui'
+        }
+      };
+
+      const SPEC_JSON = `{
+  "updatedAt": "2026-12-22T12:00:00Z",
+  "visitors": { "total": 1240, "unique30d": 680 },
+  "retention": { "day7Pct": 24.5, "day30Pct": 14.2 },
+  "projects": [
+    { "id": "agent-notch", "launches": 210 },
+    { "id": "waink", "launches": 185 },
+    { "id": "kiddoplay", "launches": 140 },
+    { "id": "house-airflow-3d", "launches": 95 }
+  ]
+}`;
+
+      function getInitialLang() {
+        const q = new URLSearchParams(window.location.search).get('lang');
+        if (q === 'en' || q === 'id') return q;
+        try {
+          const saved = localStorage.getItem('bp-lang');
+          if (saved === 'en' || saved === 'id') return saved;
+        } catch (e) {}
+        return 'en';
+      }
+
+      const state = {
+        lang: getInitialLang(),
+        status: 'loading', // loading | live | error
+        releases: null,
+        repos: null,
+        syncedAt: null,
+        errorMsg: '',
+        collectorStatus: CFG.collectorEndpoint ? 'loading' : 'soon',
+        collectorData: null
+      };
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '-';
+        try {
+          return new Intl.DateTimeFormat(state.lang === 'id' ? 'id-ID' : 'en-US', {
+            year: 'numeric', month: 'short', day: 'numeric'
+          }).format(new Date(iso));
+        } catch (e) {
+          return iso.slice(0, 10);
+        }
+      }
+
+      function fmtTime(date) {
+        if (!date) return '';
+        return date.toLocaleTimeString(state.lang === 'id' ? 'id-ID' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function renderReleases() {
+        const t = COPY[state.lang].releases;
+        const el = $('releasesContainer');
+
+        if (state.status === 'loading') {
+          el.innerHTML = `
+            <div class="dash-panel" aria-busy="true">
+              <p style="font-size:0.9rem; color:var(--ink-2); margin-bottom:14px;">${esc(t.loading)}</p>
+              <div class="skeleton-line" style="width:65%"></div>
+              <div class="skeleton-line" style="width:88%"></div>
+              <div class="skeleton-line" style="width:45%"></div>
+            </div>`;
+          return;
+        }
+
+        if (state.status === 'error') {
+          el.innerHTML = `
+            <div class="state-box is-error" role="alert">
+              <span>${esc(t.error)}</span>
+              <button type="button" class="btn btn-secondary" id="retryRelBtn">${esc(t.retry)}</button>
+            </div>`;
+          $('retryRelBtn').addEventListener('click', loadGitHubData);
+          return;
+        }
+
+        const list = state.releases || [];
+        if (!list.length) {
+          el.innerHTML = `<div class="state-box"><span>${esc(t.empty)}</span></div>`;
+          return;
+        }
+
+        const rows = list.map((rel) => {
+          const downloads = (rel.assets || []).reduce((sum, a) => sum + (a.download_count || 0), 0);
+          return { tag: rel.tag_name, published: rel.published_at, downloads, url: rel.html_url };
+        });
+
+        const total = rows.reduce((sum, r) => sum + r.downloads, 0);
+        const maxDl = Math.max(...rows.map((r) => r.downloads), 1);
+        const latest = rows[0];
+
+        el.innerHTML = `
+          <div class="dash-kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">${esc(t.totalDownloads)}</span>
+              <div class="kpi-val">${total.toLocaleString()}</div>
+              <div class="kpi-note">${esc(t.totalNote)}</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">${esc(t.latestVersion)}</span>
+              <div class="kpi-val">${esc(latest.tag)}</div>
+              <div class="kpi-note">${esc(t.published)} ${esc(fmtDate(latest.published))}</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">${esc(t.releasesCount)}</span>
+              <div class="kpi-val">${rows.length}</div>
+              <div class="kpi-note">${esc(t.releasesNote)}</div>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-panel-head">
+              <h3 class="dash-panel-title">${esc(t.chartTitle)}</h3>
+              <span class="mono" style="font-size:0.76rem; color:var(--ink-3);">${esc(t.chartSub)}</span>
+            </div>
+            <div class="bar-list">
+              ${rows.slice(0, 10).map((r) => {
+                const pct = total > 0 ? Math.max(4, Math.round((r.downloads / maxDl) * 100)) : 0;
+                return `
+                  <div class="bar-row">
+                    <a class="bar-tag" href="${r.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${esc(r.tag)}</a>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style="width:${pct}%"></div>
+                    </div>
+                    <span class="bar-count">${r.downloads.toLocaleString()} ${esc(t.downloadsUnit)}</span>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      function renderRepos() {
+        const t = COPY[state.lang].repos;
+        const el = $('reposContainer');
+
+        if (state.status === 'loading') {
+          el.innerHTML = `
+            <div class="dash-panel" aria-busy="true">
+              <p style="font-size:0.9rem; color:var(--ink-2); margin-bottom:14px;">${esc(t.loading)}</p>
+              <div class="skeleton-line" style="width:92%"></div>
+              <div class="skeleton-line" style="width:76%"></div>
+            </div>`;
+          return;
+        }
+
+        if (state.status === 'error') {
+          el.innerHTML = `
+            <div class="state-box is-error" role="alert">
+              <span>${esc(t.error)}</span>
+              <button type="button" class="btn btn-secondary" id="retryRepoBtn">${esc(COPY[state.lang].releases.retry)}</button>
+            </div>`;
+          $('retryRepoBtn').addEventListener('click', loadGitHubData);
+          return;
+        }
+
+        const repoByName = Object.fromEntries((state.repos || []).map((r) => [r.name, r]));
+
+        el.innerHTML = `
+          <div class="repo-table-wrap">
+            <table class="repo-table">
+              <thead>
+                <tr>
+                  <th>${esc(t.colProject)}</th>
+                  <th>${esc(t.colCategory)}</th>
+                  <th>${esc(t.colLang)}</th>
+                  <th>${esc(t.colStars)}</th>
+                  <th>${esc(t.colUpdated)}</th>
+                  <th>${esc(t.colLinks)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${CFG.trackedRepos.map((item) => {
+                  const meta = repoByName[item.repo];
+                  const langName = meta && meta.language ? meta.language : '-';
+                  const stars = meta ? meta.stargazers_count : '-';
+                  const pushed = meta ? fmtDate(meta.pushed_at) : '-';
+                  const repoUrl = `https://github.com/${CFG.githubUser}/${item.repo}`;
+                  return `
+                    <tr>
+                      <td><strong>${esc(item.name)}</strong></td>
+                      <td>${esc(item.category[state.lang])}</td>
+                      <td class="mono" style="font-size:0.8rem;">${esc(langName)}</td>
+                      <td class="mono">${esc(stars)}</td>
+                      <td class="mono" style="font-size:0.8rem; color:var(--ink-2);">${esc(pushed)}</td>
+                      <td style="white-space:nowrap;">
+                        <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">${esc(t.openLive)}</a>
+                        <span style="color:var(--ink-3); margin:0 6px;">·</span>
+                        <a href="${repoUrl}" target="_blank" rel="noopener noreferrer">${esc(t.openRepo)}</a>
+                      </td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      function renderCollector() {
+        const t = COPY[state.lang].traffic;
+        const pill = $('collectorStatusPill');
+        const el = $('collectorContainer');
+
+        if (state.collectorStatus === 'live' && state.collectorData) {
+          pill.className = 'status-pill status-live';
+          pill.textContent = t.connectedPill;
+          const d = state.collectorData;
+          el.innerHTML = `
+            <div class="dash-kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">${esc(t.cards[0].title)}</span>
+                <div class="kpi-val">${(d.visitors?.total ?? 0).toLocaleString()}</div>
+                <div class="kpi-note">30d unique: ${(d.visitors?.unique30d ?? 0).toLocaleString()}</div>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">${esc(t.cards[2].title)}</span>
+                <div class="kpi-val">${d.retention?.day7Pct ?? 0}%</div>
+                <div class="kpi-note">30d retention: ${d.retention?.day30Pct ?? 0}%</div>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">${esc(t.cards[1].title)}</span>
+                <div class="kpi-val">${(d.projects || []).reduce((s, p) => s + (p.launches || 0), 0).toLocaleString()}</div>
+                <div class="kpi-note">${(d.projects || []).length} tracked apps</div>
+              </div>
+            </div>`;
+          return;
+        }
+
+        pill.className = 'status-pill status-soon';
+        pill.textContent = t.soonPill;
+
+        el.innerHTML = `
+          <div class="soon-grid">
+            ${t.cards.map((c) => `
+              <article class="soon-card">
+                <span class="status-pill status-soon" style="width:fit-content;">${esc(c.badge)}</span>
+                <h3>${esc(c.title)}</h3>
+                <p>${esc(c.desc)}</p>
+              </article>`).join('')}
+          </div>
+          <details class="spec-details">
+            <summary>${esc(t.specSummary)}</summary>
+            <p style="margin-top:12px; font-size:0.88rem; color:var(--ink-2); line-height:1.58;">${esc(t.specNote)}</p>
+            <pre><code>${esc(SPEC_JSON)}</code></pre>
+          </details>`;
+      }
+
+      function renderStaticChrome() {
+        const lang = state.lang;
+        const c = COPY[lang];
+
+        document.documentElement.lang = lang;
+        document.title = c.pageTitle;
+        $('skipLink').textContent = c.skip;
+
+        document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang));
+        });
+
+        $('navLaunchpad').textContent = c.nav.launchpad;
+        $('navStory').textContent = c.nav.story;
+        $('navSystems').textContent = c.nav.systems;
+        $('navAnalytics').textContent = c.nav.analytics;
+        $('backPortfolioBtn').textContent = c.nav.back;
+        $('themeBtn').setAttribute('aria-label', c.nav.theme);
+        $('mNavHome').textContent = c.nav.back;
+        $('mNavLaunchpad').textContent = c.nav.launchpad;
+        $('mNavStory').textContent = c.nav.story;
+        $('mNavAnalytics').textContent = c.nav.analytics;
+        $('menuToggleLabel').textContent = $('mobileDrawer').classList.contains('is-open') ? c.nav.close : c.nav.menu;
+
+        $('dashKicker').textContent = c.hero.kicker;
+        $('dashTitle').textContent = c.hero.title;
+        $('dashSub').textContent = c.hero.sub;
+        $('refreshBtn').textContent = c.hero.refresh;
+
+        const pill = $('ghStatusPill');
+        if (state.status === 'live') {
+          pill.className = 'status-pill status-live';
+          pill.textContent = c.hero.livePill;
+        } else if (state.status === 'error') {
+          pill.className = 'status-pill status-err';
+          pill.textContent = c.hero.errPill;
+        } else {
+          pill.className = 'status-pill status-soon';
+          pill.textContent = c.hero.loadingPill;
+        }
+
+        $('relKicker').textContent = c.releases.kicker;
+        $('releasesHeading').textContent = c.releases.title;
+        $('lastSynced').textContent = state.syncedAt ? `${c.synced} ${fmtTime(state.syncedAt)}` : '';
+
+        $('repoKicker').textContent = c.repos.kicker;
+        $('reposHeading').textContent = c.repos.title;
+        $('repoIntro').textContent = c.repos.intro;
+
+        $('trafficKicker').textContent = c.traffic.kicker;
+        $('trafficHeading').textContent = c.traffic.title;
+
+        $('footerCopy').textContent = `© ${new Date().getFullYear()} ${PROFILE.name} · ${PROFILE.location}`;
+        $('footHome').textContent = c.nav.back;
+
+        renderReleases();
+        renderRepos();
+        renderCollector();
+      }
+
+      async function loadGitHubData() {
+        state.status = 'loading';
+        renderStaticChrome();
+        try {
+          const [relRes, repoRes] = await Promise.all([
+            fetch(`https://api.github.com/repos/${CFG.githubUser}/agent-notch/releases?per_page=15`, {
+              headers: { Accept: 'application/vnd.github+json' }
+            }),
+            fetch(`https://api.github.com/users/${CFG.githubUser}/repos?per_page=40&sort=pushed`, {
+              headers: { Accept: 'application/vnd.github+json' }
+            })
+          ]);
+          if (!relRes.ok || !repoRes.ok) {
+            throw new Error(`HTTP ${relRes.status}/${repoRes.status}`);
+          }
+          state.releases = await relRes.json();
+          state.repos = await repoRes.json();
+          state.syncedAt = new Date();
+          state.status = 'live';
+        } catch (err) {
+          state.status = 'error';
+          state.errorMsg = err && err.message ? err.message : 'Request failed';
+        }
+        renderStaticChrome();
+      }
+
+      async function loadCollector() {
+        if (!CFG.collectorEndpoint) return;
+        try {
+          const res = await fetch(CFG.collectorEndpoint);
+          if (!res.ok) throw new Error('Collector unavailable');
+          state.collectorData = await res.json();
+          state.collectorStatus = 'live';
+        } catch (e) {
+          state.collectorStatus = 'soon';
+        }
+        renderCollector();
+      }
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.langBtn;
+          if (next === state.lang) return;
+          state.lang = next;
+          try { localStorage.setItem('bp-lang', next); } catch (e) {}
+          renderStaticChrome();
+        });
+      });
+
+      const root = document.documentElement;
+      const getTheme = () => root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      $('themeBtn').addEventListener('click', () => {
+        const next = getTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('bp-theme', next); } catch (e) {}
+      });
+
+      $('refreshBtn').addEventListener('click', loadGitHubData);
+
+      const drawer = $('mobileDrawer');
+      const menuBtn = $('menuToggle');
+      function closeDrawer(restoreFocus) {
+        if (!drawer.classList.contains('is-open')) return;
+        drawer.classList.remove('is-open');
+        drawer.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+        $('menuToggleLabel').textContent = COPY[state.lang].nav.menu;
+        if (restoreFocus) menuBtn.focus();
+      }
+      menuBtn.addEventListener('click', () => {
+        if (drawer.classList.contains('is-open')) closeDrawer(false);
+        else {
+          drawer.hidden = false;
+          drawer.classList.add('is-open');
+          menuBtn.setAttribute('aria-expanded', 'true');
+          $('menuToggleLabel').textContent = COPY[state.lang].nav.close;
+        }
+      });
+      drawer.addEventListener('click', (e) => { if (e.target.closest('a')) closeDrawer(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(true); });
+
+      renderStaticChrome();
+      loadGitHubData();
+      loadCollector();
+    })();
+  </script>
+</body>
+</html>
