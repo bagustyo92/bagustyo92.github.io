@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Bagus Prasetyo — Backend Engineer at Mekari Talenta. Go, distributed systems, device integrations, credential security, LMS delivery and platform reliability." />
-  <meta property="og:title" content="Bagus Prasetyo — Backend Engineer" />
-  <meta property="og:description" content="Backend engineer on Mekari Talenta. Go services, a PHP/Yii core, device integrations, credential security, and the reliability work underneath them." />
+  <meta name="description" id="metaDesc" content="Software engineer with 8+ years in system design and platform reliability, shipping solo products across Swift, WebGL AR, and 3D web with AI-assisted workflows." />
+  <meta property="og:title" content="Bagus Prasetyo | Software Engineer, Systems & AI Builder" />
+  <meta property="og:description" content="Personal homepage, live AI-built project launchpad, and bilingual CV." />
   <meta property="og:type" content="profile" />
-  <title>Bagus Prasetyo — Backend Engineer</title>
+  <title>Bagus Prasetyo | Software Engineer, Systems &amp; AI Builder</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 
   <script>
-    /* Set theme before first paint to avoid a flash. */
     (function () {
       try {
         var stored = localStorage.getItem('bp-theme');
@@ -25,1233 +25,860 @@
       } catch (e) {}
     })();
   </script>
-
-  <style>
-    /* ════════════════════════════════════════════════════════════
-       PALETTE — change these six lines to re-skin the whole page.
-       Light is the default (and what prints). Dark mirrors it.
-       ════════════════════════════════════════════════════════════ */
-    :root {
-      --paper:        #f7f9fc;
-      --card:         #ffffff;
-      --ink:          #0f172a;
-      --ink-2:        #475569;
-      --ink-3:        #6b7688;
-      --line:         rgba(15, 23, 42, 0.10);
-      --line-2:       rgba(15, 23, 42, 0.20);
-      --accent:       #4f46e5;
-      --accent-2:     #0891b2;
-      --accent-ink:   #ffffff;
-      --accent-soft:  rgba(79, 70, 229, 0.075);
-      --accent-line:  rgba(79, 70, 229, 0.30);
-      --shadow:       0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.08);
-      --grid:         rgba(15, 23, 42, 0.045);
-      --glow:         rgba(79, 70, 229, 0.13);
-      color-scheme: light;
-    }
-
-    :root[data-theme="dark"] {
-      --paper:        #080b12;
-      --card:         #11151f;
-      --ink:          #e8edf5;
-      --ink-2:        #97a3b6;
-      --ink-3:        #7d8a9e;
-      --line:         rgba(232, 237, 245, 0.11);
-      --line-2:       rgba(232, 237, 245, 0.22);
-      --accent:       #818cf8;
-      --accent-2:     #22d3ee;
-      --accent-ink:   #0b1020;
-      --accent-soft:  rgba(129, 140, 248, 0.13);
-      --accent-line:  rgba(129, 140, 248, 0.34);
-      --shadow:       0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 40px rgba(0, 0, 0, 0.42);
-      --grid:         rgba(232, 237, 245, 0.045);
-      --glow:         rgba(129, 140, 248, 0.17);
-      color-scheme: dark;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --paper:        #080b12;
-        --card:         #11151f;
-        --ink:          #e8edf5;
-        --ink-2:        #97a3b6;
-        --ink-3:        #7d8a9e;
-        --line:         rgba(232, 237, 245, 0.11);
-        --line-2:       rgba(232, 237, 245, 0.22);
-        --accent:       #818cf8;
-        --accent-2:     #22d3ee;
-        --accent-ink:   #0b1020;
-        --accent-soft:  rgba(129, 140, 248, 0.13);
-        --accent-line:  rgba(129, 140, 248, 0.34);
-        --shadow:       0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 40px rgba(0, 0, 0, 0.42);
-        --grid:         rgba(232, 237, 245, 0.045);
-        --glow:         rgba(129, 140, 248, 0.17);
-        color-scheme: dark;
-      }
-    }
-
-    :root {
-      --display: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --body: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-      --wrap: 1080px;
-      --nav-h: 60px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --r: 12px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
-
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--body);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; }
-    p, li, h1, h2, h3 { overflow-wrap: break-word; }
-    ::selection { background: var(--accent); color: var(--accent-ink); }
-    ::-webkit-scrollbar { width: 10px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; border: 3px solid var(--paper); }
-
-    .mono {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    /* ─────────────── Nav ─────────────── */
-    nav {
-      position: sticky; top: 0; z-index: 60;
-      height: var(--nav-h);
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px;
-      padding: 0 max(20px, 4vw);
-      background: color-mix(in srgb, var(--paper) 86%, transparent);
-      backdrop-filter: blur(14px) saturate(1.4);
-      border-bottom: 1px solid var(--line);
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      text-decoration: none; font-family: var(--display);
-      font-weight: 600; letter-spacing: -0.015em; font-size: 0.98rem;
-      white-space: nowrap;
-    }
-    .brand-mark {
-      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
-      background: var(--ink); color: var(--paper);
-      display: grid; place-items: center;
-      font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0;
-    }
-    .nav-right { display: flex; align-items: center; gap: 6px; }
-    .nav-links { display: flex; gap: 2px; list-style: none; }
-    .nav-links a {
-      text-decoration: none; color: var(--ink-2);
-      font-size: 0.855rem; font-weight: 500;
-      padding: 6px 11px; border-radius: 7px;
-      transition: color 0.18s, background 0.18s;
-    }
-    .nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
-    .nav-links a.active { color: var(--accent); }
-
-    .ibtn {
-      width: 34px; height: 34px; border-radius: 8px;
-      border: 1px solid var(--line); background: transparent;
-      color: var(--ink-2); cursor: pointer;
-      display: grid; place-items: center;
-      transition: color 0.18s, border-color 0.18s, background 0.18s;
-    }
-    .ibtn:hover { color: var(--ink); border-color: var(--line-2); background: var(--card); }
-    .ibtn svg { width: 16px; height: 16px; }
-    .icon-sun { display: none; }
-    :root[data-theme="dark"] .icon-sun { display: block; }
-    :root[data-theme="dark"] .icon-moon { display: none; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .icon-sun { display: block; }
-      :root:not([data-theme="light"]) .icon-moon { display: none; }
-    }
-    #navToggle { display: none; }
-
-    @media (max-width: 800px) {
-      #navToggle { display: grid; }
-      .nav-links {
-        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
-        flex-direction: column; gap: 2px; padding: 10px;
-        background: var(--paper); border-bottom: 1px solid var(--line);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 10px 12px; }
-    }
-
-    /* ─────────────── Layout ─────────────── */
-    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 max(20px, 5vw); }
-    section { padding: 84px 0; }
-    section + section { border-top: 1px solid var(--line); }
-
-    .shead {
-      display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px;
-      margin-bottom: 40px;
-    }
-    .shead .idx { color: var(--accent); flex-shrink: 0; }
-    .shead h2 {
-      font-family: var(--display);
-      font-size: clamp(1.5rem, 3vw, 1.95rem);
-      font-weight: 600; letter-spacing: -0.028em; line-height: 1.1;
-      flex-shrink: 0;
-    }
-    .shead .rule { flex: 1 1 24px; height: 1px; background: var(--line); transform: translateY(-4px); }
-    /* Wraps onto its own line rather than pushing past the viewport. */
-    .shead .note { color: var(--ink-3); flex-shrink: 1; text-align: right; line-height: 1.5; }
-    @media (max-width: 900px) {
-      .shead .note { flex-basis: 100%; text-align: left; margin-top: -6px; }
-    }
-
-    /* ─────────────── Hero ─────────────── */
-    #hero {
-      position: relative;
-      padding-top: 72px; padding-bottom: 72px;
-      border-top: none;
-    }
-    #hero::before {
-      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background-image:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 65% 80% at 78% 25%, black, transparent 72%);
-      -webkit-mask-image: radial-gradient(ellipse 65% 80% at 78% 25%, black, transparent 72%);
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      color: var(--ink-2); margin-bottom: 26px;
-    }
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-      animation: breathe 2.4s ease-in-out infinite;
-    }
-    @keyframes breathe {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
-      50%      { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.02); }
-    }
-    h1.name {
-      font-family: var(--display);
-      font-size: clamp(2.4rem, 7.2vw, 4.25rem);
-      font-weight: 800; letter-spacing: -0.042em; line-height: 1.0;
-      margin-bottom: 20px;
-    }
-    .role {
-      font-family: var(--display);
-      font-size: clamp(1.05rem, 2.4vw, 1.32rem);
-      font-weight: 500; letter-spacing: -0.02em;
-      color: var(--ink); margin-bottom: 18px;
-    }
-    .role em {
-      font-style: normal; color: var(--accent);
-      background: linear-gradient(96deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .summary {
-      color: var(--ink-2); font-size: 1.03rem; line-height: 1.75;
-      max-width: 62ch; margin-bottom: 34px;
-    }
-
-    .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 56px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 17px; border-radius: 9px;
-      font-size: 0.875rem; font-weight: 600; text-decoration: none;
-      border: 1px solid transparent; cursor: pointer;
-      font-family: var(--body);
-      transition: transform 0.18s var(--ease), background 0.18s, border-color 0.18s, color 0.18s;
-    }
-    .btn svg { width: 15px; height: 15px; }
-    .btn-solid { background: var(--ink); color: var(--paper); }
-    .btn-solid:hover { transform: translateY(-1px); background: var(--accent); color: var(--accent-ink); }
-    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
-    .btn-ghost:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent); }
-
-    .metrics {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    }
-    .metric { padding: 22px 20px 20px; border-right: 1px solid var(--line); }
-    .metric:last-child { border-right: none; }
-    .metric-v {
-      font-family: var(--mono); font-weight: 700;
-      font-size: clamp(1.5rem, 3.4vw, 2.05rem);
-      letter-spacing: -0.03em; line-height: 1; color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-    .metric-l { margin-top: 9px; color: var(--ink-2); font-size: 0.8rem; line-height: 1.4; }
-    .metric-n { margin-top: 3px; color: var(--ink-3); font-size: 0.72rem; font-family: var(--mono); }
-    @media (max-width: 720px) {
-      .metrics { grid-template-columns: 1fr 1fr; }
-      .metric:nth-child(2) { border-right: none; }
-      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    }
-
-    /* ─────────────── Now strip ─────────────── */
-    #now { padding: 34px 0; }
-    .now-box {
-      display: grid; grid-template-columns: 132px 1fr; gap: 22px; align-items: start;
-    }
-    .now-box .mono { color: var(--accent); padding-top: 5px; }
-    .now-list { list-style: none; display: grid; gap: 9px; }
-    .now-list li {
-      color: var(--ink-2); font-size: 0.95rem; line-height: 1.6;
-      padding-left: 18px; position: relative;
-    }
-    .now-list li::before {
-      content: ''; position: absolute; left: 0; top: 0.62em;
-      width: 6px; height: 1px; background: var(--accent-line);
-    }
-    .now-list strong { color: var(--ink); font-weight: 600; }
-    @media (max-width: 640px) { .now-box { grid-template-columns: 1fr; gap: 12px; } }
-
-    /* ─────────────── Case studies ─────────────── */
-    .cases { display: grid; gap: 16px; }
-    .case {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: var(--r); padding: 26px 28px;
-      position: relative; overflow: hidden;
-      transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s var(--ease);
-    }
-    .case::before {
-      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-      background: linear-gradient(to bottom, var(--accent), var(--accent-2));
-      opacity: 0; transition: opacity 0.22s; z-index: 2;
-    }
-    /* A soft light that tracks the cursor inside the hovered card. Sits under
-       the text (z-index 0 vs 1) so it tints the surface, never the words. */
-    .case::after {
-      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%),
-                                  var(--accent-soft), transparent 68%);
-      opacity: 0; transition: opacity 0.35s var(--ease);
-    }
-    .case:hover::after { opacity: 1; }
-    .case > * { position: relative; z-index: 1; }
-    .case:hover { border-color: var(--line-2); box-shadow: var(--shadow); transform: translateY(-2px); }
-    .case:hover::before { opacity: 1; }
-    .case-kicker { color: var(--accent); margin-bottom: 10px; }
-    .case-title {
-      font-family: var(--display); font-size: 1.22rem; font-weight: 600;
-      letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 18px;
-    }
-    .case-rows { display: grid; gap: 12px; margin-bottom: 20px; }
-    .case-row { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: start; }
-    .case-row .mono { color: var(--ink-3); padding-top: 3px; font-size: 0.66rem; }
-    .case-row p { color: var(--ink-2); font-size: 0.945rem; line-height: 1.72; }
-    .case-row.outcome p { color: var(--ink); font-weight: 500; }
-    @media (max-width: 700px) {
-      .case { padding: 22px 20px; }
-      .case-row { grid-template-columns: 1fr; gap: 4px; }
-    }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
-      color: var(--ink-2); border: 1px solid var(--line);
-      border-radius: 6px; padding: 3px 8px; white-space: nowrap;
-    }
-
-    /* ─────────────── Experience ─────────────── */
-    .job {
-      display: grid; grid-template-columns: 210px 1fr; gap: 28px;
-      padding: 30px 0; border-top: 1px solid var(--line);
-    }
-    .job:first-child { border-top: none; padding-top: 0; }
-    .job-aside { display: flex; flex-direction: column; gap: 5px; }
-    .job-co {
-      font-family: var(--display); font-size: 1.02rem; font-weight: 600;
-      letter-spacing: -0.02em; color: var(--ink);
-    }
-    .job-dates { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.02em; }
-    .job-loc { font-size: 0.78rem; color: var(--ink-3); }
-    .job-role {
-      font-family: var(--display); font-size: 1.06rem; font-weight: 600;
-      letter-spacing: -0.02em; margin-bottom: 12px;
-    }
-    .job-body { list-style: none; display: grid; gap: 9px; margin-bottom: 14px; }
-    .job-body li {
-      color: var(--ink-2); font-size: 0.94rem; line-height: 1.7;
-      padding-left: 17px; position: relative;
-    }
-    .job-body li::before {
-      content: ''; position: absolute; left: 0; top: 0.68em;
-      width: 5px; height: 5px; border-radius: 50%;
-      border: 1px solid var(--line-2);
-    }
-    .job-body li b { color: var(--ink); font-weight: 600; }
-    .job.compact .job-body { gap: 6px; }
-    @media (max-width: 760px) {
-      .job { grid-template-columns: 1fr; gap: 14px; }
-      .job-aside { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 10px; }
-    }
-
-    /* ─────────────── Toolkit ─────────────── */
-    /* Border-collapse grid: the inner wrapper's negative margin tucks the last
-       column/row separators under the frame, so a half-empty final row leaves
-       no stray block. */
-    .kit {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: var(--r); overflow: hidden;
-    }
-    .kit-inner {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      margin: 0 -1px -1px 0;
-    }
-    .kit-cell {
-      padding: 22px 24px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .kit-cell .mono { color: var(--accent); margin-bottom: 13px; display: block; }
-    .kit-cell .chips { gap: 6px; }
-
-    /* ─────────────── Contact ─────────────── */
-    /* Cap the gutter so the 4 social cards keep one row on wide screens —
-       .wrap's 5vw padding is sized for full-width sections, not this one. */
-    #contact .wrap { max-width: 940px; padding-inline: clamp(20px, 5vw, 40px); }
-    .contact-lead {
-      font-family: var(--display); font-size: clamp(1.5rem, 3.6vw, 2.1rem);
-      font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 14px;
-    }
-    .contact-sub { color: var(--ink-2); font-size: 1rem; line-height: 1.7; max-width: 52ch; margin-bottom: 30px; }
-
-    /* 190px floor keeps every column wide enough for the full email address,
-       so it never breaks mid-word at any column count. */
-    .social { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .social-card {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
-      padding: 20px; text-decoration: none;
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease);
-    }
-    .social-card:hover {
-      border-color: var(--accent-line); box-shadow: var(--shadow); transform: translateY(-2px);
-    }
-    .social-ic {
-      width: 40px; height: 40px; border-radius: 11px;
-      display: grid; place-items: center;
-      background: var(--accent-soft); color: var(--accent);
-      transition: background 0.2s, color 0.2s;
-    }
-    .social-ic svg { width: 19px; height: 19px; }
-    .social-card:hover .social-ic { background: var(--accent); color: var(--accent-ink); }
-    .social-name { color: var(--ink-3); }
-    .social-handle {
-      font-size: 0.86rem; font-weight: 600; letter-spacing: -0.012em;
-      overflow-wrap: anywhere; line-height: 1.35;
-    }
-    .social-card:hover .social-handle { color: var(--accent); }
-
-    /* ─────────────── Outline sidebar ───────────────
-       Sits collapsed as a tick rail in the left gutter, expands on hover,
-       and can be pinned open. Below 1200px it hides entirely and opens as
-       a drawer from the nav button instead. */
-    #outline {
-      position: fixed; left: 10px; top: 50%; transform: translateY(-50%);
-      z-index: 58; width: 46px;
-      max-height: min(80vh, 780px);
-      display: flex; flex-direction: column;
-      border: 1px solid transparent; border-radius: 14px;
-      background: transparent; overflow: hidden;
-      transition: width 0.28s var(--ease), background 0.22s, border-color 0.22s, box-shadow 0.22s;
-    }
-    #outline:hover, #outline.is-open {
-      width: 286px; background: var(--card);
-      border-color: var(--line); box-shadow: var(--shadow);
-    }
-    .ol-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 12px 12px 8px;
-      opacity: 0; transition: opacity 0.2s;
-      pointer-events: none; flex-shrink: 0;
-    }
-    #outline:hover .ol-head, #outline.is-open .ol-head { opacity: 1; pointer-events: auto; }
-    .ol-head .mono { color: var(--ink-3); white-space: nowrap; }
-    .ol-pin {
-      background: none; border: none; cursor: pointer; color: var(--ink-3);
-      display: grid; place-items: center; padding: 4px; border-radius: 6px;
-      transition: color 0.18s, background 0.18s;
-    }
-    .ol-pin:hover { color: var(--ink); background: var(--accent-soft); }
-    #outline.is-pinned .ol-pin { color: var(--accent); }
-    .ol-pin svg { width: 15px; height: 15px; }
-
-    .ol-list {
-      list-style: none; overflow-y: auto; overflow-x: hidden;
-      padding: 4px 0 12px; scrollbar-width: thin;
-    }
-    .ol-list::-webkit-scrollbar { width: 6px; }
-    .ol-list::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; border: none; }
-    .ol-item {
-      display: flex; align-items: center; gap: 12px;
-      padding: 3px 12px; text-decoration: none;
-      color: var(--ink-2); white-space: nowrap;
-    }
-    .ol-tick {
-      display: block; height: 2px; width: 16px; border-radius: 2px; flex-shrink: 0;
-      background: var(--line-2);
-      transition: width 0.2s var(--ease), background 0.2s;
-    }
-    .ol-item.group .ol-tick { width: 22px; background: var(--ink-3); }
-    .ol-label {
-      font-size: 0.83rem; opacity: 0;
-      overflow: hidden; text-overflow: ellipsis;
-      transition: opacity 0.2s;
-    }
-    .ol-item.group .ol-label { font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
-    /* Each .ol-item is the only child of its <li>, so :first-child on the
-       item itself would match every group — scope it to the list instead. */
-    .ol-item.group { padding-top: 13px; }
-    .ol-list > li:first-child .ol-item.group { padding-top: 4px; }
-    #outline:hover .ol-label, #outline.is-open .ol-label { opacity: 1; }
-    .ol-item:hover .ol-tick { background: var(--accent); width: 24px; }
-    .ol-item:hover .ol-label { color: var(--accent); }
-    .ol-item.current .ol-tick { background: var(--accent); width: 24px; }
-    .ol-item.current .ol-label { color: var(--accent); font-weight: 600; }
-
-    .ol-backdrop {
-      position: fixed; inset: 0; z-index: 57; display: none;
-      background: rgba(0, 0, 0, 0.34); backdrop-filter: blur(2px);
-    }
-    .ol-backdrop.show { display: block; }
-
-    @media (max-width: 1199px) {
-      #outline { display: none; }
-      #outline.is-open {
-        display: flex; left: 12px; width: min(300px, 82vw);
-      }
-    }
-    @media (min-width: 1200px) {
-      .ol-backdrop { display: none !important; }
-      /* Hover-expand overlays the page; pinning makes room instead. */
-      nav, main { transition: padding-left 0.28s var(--ease); }
-      body.ol-pinned nav, body.ol-pinned main { padding-left: 306px; }
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 26px max(20px, 5vw) 40px;
-      display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      max-width: var(--wrap); margin: 0 auto;
-      color: var(--ink-3);
-    }
-    footer a { color: var(--ink-2); text-decoration: none; }
-    footer a:hover { color: var(--accent); }
-    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
-
-    /* ─────────────── Cursor glow ───────────────
-       One soft ambient light easing along behind the content. Pointer-only,
-       and off entirely for reduced-motion or touch. */
-    #cursorGlow {
-      position: fixed; top: 0; left: 0; z-index: 0;
-      width: 540px; height: 540px; margin: -270px 0 0 -270px;
-      border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle, var(--glow), transparent 62%);
-      opacity: 0; transition: opacity 0.6s ease;
-      will-change: transform;
-    }
-    #cursorGlow.on { opacity: 1; }
-    @media (hover: none), (prefers-reduced-motion: reduce) {
-      #cursorGlow { display: none; }
-    }
-
-    /* ─────────────── Motion ─────────────── */
-    .rise { opacity: 0; transform: translateY(14px); transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); }
-    .rise.in { opacity: 1; transform: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      .rise { opacity: 1; transform: none; }
-    }
-
-    /* ─────────────── Print → clean PDF ─────────────── */
-    @media print {
-      :root {
-        --paper: #ffffff; --card: #ffffff; --ink: #000000; --ink-2: #2b2b2b; --ink-3: #555555;
-        --line: #d4d4d4; --line-2: #b0b0b0; --accent: #312e81; --accent-2: #312e81;
-        --accent-soft: transparent; --accent-line: #312e81; --shadow: none;
-        --grid: transparent; --glow: transparent;
-      }
-      @page { size: A4; margin: 13mm 12mm; }
-      html { font-size: 10.2px; }
-      body { background: #fff; }
-      nav, .cta, #navToggle, .dot, footer .foot-links,
-      #outline, .ol-backdrop, #cursorGlow { display: none !important; }
-      .case::after { display: none; }
-      .role em { background: none; -webkit-text-fill-color: var(--accent); color: var(--accent); }
-      #hero::before { display: none; }
-      section { padding: 14px 0; break-inside: auto; }
-      section + section { border-top: 1px solid var(--line); }
-      #hero { padding: 0 0 14px; }
-      #now { padding: 14px 0; }
-      .wrap { max-width: none; padding: 0; }
-      h1.name { font-size: 2.1rem; margin-bottom: 8px; }
-      .eyebrow { margin-bottom: 10px; }
-      .summary { margin-bottom: 16px; max-width: none; }
-      .metrics { border-color: var(--line); }
-      .metric { padding: 10px 12px; }
-      .case, .kit-cell, .social-card { break-inside: avoid; page-break-inside: avoid; }
-      .social-card { border: 1px solid var(--line); box-shadow: none; transform: none; padding: 12px; }
-      .case { border: 1px solid var(--line); box-shadow: none; padding: 14px 16px; transform: none; }
-      .cases { gap: 10px; }
-      .job { break-inside: avoid; page-break-inside: avoid; padding: 14px 0; }
-      .rise { opacity: 1 !important; transform: none !important; }
-      .shead { margin-bottom: 18px; }
-      a { text-decoration: none; }
-    }
-  </style>
 </head>
+<body id="top">
+  <a class="skip-link" href="#mainContent" id="skipLink">Skip to main content</a>
 
-<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">BP</span>
+        <span>Bagus Prasetyo</span>
+      </a>
 
-<nav>
-  <a class="brand" href="#hero">
-    <span class="brand-mark">BP</span>
-    <span>Bagus Prasetyo</span>
-  </a>
-  <div class="nav-right">
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#toolkit">Toolkit</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="ibtn" id="outlineBtn" type="button" aria-label="Toggle outline" title="Outline" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h4M4 12h4M4 18h4M11 6h9M11 12h9M11 18h9"/></svg>
-    </button>
-    <button class="ibtn" id="printBtn" type="button" aria-label="Print or save as PDF" title="Print / save as PDF">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
-    </button>
-    <button class="ibtn" id="themeBtn" type="button" aria-label="Toggle colour theme" title="Toggle theme">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    </button>
-    <button class="ibtn" id="navToggle" type="button" aria-label="Menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="desktopNav">
+          <li><a href="#launchpad" data-nav="launchpad">Launchpad</a></li>
+          <li><a href="#story" data-nav="story">Experience</a></li>
+          <li><a href="#systems" data-nav="systems">Systems Work</a></li>
+          <li><a href="#capabilities" data-nav="capabilities">Capabilities</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
+          <li><a href="analytics.html" data-nav="analytics">Analytics</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="false">ID</button>
+        </div>
+
+        <button type="button" class="icon-btn desktop-only" id="navPdfBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+          <span id="navPdfLabel">CV PDF</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="menuToggleLabel">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav aria-label="Mobile navigation">
+      <ul id="mobileNavList">
+        <li><a href="#launchpad" data-mnav="launchpad">Launchpad</a></li>
+        <li><a href="#story" data-mnav="story">Experience</a></li>
+        <li><a href="#systems" data-mnav="systems">Systems Work</a></li>
+        <li><a href="#capabilities" data-mnav="capabilities">Capabilities</a></li>
+        <li><a href="#contact" data-mnav="contact">Contact</a></li>
+        <li><a href="analytics.html" data-mnav="analytics">Analytics</a></li>
+      </ul>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-primary" id="mobilePdfBtn" style="flex:1">Export CV (PDF)</button>
+      </div>
+    </nav>
   </div>
-</nav>
 
-<div id="cursorGlow" aria-hidden="true"></div>
-<div class="ol-backdrop" id="olBackdrop"></div>
+  <main id="mainContent" class="screen-only">
+    <!-- Prologue / Hero -->
+    <section class="hero-band" id="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker" id="heroKicker"></p>
+            <h1 class="hero-title" id="heroTitle"></h1>
+            <p class="hero-lead" id="heroLead"></p>
+          </div>
 
-<aside id="outline" aria-label="Page outline">
-  <div class="ol-head">
-    <span class="mono">Outline</span>
-    <button class="ol-pin" id="olPin" type="button" aria-label="Keep outline open" title="Keep open">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/></svg>
-    </button>
-  </div>
-  <ul class="ol-list" id="olList"></ul>
-</aside>
+          <aside class="hero-deck" aria-label="Quick actions">
+            <span class="hero-deck-label" id="heroDeckLabel"></span>
+            <button type="button" class="btn btn-primary" id="heroPdfBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+              <span id="heroCtaPdf"></span>
+            </button>
+            <div class="hero-deck-row">
+              <a class="btn btn-secondary" href="#launchpad" id="heroCtaApps"></a>
+              <a class="btn btn-secondary" href="analytics.html" id="heroCtaAnalytics"></a>
+            </div>
+            <p class="hero-deck-note" id="heroDeckNote"></p>
+          </aside>
+        </div>
 
-<main>
+        <div class="anchor-strip" id="anchorStrip"></div>
+      </div>
+    </section>
 
-  <section id="hero">
-    <div class="wrap">
-      <div class="eyebrow mono" id="eyebrow"></div>
-      <h1 class="name" id="pName"></h1>
-      <p class="role" id="pRole"></p>
-      <p class="summary" id="pSummary"></p>
-      <div class="cta" id="cta"></div>
-      <div class="metrics" id="metrics"></div>
-    </div>
-  </section>
+    <!-- Chapter 01: Obsidian Interactive Launchpad -->
+    <section class="stage-band" id="launchpad" aria-labelledby="launchpadHeading">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="chapter-num" id="lpChapter"></span>
+            <h2 class="band-title" id="launchpadHeading"></h2>
+          </div>
+          <p class="band-intro" id="lpIntro"></p>
+        </div>
 
-  <section id="now">
-    <div class="wrap">
-      <div class="now-box">
-        <span class="mono">Currently</span>
-        <ul class="now-list" id="nowList"></ul>
+        <div class="launchpad-grid">
+          <div class="proj-tabs" id="projTabs" role="tablist" aria-orientation="vertical"></div>
+          <div class="stage-panel" id="stagePanel" role="tabpanel" tabindex="0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 02: Career Storyline & Experience -->
+    <section class="band-light" id="story" aria-labelledby="storyHeading">
+      <div class="wrap">
+        <div class="story-layout">
+          <div class="story-rail">
+            <span class="chapter-num" id="storyChapter"></span>
+            <h2 class="band-title" id="storyHeading"></h2>
+            <p class="band-intro" id="storyIntro" style="margin-top: 12px;"></p>
+
+            <nav class="act-nav" id="actNav" aria-label="Career chapters"></nav>
+
+            <div class="now-card">
+              <span class="now-label" id="currentlyLabel"></span>
+              <ul class="now-list" id="currentlyList"></ul>
+            </div>
+          </div>
+
+          <div class="acts-col" id="actsCol"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 03: Selected Systems Work (Filterable + Expandable Slot) -->
+    <section class="band-tinted" id="systems" aria-labelledby="systemsHeading">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="chapter-num" id="sysChapter"></span>
+            <h2 class="band-title" id="systemsHeading"></h2>
+          </div>
+          <p class="band-intro" id="sysIntro"></p>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter systems work"></div>
+        <div class="cases-grid" id="casesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 04: Capabilities & Engineering Judgment -->
+    <section class="band-light" id="capabilities" aria-labelledby="capHeading">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="chapter-num" id="capChapter"></span>
+            <h2 class="band-title" id="capHeading"></h2>
+          </div>
+          <p class="band-intro" id="capIntro"></p>
+        </div>
+
+        <div class="cap-frame">
+          <div class="cap-grid" id="capGrid"></div>
+        </div>
+
+        <div class="edu-strip">
+          <strong id="eduLabel"></strong>
+          <span id="eduValue"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 05: Contact -->
+    <section class="band-tinted" id="contact" aria-labelledby="contactHeading">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div>
+            <span class="chapter-num" id="contactChapter"></span>
+            <h2 class="contact-lead" id="contactHeading"></h2>
+            <p class="contact-sub" id="contactSub"></p>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-primary" id="copyEmailBtn"></button>
+              <a class="btn btn-secondary" href="analytics.html" id="contactAnalyticsBtn"></a>
+            </div>
+          </div>
+
+          <div class="social-list" id="socialList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dedicated Focused Executive CV (Visible ONLY on Print / Save as PDF) -->
+  <article class="print-only" id="printCv" aria-hidden="true"></article>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span id="footerCopy"></span>
+      <div class="footer-links">
+        <a href="analytics.html" id="footAnalytics">Analytics</a>
+        <a href="index-previous.html" id="footPrev">Previous theme</a>
+        <a href="index-legacy.html" id="footLegacy">Legacy theme</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <section id="work">
-    <div class="wrap">
-      <div class="shead">
-        <span class="idx mono">01</span>
-        <h2>Selected engineering work</h2>
-        <span class="rule"></span>
-        <span class="note mono">Mekari · Talenta</span>
-      </div>
-      <div class="cases" id="cases"></div>
-    </div>
-  </section>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.PORTFOLIO_DATA;
+      const $ = (id) => document.getElementById(id);
 
-  <section id="experience">
-    <div class="wrap">
-      <div class="shead">
-        <span class="idx mono">02</span>
-        <h2>Experience</h2>
-        <span class="rule"></span>
-        <span class="note mono" id="expNote"></span>
-      </div>
-      <div id="jobs"></div>
-    </div>
-  </section>
+      const SOCIAL_ICONS = {
+        email: '<path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+        linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/>',
+        github: '<path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" fill="currentColor"/>',
+        instagram: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2" stroke="currentColor" stroke-width="1.9" fill="none"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.9" fill="none"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/>'
+      };
 
-  <section id="toolkit">
-    <div class="wrap">
-      <div class="shead">
-        <span class="idx mono">03</span>
-        <h2>Toolkit</h2>
-        <span class="rule"></span>
-      </div>
-      <div class="kit"><div class="kit-inner" id="kit"></div></div>
-    </div>
-  </section>
+      const VIGNETTES = {
+        'agent-notch': function (lang) {
+          const working = lang === 'id' ? '2 aktif' : '2 working';
+          const waiting = lang === 'id' ? '1 menunggu' : '1 waiting';
+          const s1 = lang === 'id' ? 'Mengedit' : 'Editing';
+          const s2 = lang === 'id' ? 'Menjalankan test' : 'Running tests';
+          const s3 = lang === 'id' ? 'Butuh input' : 'Needs input';
+          return `
+            <div class="vig-mac" aria-label="AgentNotch macOS notch preview">
+              <div class="vig-notch"><span class="vig-g">${working}</span><span class="vig-a">${waiting}</span></div>
+              <div class="vig-mac-row"><div><strong>talenta-lms-be</strong><span class="vig-mac-sub">main · Opus 4.6</span></div><span class="vig-g">${s1}</span></div>
+              <div class="vig-mac-row"><div><strong>waink-api</strong><span class="vig-mac-sub">subagent · vitest</span></div><span class="vig-m">${s2}</span></div>
+              <div class="vig-mac-row"><div><strong>house-airflow-3d</strong><span class="vig-mac-sub">permission check</span></div><span class="vig-a">${s3}</span></div>
+            </div>`;
+        },
+        'waink': function (lang) {
+          const k1 = lang === 'id' ? 'Kendaraan' : 'Vehicle';
+          const k2 = lang === 'id' ? 'Estimasi Bekas ID' : 'Used ID Estimate';
+          const k3 = lang === 'id' ? 'Arsitektur' : 'Pipeline';
+          const v3 = lang === 'id' ? 'Redis HIT · 0-foto RAM' : 'Redis HIT · 0-photo RAM';
+          return `
+            <div class="vig-waink" aria-label="WAiNK mobile AR targeting HUD preview">
+              <div class="vig-hud-head"><span>WAiNK // LOCKED</span><span>750ms HOLD</span></div>
+              <div class="vig-hud-body">
+                <div class="vig-hud-row"><span class="vig-hud-k">${k1}</span><strong>Honda Civic FE (2022)</strong></div>
+                <div class="vig-hud-row"><span class="vig-hud-k">${k2}</span><strong>Rp 435M - 480M</strong></div>
+                <div class="vig-hud-row"><span class="vig-hud-k">${k3}</span><span>${v3}</span></div>
+              </div>
+            </div>`;
+        },
+        'kiddoplay': function (lang) {
+          const more = lang === 'id' ? '+9 game lain' : '+9 more games';
+          const off = lang === 'id' ? '100% offline' : '100% offline';
+          const disc = lang === 'id' ? 'Tubuh · Tata Surya · Antariksa' : 'Body · Solar System · Space';
+          return `
+            <div class="vig-kiddo" aria-label="KiddoPlay storybook mini-game hub preview">
+              <div class="vig-tile vt-1">Snake<small>16 levels</small></div>
+              <div class="vig-tile vt-2">Logic Land<small>90 stages</small></div>
+              <div class="vig-tile vt-3">Magic Trace<small>114 sheets</small></div>
+              <div class="vig-tile vt-4">3D Discovery World<small>${disc}</small></div>
+              <div class="vig-tile vt-5">${more}<small>${off}</small></div>
+            </div>`;
+        },
+        'house-airflow-3d': function (lang) {
+          const f2 = lang === 'id' ? 'LT 2 · FOIL + EXHAUST' : '2F · FOIL + EXHAUST';
+          const f1 = lang === 'id' ? 'LT 1 · UDARA MASUK' : '1F · COOL INTAKE';
+          const roof = lang === 'id' ? 'RADIASI ATAP METAL' : 'METAL ROOF HEAT';
+          return `
+            <svg class="vig-house" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2-story house thermal airflow cross-section">
+              <path d="M44 62 L160 18 L276 62" stroke="#F3AE62" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="60" y="62" width="200" height="66" stroke="#94A2B8" stroke-width="1.6"/>
+              <line x1="60" y1="95" x2="260" y2="95" stroke="#94A2B8" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <path d="M78 114 C118 114, 140 104, 174 78 C196 62, 222 50, 246 42" stroke="#6EA8FF" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M238 39 L248 41 L243 49" stroke="#6EA8FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M106 48 C132 40, 160 40, 188 48" stroke="#F3AE62" stroke-width="1.7" stroke-dasharray="3 3"/>
+              <text x="116" y="34" fill="#F3AE62" font-size="9.5" font-family="IBM Plex Mono, monospace">${roof}</text>
+              <text x="72" y="84" fill="#F0F4FA" font-size="9.5" font-family="IBM Plex Mono, monospace">${f2}</text>
+              <text x="72" y="117" fill="#A9B5C9" font-size="9.5" font-family="IBM Plex Mono, monospace">${f1}</text>
+            </svg>`;
+        }
+      };
 
-  <section id="contact">
-    <div class="wrap">
-      <div class="shead">
-        <span class="idx mono">04</span>
-        <h2>Contact</h2>
-        <span class="rule"></span>
-      </div>
-      <p class="contact-lead" id="contactLead"></p>
-      <p class="contact-sub" id="contactSub"></p>
-      <div class="social" id="social"></div>
-    </div>
-  </section>
+      function getInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('lang');
+        if (q === 'en' || q === 'id') return q;
+        try {
+          const saved = localStorage.getItem('bp-lang');
+          if (saved === 'en' || saved === 'id') return saved;
+        } catch (e) {}
+        return 'en';
+      }
 
-</main>
+      let state = {
+        lang: getInitialLang(),
+        activeProjectId: DATA.personalProjects[0].id,
+        activeFilter: 'all',
+        hasRendered: false
+      };
 
-<footer>
-  <span id="footLeft"></span>
-  <span class="foot-links">
-    <a href="index-previous.html">Previous theme</a>
-    <a href="index-legacy.html">Legacy theme</a>
-  </span>
-</footer>
+      function copyText(text, btn, doneLabel, resetLabel) {
+        const finish = () => {
+          btn.textContent = doneLabel;
+          window.setTimeout(() => { btn.textContent = resetLabel; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+        } else {
+          fallbackCopy(text, finish);
+        }
+      }
 
-<script>
-/* ══════════════════════════════════════════════════════════════════
-   EDIT CONTENT HERE — everything below the DATA object is rendering.
-   Figures verified 2026-08-07 against local git history across the
-   Talenta workspace (author bagus.prasetyo@mekari.com).
-   ══════════════════════════════════════════════════════════════════ */
-const DATA = {
-  name: "Bagus Prasetyo",
-  role: "Backend Engineer — <em>Go, distributed systems, platform reliability</em>",
-  status: "Jakarta, Indonesia · Open to backend roles",
-  available: true,
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
 
-  summary:
-    "I build and harden Mekari Talenta, Indonesia's HR and payroll platform. Day to day that means Go services, a large PHP/Yii core, and the seams between them — attendance-device integrations, credential security, payroll and forms APIs, LMS delivery, and the graceful-shutdown/tracing/coverage work that keeps all of it boring in production.",
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
 
-  metrics: [
-    { v: "441",   l: "commits merged",     n: "Aug 2025 → now" },
-    { v: "166",   l: "pull requests",      n: "reviewed & merged" },
-    { v: "12",    l: "repositories",       n: "Go · PHP · Vue" },
-    { v: "97.1%", l: "unit-test coverage", n: "gate raised from 95.8%" }
-  ],
+      function renderLaunchpad() {
+        const lang = state.lang;
+        const t = DATA.ui[lang].launchpad;
+        const tabs = $('projTabs');
+        const panel = $('stagePanel');
 
-  now: [
-    "Shipping <strong>Knowledge Base &amp; Encyclopedia</strong> for Talenta LMS — Gacoan Phase-2, backend and front end.",
-    "Moving touchless device endpoints off the PHP core into <strong>integration-service</strong> (Go, hexagonal, sqlc-only).",
-    "Hardening the <strong>company-identity cache</strong> — bounding TTL by super-admin resign date (TD-10260)."
-  ],
+        tabs.setAttribute('aria-label', t.tablistLabel);
+        tabs.innerHTML = DATA.personalProjects.map((p) => {
+          const selected = p.id === state.activeProjectId;
+          return `
+            <button type="button"
+              class="proj-tab"
+              role="tab"
+              id="tab-${p.id}"
+              aria-selected="${selected}"
+              aria-controls="stagePanel"
+              tabindex="${selected ? '0' : '-1'}"
+              data-project-id="${p.id}">
+              <span class="proj-tab-idx">${p.index}</span>
+              <div>
+                <div class="proj-tab-name">${escapeHtml(p.name)}</div>
+                <div class="proj-tab-sub">${escapeHtml(p.tagline[lang])}</div>
+              </div>
+              <span class="proj-tab-kind">${escapeHtml(p.kind[lang])}</span>
+            </button>`;
+        }).join('');
 
-  cases: [
-    {
-      kicker: "Security · TD-8328 → TD-9900",
-      short: "Credential encryption at rest",
-      title: "Encrypting touchless device credentials at rest, across a PHP monolith and a Go service",
-      problem:
-        "A security audit found five database columns holding attendance-device credentials in plaintext — Hikvision username and password, ZKTeco access token, Fingerspot API token, officeless integration token. Every one of them was read by both a PHP/Yii monolith and a Go service, so nothing could be changed on one side alone.",
-      approach:
-        "Wrote the RFC and a Fingerspot-only proof of concept that established AES-256-CBC interoperability between PHP and Go from a shared key and IV derivation. Shipped it as a phased, reversible rollout: additive encrypted columns, dual writes, a CredentialDecryptor wrapper on the Go side, a feature flag per device vendor, and read guards that survive the plaintext columns being dropped.",
-      outcome:
-        "All three device vendors encrypted across talenta-core, its upstream API and talenta-data-api. When the pre-production plaintext drop crashed unrelated sync crons, I audited every read path in both codebases, wrote up the impact, and landed the fixes before the production drop.",
-      tech: ["Go", "PHP / Yii", "MySQL", "AES-256-CBC", "Feature flags", "Helm"]
-    },
-    {
-      kicker: "LMS · TD-10125 → TD-10139",
-      short: "LMS Knowledge Base mode",
-      title: "Knowledge Base mode for Talenta LMS, without forking the course model",
-      problem:
-        "Product needed a course to become a Knowledge Base article — no enrollment, no grading, no due dates, no certificate — without duplicating the course model or breaking the many code paths that assume every course is trainable.",
-      approach:
-        "Delivered it as one migration plus one toggle, then chased that toggle through every downstream surface: KB list and detail endpoints, course-list exclusion with redirect, media-stream arming, async auto-complete and grading guards, admin-report metric exclusion, cron due/overdue suppression, and learning-path assignment rules. Built the matching admin configuration, sidebar, listing and confirmation modals on the front end.",
-      outcome:
-        "Fifteen backend and four front-end tickets merged inside two weeks. Knowledge Base courses are invisible to every learner-progress mechanism by construction rather than by patching each report after the fact.",
-      tech: ["Go", "Vue", "MySQL", "Cron workers", "Feature flags"]
-    },
-    {
-      kicker: "form-service · TD-9002 / TD-9225",
-      short: "Constant-memory exports",
-      title: "Constant-memory submission exports, rolled out behind a flag",
-      problem:
-        "Single-form submission exports buffered every row in memory before uploading, and large tenants were OOM-killing the export worker.",
-      approach:
-        "Built an isolated streaming path behind EXPORT_STREAM_WRITER_ENABLED: an io.Pipe upload and a fully page-scoped report builder that fetches submissions, details, approval notes and employees per page, preceded by a one-time probe pass to fix the dynamic approval-note column count. The legacy buffered path was left completely untouched so the flag is a true switch, not a rewrite.",
-      outcome:
-        "Exports run in constant memory. Rolled out flag-first with load testing on pre-production and a revert path that got used twice before the final enable — and the one real trade-off, a row order that differs from the buffered path, is documented rather than discovered later.",
-      tech: ["Go", "io.Pipe", "Object storage", "Feature flags", "Load testing"]
-    },
-    {
-      kicker: "Platform · TD-7386 / TD-6555",
-      short: "Fleet reliability & tracing",
-      title: "Making the Go fleet survivable and diagnosable",
-      problem:
-        "Services were being killed mid-work on every deploy, and Kafka consumer-lag spikes had no traceable cause — messages were disappearing with nothing to point at.",
-      approach:
-        "Added graceful shutdown to HTTP servers, four cron binaries and the disbursement service, with panic recovery per command. Instrumented a traced HTTP client and middleware spans with OpenTelemetry, added runtime metrics to HTTP and consumer processes, and split /health into a real readiness probe. Root-caused the consumer-lag and message-loss incident, then wrote the dead-letter-queue design deep-dive that followed — including the honest argument for when a DLQ isn't worth its operational cost.",
-      outcome:
-        "No more truncated cron runs on deploy, and lag incidents became diagnosable instead of anecdotal. Pushed the repository's unit-test coverage gate from 95.8% to 97.1% along the way.",
-      tech: ["Go", "OpenTelemetry", "Kafka", "Grafana", "Kubernetes"]
-    },
-    {
-      kicker: "Architecture · TD-8968 / TD-8344",
-      short: "integration-service greenfield",
-      title: "integration-service — greenfield, and the first endpoints off the monolith",
-      problem:
-        "talenta-core carries touchless device endpoints that keep loading a PHP monolith nobody wants to grow. Standing up a new service that calls core over HTTP would just move the load, not remove it.",
-      approach:
-        "Built integration-service from an empty repository: hexagonal layout, auth middleware, mockery-based tests, and sqlc-only data access reading core's MySQL directly. Core's tables are read-only from here, so their DDL lives in a separate external schema file that the migration tooling never touches. Migrated the Hikvision device-employee and device-log endpoints with response-parity checks against core.",
-      outcome:
-        "A boilerplate other engineers now build on, and the first endpoints serving identical responses without core in the path.",
-      tech: ["Go", "sqlc", "mockery", "MySQL", "Hexagonal architecture"]
-    },
-    {
-      kicker: "Tooling",
-      short: "Mock Service — 13 auth gates",
-      title: "Mock Service — thirteen auth gates in one Go binary",
-      problem:
-        "Talenta sits behind thirteen distinct inbound auth patterns. Front-end and integration work stalled every time the real upstream wasn't ready, and hand-rolled mocks never reproduced the auth layer correctly.",
-      approach:
-        "Wrote a Go mock API server with an embedded admin UI. Thirteen pluggable auth strategies — JWT, Kong HMAC, SSO headers and client hash, backyard keys, scheduler and notification keys, session cookie, internal-service headers, API key, static bearer, auth code — plus dynamic mock definitions with path-variable templating, namespaces, a cURL import wizard, and JSON-Schema response validation.",
-      outcome:
-        "Shipped embedded inside talenta-data-api and deployed to pre-production via Helm. Front-end and backend now progress in parallel instead of queueing behind whichever upstream is late.",
-      tech: ["Go", "Chi", "GORM", "SQLite / MySQL", "Helm"]
-    },
-    {
-      kicker: "Tooling · AI-assisted engineering",
-      short: "MCP servers & review bar",
-      title: "Three MCP servers, and a review bar that travels with them",
-      problem:
-        "Code review, PR creation and release bookkeeping were manual and inconsistent across a dozen repositories — every engineer's review depth and every release doc looked different.",
-      approach:
-        "Built three Model Context Protocol servers: a TypeScript Bitbucket code-review server, a Go superset that also opens PRs from description templates, and a Go deployment-tools server that detects merges not yet released, cuts release tags, generates Confluence deployment docs, triggers pipelines and posts to Google Chat. Backed them with review protocols I designed — severity-grouped findings scored 0–100, each carrying a concrete fix, and a merge-safety verdict on the summary.",
-      outcome:
-        "The same review bar and the same release paperwork across every repository, driven from the editor, and shared across Claude Code, Cursor and VS Code.",
-      tech: ["Go", "TypeScript", "MCP", "Bitbucket API", "Confluence API"]
-    }
-  ],
+        const active = DATA.personalProjects.find((p) => p.id === state.activeProjectId) || DATA.personalProjects[0];
+        panel.setAttribute('aria-labelledby', `tab-${active.id}`);
 
-  jobs: [
-    {
-      company: "Mekari",
-      role: "Backend Engineer — Talenta",
-      dates: "May 2025 — Present",
-      location: "Jakarta, Indonesia",
-      bullets: [
-        "Ship across <b>12 repositories</b> of the Talenta HR platform — Go services (talenta-data-api, form-service, disbursement-service, notification-service, integration-service, talenta-lms-be), a PHP/Yii core, Laravel backyard APIs and Vue front ends — <b>441 commits and 166 merged pull requests</b> to date.",
-        "<b>Touchless &amp; device integrations:</b> authored the RFC, POC and phased rollout for at-rest credential encryption across Hikvision, ZKTeco and Fingerspot; built the Fingerspot attendance integration end to end (sync, backdate API, Kafka consumer, deployment templates, split-fetch backfill); migrated Hikvision endpoints onto integration-service.",
-        "<b>Talenta LMS (Gacoan Phase-2):</b> delivered Knowledge Base / Encyclopedia across backend and front end, plus learning-path workflows — supervisor notifications on incomplete paths, assignment emails, certificate-based completion, due-date reminder ticks and an on-demand cron trigger for testing.",
-        "<b>Payroll, forms &amp; billing:</b> v3 payroll report and payroll-info list endpoints with matching Kong/MAG gateway scopes, overtime and leave-compensation rule API v3, streaming form exports, batched approval-note fetching, and solution/billing integration across core and backyard including Kafka event publishers.",
-        "<b>Reliability:</b> graceful shutdown across HTTP and cron binaries, OpenTelemetry tracing and runtime metrics, readiness probes, Kafka lag and DLQ root-cause analysis, production panic fixes, and a unit-test coverage gate raised from 95.8% to 97.1%.",
-        "<b>Developer tooling:</b> three MCP servers for review, PR and deployment automation; a 13-strategy mock API server; and shared code-review protocols adopted across editors."
-      ],
-      tech: ["Go", "PHP (Yii)", "PHP (Laravel)", "Vue", "TypeScript", "MySQL", "Redis", "Kafka", "RabbitMQ", "sqlc", "GORM", "Docker", "Kubernetes", "Helm", "OpenTelemetry", "Grafana", "Bitbucket Pipelines"]
-    },
-    {
-      company: "eDOT",
-      role: "Tech Lead — AI Platform (Freelance)",
-      dates: "Aug 2025 — May 2026",
-      location: "Jakarta, Indonesia",
-      compact: true,
-      bullets: [
-        "Led the AI platform engineering team as freelance tech lead, bridging data-company pipelines into in-house AI modules and owning system-design review.",
-        "Greenfielded fs-automation-service — a hexagonal Go service for financial-statement automation: project lifecycle, multi-version calculation engines, imports and exports, and approval flows with e-sign webhooks.",
-        "Engagement ended May 2026 with a company-wide efficiency layoff across Engineering."
-      ],
-      tech: ["Go", "Fiber", "MongoDB", "RabbitMQ", "gRPC", "AWS S3", "OpenTelemetry", "Kubernetes"]
-    },
-    {
-      company: "Shopee",
-      role: "Backend Engineer",
-      dates: "Jul 2022 — Apr 2025",
-      location: "Jakarta, Indonesia",
-      compact: true,
-      bullets: [
-        "Led cross-border shipping integrations and ran the handover from the Shenzhen supply-chain team to Indonesia, optimising 3PL logistics services.",
-        "Onboarded new logistics partners, improved system scalability, and carried on-duty debugging with production monitoring.",
-        "Mentored new joiners through onboarding and knowledge transfer."
-      ],
-      tech: ["Go", "Python", "Django", "Celery", "Kafka", "gRPC", "Redis", "Grafana", "Docker"]
-    },
-    {
-      company: "TaniHub",
-      role: "Backend Engineer",
-      dates: "Nov 2021 — Jul 2022",
-      location: "Jakarta, Indonesia",
-      compact: true,
-      bullets: [
-        "Worked customer-facing and B2B marketplace platforms; led the migration of legacy services to Go for scalability.",
-        "Integrated order management with the warehouse system and introduced event-driven flows over RabbitMQ; raised unit-test coverage and built data-sync processes for consistency."
-      ],
-      tech: ["Go", "Node.js", "MySQL", "Redis", "RabbitMQ", "Kubernetes", "GCP", "Jenkins"]
-    },
-    {
-      company: "Blue Bird Group",
-      role: "Backend Engineer — Technical Lead, HR Squad",
-      dates: "Feb 2021 — Nov 2021",
-      location: "Jakarta, Indonesia",
-      compact: true,
-      bullets: [
-        "Led a cross-functional squad building HR systems, reporting to the General Manager and Engineering Manager.",
-        "Delivered online driver recruitment, assessment, employee management, digital absence tracking and SAP integration; designed a custom RBAC system and held 80%+ unit-test coverage."
-      ],
-      tech: ["Go", "PostgreSQL", "gRPC", "Redis", "Google Pub/Sub", "Kubernetes", "Jenkins", "SAP"]
-    },
-    {
-      company: "Nusatek.id",
-      role: "Backend Engineer",
-      dates: "Jan 2020 — Feb 2021",
-      location: "Jakarta, Indonesia",
-      compact: true,
-      bullets: [
-        "Built a payment service integrating Nicepay, LinkAja and DANA, and a PPOB virtual-product service for top-ups and bill payments.",
-        "Created a JWT-based RBAC authentication service and a facility reservation system with booking, payments and dashboards."
-      ],
-      tech: ["Go", "Echo", "GORM", "MySQL", "Firebase"]
-    },
-    {
-      company: "Bukalapak",
-      role: "Embedded Engineer",
-      dates: "Jun 2018 — Sep 2019",
-      location: "Greater Jakarta, Indonesia",
-      compact: true,
-      bullets: [
-        "Led O2O technology innovation for Mitra Bukalapak partners; developed BukaKiosk, a self-service retail kiosk with QR payment.",
-        "Built an interactive smart LED display for real-time kiosk messaging on ESP32 and MQTT."
-      ],
-      tech: ["C", "ESP32", "MQTT", "QR payment", "LED matrix"]
-    },
-    {
-      company: "Earlier",
-      role: "Embedded Systems Engineer · IT Intern",
-      dates: "2017 — 2018",
-      location: "PT Delameta Bilano · PT WIKA Gedung Tbk",
-      compact: true,
-      bullets: [
-        "Modernised the Kain Wangi laundry payment system from cash to cashless with e-money and member cards, a smart queue system, RFID/NFC and a Qt-based cashier GUI.",
-        "Built the WG Dashboard Android app for PT WIKA Gedung employees, with a team commenting system and Firebase push notifications."
-      ],
-      tech: ["C++", "Qt", "C#", "Java (Android)", "MySQL", "Firebase"]
-    }
-  ],
+        const brewHtml = active.brewCmd ? `
+          <div class="stage-install-row">
+            <code>${escapeHtml(active.brewCmd)}</code>
+            <button type="button" class="copy-mini" id="copyBrewBtn">${escapeHtml(t.copyBrew)}</button>
+          </div>` : '';
 
-  kit: [
-    { label: "Languages",   items: ["Go", "PHP", "TypeScript", "Python", "Java", "C / C++"] },
-    { label: "Backend",     items: ["Chi", "Echo", "Fiber", "Yii", "Laravel", "Vue", "gRPC", "REST"] },
-    { label: "Data",        items: ["MySQL", "PostgreSQL", "Redis", "MongoDB", "sqlc", "GORM", "Firebase"] },
-    { label: "Messaging",   items: ["Kafka", "RabbitMQ", "Google Pub/Sub", "MQTT"] },
-    { label: "Platform",    items: ["Docker", "Kubernetes", "Helm", "GCP", "Bitbucket Pipelines", "Jenkins", "OpenTelemetry", "Grafana"] },
-    { label: "Practices",   items: ["Hexagonal architecture", "Feature-flagged rollout", "RFC / ADR", "TDD & coverage gates", "RBAC", "SSO · HMAC · JWT"] },
-    { label: "AI-assisted", items: ["Claude Code", "MCP servers", "Agent skills", "Review protocols"] },
-    { label: "Domains",     items: ["HR & payroll", "LMS", "Attendance devices", "Payments", "3PL logistics", "Embedded / IoT"] }
-  ],
+        const secondaryLinks = active.links.map((lk) => `
+          <a class="btn btn-stage-secondary" href="${lk.href}" target="_blank" rel="noopener noreferrer">${escapeHtml(lk.label[lang])}</a>
+        `).join('');
 
-  contact: {
-    lead: "Let's talk.",
-    sub: "Open to backend and platform roles, and to interesting conversations about Go, distributed systems and the unglamorous work that keeps them up.",
-    email: "bagustyo92@gmail.com",
-    location: "Jakarta, Indonesia",
-    socials: [
-      { icon: "mail",      name: "Email",     handle: "bagustyo92@gmail.com", href: "mailto:bagustyo92@gmail.com" },
-      { icon: "linkedin",  name: "LinkedIn",  handle: "bagus-prasetyo",       href: "https://www.linkedin.com/in/bagus-prasetyo-697476131/" },
-      { icon: "github",    name: "GitHub",    handle: "@bagustyo92",          href: "https://github.com/bagustyo92" },
-      { icon: "instagram", name: "Instagram", handle: "@bagusptyo",           href: "https://instagram.com/bagusptyo" }
-    ]
-  },
+        panel.innerHTML = `
+          <div class="stage-vignette">${VIGNETTES[active.id](lang)}</div>
+          <div style="display:flex; flex-direction:column; gap:14px; min-width:0;">
+            <div class="stage-panel-head">
+              <h3 class="stage-panel-title">${escapeHtml(active.name)}</h3>
+              <span class="stage-panel-badge">${escapeHtml(active.badge)}</span>
+            </div>
+            <p class="stage-panel-desc">${escapeHtml(active.summary[lang])}</p>
+            <div class="stage-craft-note">
+              <strong>${escapeHtml(t.craftLabel)}</strong> ${escapeHtml(active.craftNote[lang])}
+            </div>
+            ${brewHtml}
+            <div class="stage-chips">
+              ${active.tech.map((x) => `<span class="stage-chip">${escapeHtml(x)}</span>`).join('')}
+            </div>
+            <div class="stage-actions">
+              <a class="btn btn-stage-primary" href="${active.primaryAction.href}" target="_blank" rel="noopener noreferrer">${escapeHtml(active.primaryAction.label[lang])}</a>
+              ${secondaryLinks}
+            </div>
+          </div>`;
 
-  education: "B.Eng. Computer Engineering, Universitas Brawijaya (2014–2018) · Google Cloud certified"
-};
+        tabs.querySelectorAll('[data-project-id]').forEach((btn, idx, list) => {
+          btn.addEventListener('click', () => {
+            state.activeProjectId = btn.dataset.projectId;
+            renderLaunchpad();
+          });
+          btn.addEventListener('keydown', (e) => {
+            let nextIdx = -1;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIdx = (idx + 1) % list.length;
+            else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIdx = (idx - 1 + list.length) % list.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = list.length - 1;
+            if (nextIdx !== -1) {
+              e.preventDefault();
+              state.activeProjectId = list[nextIdx].dataset.projectId;
+              renderLaunchpad();
+              const target = $('tab-' + state.activeProjectId);
+              if (target) target.focus();
+            }
+          });
+        });
 
-/* ══════════════════════ END OF EDITABLE CONTENT ══════════════════════ */
+        const brewBtn = $('copyBrewBtn');
+        if (brewBtn && active.brewCmd) {
+          brewBtn.addEventListener('click', () => copyText(active.brewCmd, brewBtn, t.copiedBrew, t.copyBrew));
+        }
+      }
 
-const $ = (id) => document.getElementById(id);
-const el = (tag, attrs = {}, ...kids) => {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'class') n.className = v;
-    else if (k === 'html') n.innerHTML = v;
-    else n.setAttribute(k, v);
-  }
-  kids.flat().forEach(c => c && n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
-  return n;
-};
-const chips = (items) => el('div', { class: 'chips' }, items.map(t => el('span', { class: 'chip' }, t)));
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      function renderStory() {
+        const lang = state.lang;
+        const jobMap = Object.fromEntries(DATA.jobs.map((j) => [j.id, j]));
 
-const ICON = {
-  mail: '<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  linkedin: '<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/>',
-  github: '<path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="currentColor"/>',
-  print: '<path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  instagram: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2" stroke="currentColor" stroke-width="1.9" fill="none"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.9" fill="none"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/>',
-  layers: '<path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  briefcase: '<path d="M20 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M2 12h20" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  arrow: '<path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-};
-const svg = (name) => {
-  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  s.setAttribute('viewBox', '0 0 24 24');
-  s.setAttribute('aria-hidden', 'true');
-  s.innerHTML = ICON[name] || '';
-  return s;
-};
+        $('actNav').innerHTML = DATA.acts.map((act) => `
+          <a class="act-link" href="#${act.id}">
+            <span class="act-yr">${escapeHtml(lang === 'id' ? act.spanId : act.span)}</span>
+            <span class="act-name">${escapeHtml(act.title[lang].replace(/^[^:]+:\s*/, ''))}</span>
+          </a>`).join('');
 
-/* ── Hero ── */
-$('pName').textContent = DATA.name;
-$('pRole').innerHTML = DATA.role;
-$('pSummary').textContent = DATA.summary;
-$('eyebrow').append(
-  ...(DATA.available ? [el('span', { class: 'dot' })] : []),
-  document.createTextNode(DATA.status)
-);
+        $('currentlyList').innerHTML = DATA.ui[lang].story.currently
+          .map((item) => `<li>${item}</li>`).join('');
 
-$('cta').append(
-  el('a', { class: 'btn btn-solid', href: '#contact' }, svg('mail'), 'Get in touch'),
-  el('a', { class: 'btn btn-ghost', href: '#work' }, svg('layers'), 'Recent work'),
-  el('a', { class: 'btn btn-ghost', href: '#experience' }, svg('briefcase'), 'See the experience'),
-  el('button', { class: 'btn btn-ghost', type: 'button', id: 'pdfBtn' }, svg('print'), 'Save as PDF')
-);
+        $('actsCol').innerHTML = DATA.acts.map((act) => {
+          const jobsHtml = act.jobIds.map((id) => {
+            const j = jobMap[id];
+            if (!j) return '';
+            const metricsHtml = j.metrics ? `
+              <div class="job-metrics" aria-label="${escapeHtml(j.metricsNote[lang])}">
+                ${j.metrics.map((m) => `
+                  <div>
+                    <div class="jm-v">${escapeHtml(m.v)}</div>
+                    <div class="jm-l">${escapeHtml(m.l[lang])}</div>
+                  </div>`).join('')}
+              </div>
+              <p class="jm-n" style="margin:-8px 0 12px;">${escapeHtml(j.metricsNote[lang])}</p>` : '';
 
-DATA.metrics.forEach(m => $('metrics').appendChild(
-  el('div', { class: 'metric' },
-    el('div', { class: 'metric-v' }, m.v),
-    el('div', { class: 'metric-l' }, m.l),
-    el('div', { class: 'metric-n' }, m.n)
-  )
-));
+            return `
+              <article class="job-item ${state.hasRendered ? '' : 'reveal'}" id="job-${j.id}">
+                <div class="job-top">
+                  <h4 class="job-co">${escapeHtml(j.company)}</h4>
+                  <span class="job-dates">${escapeHtml(j.dates[lang])}</span>
+                </div>
+                <div class="job-meta">
+                  <span class="job-role">${escapeHtml(j.role[lang])}</span>
+                  <span>${escapeHtml(j.location)}</span>
+                </div>
+                ${metricsHtml}
+                <ul class="job-bullets">
+                  ${j.bullets[lang].map((b) => `<li>${b}</li>`).join('')}
+                </ul>
+                <div class="chips">
+                  ${j.tech.map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join('')}
+                </div>
+              </article>`;
+          }).join('');
 
-/* ── Now ── */
-DATA.now.forEach(t => $('nowList').appendChild(el('li', { html: t })));
+          return `
+            <div class="act-block" id="${act.id}">
+              <div class="act-header">
+                <h3 class="act-title">${escapeHtml(act.title[lang])}</h3>
+                <span class="act-span">${escapeHtml(lang === 'id' ? act.spanId : act.span)}</span>
+              </div>
+              <p class="act-summary">${escapeHtml(act.summary[lang])}</p>
+              <div class="job-list">${jobsHtml}</div>
+            </div>`;
+        }).join('');
+      }
 
-/* ── Case studies ── */
-DATA.cases.forEach(c => {
-  const rows = el('div', { class: 'case-rows' },
-    el('div', { class: 'case-row' }, el('span', { class: 'mono' }, 'Problem'),  el('p', {}, c.problem)),
-    el('div', { class: 'case-row' }, el('span', { class: 'mono' }, 'Approach'), el('p', {}, c.approach)),
-    el('div', { class: 'case-row outcome' }, el('span', { class: 'mono' }, 'Outcome'), el('p', {}, c.outcome))
-  );
-  $('cases').appendChild(
-    el('article', { class: 'case rise', id: 'case-' + slug(c.short) },
-      el('div', { class: 'case-kicker mono' }, c.kicker),
-      el('h3', { class: 'case-title' }, c.title),
-      rows,
-      chips(c.tech)
-    )
-  );
-});
+      function getFilterOptions() {
+        const lang = state.lang;
+        const companies = [...new Set(DATA.caseStudies.map((c) => c.company))];
+        const domains = [];
+        const seenDomains = new Set();
+        DATA.caseStudies.forEach((c) => {
+          if (!seenDomains.has(c.domain)) {
+            seenDomains.add(c.domain);
+            domains.push({ key: 'domain:' + c.domain, label: c.domainLabel[lang] });
+          }
+        });
 
-/* ── Experience ── */
-$('expNote').textContent = DATA.education;
-DATA.jobs.forEach(j => {
-  const body = el('ul', { class: 'job-body' }, j.bullets.map(b => el('li', { html: b })));
-  $('jobs').appendChild(
-    el('div', { class: 'job rise' + (j.compact ? ' compact' : ''), id: 'job-' + slug(j.company) },
-      el('div', { class: 'job-aside' },
-        el('div', { class: 'job-co' }, j.company),
-        el('div', { class: 'job-dates' }, j.dates),
-        el('div', { class: 'job-loc' }, j.location)
-      ),
-      el('div', { class: 'job-main' },
-        el('div', { class: 'job-role' }, j.role),
-        body,
-        chips(j.tech)
-      )
-    )
-  );
-});
+        const opts = [{ key: 'all', label: DATA.ui[lang].systems.filterAll }];
+        if (companies.length > 1) {
+          companies.forEach((co) => opts.push({ key: 'company:' + co, label: co }));
+        }
+        domains.forEach((d) => opts.push(d));
+        return opts;
+      }
 
-/* ── Toolkit ── */
-DATA.kit.forEach(k => $('kit').appendChild(
-  el('div', { class: 'kit-cell rise' }, el('span', { class: 'mono' }, k.label), chips(k.items))
-));
+      function renderSystems() {
+        const lang = state.lang;
+        const t = DATA.ui[lang].systems;
+        const opts = getFilterOptions();
 
-/* ── Contact ── */
-$('contactLead').textContent = DATA.contact.lead;
-$('contactSub').textContent = DATA.contact.sub;
-DATA.contact.socials.forEach(s => $('social').appendChild(
-  el('a', {
-      class: 'social-card', href: s.href, 'aria-label': `${s.name}: ${s.handle}`,
-      ...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
-    },
-    el('span', { class: 'social-ic' }, svg(s.icon)),
-    el('span', { class: 'social-name mono' }, s.name),
-    el('span', { class: 'social-handle' }, s.handle)
-  )
-));
+        if (!opts.some((o) => o.key === state.activeFilter)) {
+          state.activeFilter = 'all';
+        }
 
-$('footLeft').textContent = `© ${new Date().getFullYear()} ${DATA.name} · ${DATA.contact.location}`;
+        const filterBar = $('filterBar');
+        filterBar.innerHTML = opts.map((o) => `
+          <button type="button" class="filter-btn" data-filter="${escapeHtml(o.key)}" aria-pressed="${state.activeFilter === o.key}">
+            ${escapeHtml(o.label)}
+          </button>`).join('');
 
-/* ── Outline ──
-   Built from the same DATA that renders the page, so it can never drift
-   from the sections it points at. */
-const OUTLINE = [
-  { id: 'work',       label: 'Selected engineering work', idx: '01',
-    kids: DATA.cases.map(c => ({ id: 'case-' + slug(c.short), label: c.short })) },
-  { id: 'experience', label: 'Experience', idx: '02',
-    kids: DATA.jobs.map(j => ({ id: 'job-' + slug(j.company), label: j.company })) },
-  { id: 'toolkit',    label: 'Toolkit', idx: '03', kids: [] },
-  { id: 'contact',    label: 'Contact', idx: '04', kids: [] }
-];
+        filterBar.querySelectorAll('[data-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeFilter = btn.dataset.filter;
+            renderSystems();
+          });
+        });
 
-const olList = $('olList');
-OUTLINE.forEach(g => {
-  const row = (item, isGroup) => el('li', {},
-    el('a', { class: 'ol-item' + (isGroup ? ' group' : ''), href: `#${item.id}`, title: item.label },
-      el('span', { class: 'ol-tick' }),
-      el('span', { class: 'ol-label' }, isGroup ? `${g.idx} · ${item.label}` : item.label)
-    )
-  );
-  olList.appendChild(row(g, true));
-  g.kids.forEach(k => olList.appendChild(row(k, false)));
-});
+        const filtered = DATA.caseStudies.filter((c) => {
+          if (state.activeFilter === 'all') return true;
+          if (state.activeFilter.startsWith('company:')) return c.company === state.activeFilter.slice(8);
+          if (state.activeFilter.startsWith('domain:')) return c.domain === state.activeFilter.slice(7);
+          return true;
+        });
 
-const outline = $('outline');
-const olBackdrop = $('olBackdrop');
-const olBtn = $('outlineBtn');
-const isWide = () => matchMedia('(min-width: 1200px)').matches;
+        const grid = $('casesGrid');
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="cases-empty">${escapeHtml(t.emptyFilter)}</div>`;
+          return;
+        }
 
-function setOutline(open) {
-  const pinned = open && isWide();
-  outline.classList.toggle('is-open', open);
-  outline.classList.toggle('is-pinned', pinned);
-  document.body.classList.toggle('ol-pinned', pinned);
-  olBtn.setAttribute('aria-expanded', String(open));
-  olBackdrop.classList.toggle('show', open && !isWide());
-}
-const toggleOutline = () => setOutline(!outline.classList.contains('is-open'));
+        grid.innerHTML = filtered.map((c, idx) => {
+          const isFeatured = c.featured && state.activeFilter === 'all' && idx === 0;
+          return `
+            <article class="case-card ${isFeatured ? 'is-featured' : ''} ${state.hasRendered ? '' : 'reveal'}" id="case-${c.id}">
+              <div>
+                <div class="case-meta">
+                  <span class="case-kicker">${escapeHtml(c.kicker)}</span>
+                  <span class="case-co">${escapeHtml(c.company)} · ${escapeHtml(c.domainLabel[lang])}</span>
+                </div>
+                <h3 class="case-title">${escapeHtml(c.title[lang])}</h3>
+                <div class="case-body">
+                  <div class="case-field">
+                    <span class="case-field-label">${escapeHtml(t.problem)}</span>
+                    <p>${escapeHtml(c.problem[lang])}</p>
+                  </div>
+                  <div class="case-field">
+                    <span class="case-field-label">${escapeHtml(t.approach)}</span>
+                    <p>${escapeHtml(c.approach[lang])}</p>
+                  </div>
+                  <div class="case-field is-outcome">
+                    <span class="case-field-label">${escapeHtml(t.outcome)}</span>
+                    <p>${escapeHtml(c.outcome[lang])}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="chips">
+                ${c.tech.map((x) => `<span class="chip">${escapeHtml(x)}</span>`).join('')}
+              </div>
+            </article>`;
+        }).join('');
 
-olBtn.addEventListener('click', toggleOutline);
-$('olPin').addEventListener('click', toggleOutline);
-olBackdrop.addEventListener('click', () => setOutline(false));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setOutline(false); });
-olList.addEventListener('click', e => {
-  if (e.target.closest('.ol-item') && !isWide()) setOutline(false);
-});
-matchMedia('(min-width: 1200px)').addEventListener('change', () => setOutline(false));
+        observeReveals();
+      }
 
-/* Highlight the deepest outline entry scrolled past. */
-const olLinks = [...olList.querySelectorAll('.ol-item')];
-let olQueued = false;
-function syncOutline() {
-  olQueued = false;
-  const y = window.scrollY + 150;
-  let hit = -1;
-  olLinks.forEach((a, i) => {
-    const t = document.getElementById(a.getAttribute('href').slice(1));
-    if (t && t.getBoundingClientRect().top + window.scrollY <= y) hit = i;
-  });
-  olLinks.forEach((a, i) => a.classList.toggle('current', i === hit));
-  const active = olLinks[hit];
-  if (active && (outline.classList.contains('is-open') || outline.matches(':hover'))) {
-    const box = olList.getBoundingClientRect(), row = active.getBoundingClientRect();
-    if (row.top < box.top || row.bottom > box.bottom) {
-      active.scrollIntoView({ block: 'nearest' });
-    }
-  }
-}
-window.addEventListener('scroll', () => {
-  if (!olQueued) { olQueued = true; requestAnimationFrame(syncOutline); }
-}, { passive: true });
-syncOutline();
+      function renderCapabilities() {
+        const lang = state.lang;
+        $('capGrid').innerHTML = DATA.capabilities.map((cap) => `
+          <div class="cap-cell ${state.hasRendered ? '' : 'reveal'}">
+            <span class="cap-num">${escapeHtml(cap.num)}</span>
+            <h3 class="cap-title">${escapeHtml(cap.title[lang])}</h3>
+            <p class="cap-desc">${escapeHtml(cap.desc[lang])}</p>
+            <div class="chips">
+              ${cap.items.map((x) => `<span class="chip">${escapeHtml(x)}</span>`).join('')}
+            </div>
+          </div>`).join('');
+      }
 
-/* ── Cursor glow ──
-   Eases toward the pointer and stops the loop once it has caught up, so
-   there is no permanent rAF running. */
-const glow = $('cursorGlow');
-if (glow && matchMedia('(hover: hover)').matches
-         && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty, running = false;
-  const drift = () => {
-    cx += (tx - cx) * 0.11;
-    cy += (ty - cy) * 0.11;
-    glow.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(drift);
-    else running = false;
-  };
-  window.addEventListener('pointermove', e => {
-    tx = e.clientX; ty = e.clientY;
-    glow.classList.add('on');
-    if (!running) { running = true; requestAnimationFrame(drift); }
-  }, { passive: true });
-}
+      function renderContact() {
+        const lang = state.lang;
+        $('socialList').innerHTML = DATA.profile.socials.map((s) => `
+          <a class="social-row" href="${s.href}" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+            <div class="social-left">
+              <span class="social-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true">${SOCIAL_ICONS[s.id]}</svg>
+              </span>
+              <div>
+                <span class="social-label">${escapeHtml(s.label[lang])}</span>
+                <span class="social-handle">${escapeHtml(s.handle)}</span>
+              </div>
+            </div>
+            <span class="social-action">${escapeHtml(s.action[lang])}</span>
+          </a>`).join('');
+      }
 
-/* Per-card light follows the cursor within the hovered case study. */
-document.querySelectorAll('.case').forEach(card => {
-  card.addEventListener('pointermove', e => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }, { passive: true });
-});
+      /* ── Focused Bilingual Executive CV for @media print ── */
+      function renderPrintCv() {
+        const lang = state.lang;
+        const cv = DATA.ui[lang].cv;
+        const highlights = DATA.caseStudies.filter((c) => c.printHighlight);
 
-/* ── Theme ── */
-const root = document.documentElement;
-const currentTheme = () =>
-  root.getAttribute('data-theme') ||
-  (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-$('themeBtn').addEventListener('click', () => {
-  const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  try { localStorage.setItem('bp-theme', next); } catch (e) {}
-});
+        $('printCv').innerHTML = `
+          <div class="cv-header">
+            <div class="cv-name">${escapeHtml(DATA.profile.name)}</div>
+            <div class="cv-role">${escapeHtml(cv.role)}</div>
+            <div class="cv-contact">
+              <span>${escapeHtml(DATA.profile.location)}</span>
+              <span>${escapeHtml(DATA.profile.email)}</span>
+              <span>github.com/bagustyo92</span>
+              <span>linkedin.com/in/bagus-prasetyo-697476131</span>
+              <span>bagustyo92.github.io</span>
+            </div>
+          </div>
 
-/* ── Print ── */
-const doPrint = () => window.print();
-$('printBtn').addEventListener('click', doPrint);
-$('pdfBtn').addEventListener('click', doPrint);
+          <section class="cv-section">
+            <h2 class="cv-sec-title">${escapeHtml(cv.summaryTitle)}</h2>
+            <p class="cv-summary">${escapeHtml(cv.summary)}</p>
+          </section>
 
-/* ── Mobile menu ── */
-const links = $('navLinks');
-$('navToggle').addEventListener('click', () => links.classList.toggle('open'));
-links.addEventListener('click', e => { if (e.target.tagName === 'A') links.classList.remove('open'); });
+          <section class="cv-section">
+            <h2 class="cv-sec-title">${escapeHtml(cv.expTitle)}</h2>
+            ${DATA.jobs.map((j) => `
+              <div class="cv-job">
+                <div class="cv-job-head">
+                  <span class="cv-job-title">${escapeHtml(j.company)} · ${escapeHtml(j.role[lang])}</span>
+                  <span class="cv-job-dates">${escapeHtml(j.dates[lang])}</span>
+                </div>
+                <ul class="cv-bullets">
+                  ${j.printBullets[lang].map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+                </ul>
+              </div>`).join('')}
+          </section>
 
-/* ── Scroll spy ── */
-const navAnchors = [...document.querySelectorAll('.nav-links a')];
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
-  });
-}, { rootMargin: '-25% 0px -65% 0px' });
-['work', 'experience', 'toolkit', 'contact'].forEach(id => { const s = $(id); if (s) spy.observe(s); });
+          <section class="cv-section">
+            <h2 class="cv-sec-title">${escapeHtml(cv.systemsTitle)}</h2>
+            <ul class="cv-bullets">
+              ${highlights.map((c) => `<li><strong>${escapeHtml(c.company)} (${escapeHtml(c.domainLabel[lang])}):</strong> ${escapeHtml(c.printSummary[lang])}</li>`).join('')}
+            </ul>
+          </section>
 
-/* ── Reveal ── */
-const reveal = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    reveal.unobserve(e.target);
-  });
-}, { threshold: 0.08 });
-document.querySelectorAll('.rise').forEach((n, i) => {
-  n.style.transitionDelay = `${Math.min(i, 5) * 0.04}s`;
-  reveal.observe(n);
-});
-</script>
+          <section class="cv-section">
+            <h2 class="cv-sec-title">${escapeHtml(cv.projectsTitle)}</h2>
+            <div class="cv-grid-2">
+              ${DATA.personalProjects.map((p) => `
+                <div class="cv-proj">
+                  <div>
+                    <span class="cv-proj-name">${escapeHtml(p.name)}</span>
+                    <span class="cv-proj-url">${escapeHtml(p.printUrl)}</span>
+                  </div>
+                  <p class="cv-proj-desc">${escapeHtml(p.printLine[lang])}</p>
+                </div>`).join('')}
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-sec-title">${escapeHtml(cv.capTitle)}</h2>
+            <div class="cv-cap-list">
+              ${DATA.capabilities.map((cap) => `<div><strong>${escapeHtml(cap.title[lang])}:</strong> ${escapeHtml(cap.items.join(', '))}</div>`).join('')}
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-sec-title">${escapeHtml(cv.eduTitle)}</h2>
+            <p class="cv-summary">${escapeHtml(DATA.ui[lang].capabilities.eduValue)}</p>
+          </section>`;
+      }
+
+      let revealObserver = null;
+      function observeReveals() {
+        const nodes = document.querySelectorAll('.reveal:not(.is-in)');
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          nodes.forEach((n) => n.classList.add('is-in'));
+          return;
+        }
+        if (!revealObserver) {
+          revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+        }
+        nodes.forEach((n) => {
+          const rect = n.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 80) {
+            n.classList.add('is-in');
+          } else {
+            revealObserver.observe(n);
+          }
+        });
+      }
+
+      function renderAll() {
+        const lang = state.lang;
+        const t = DATA.ui[lang];
+
+        document.documentElement.lang = lang;
+        document.title = t.pageTitle;
+        $('metaDesc').setAttribute('content', t.pageDesc);
+        $('skipLink').textContent = t.skipToContent;
+
+        document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang));
+        });
+
+        document.querySelectorAll('[data-nav]').forEach((a) => {
+          const key = a.dataset.nav;
+          if (t.nav[key]) a.textContent = t.nav[key];
+        });
+        document.querySelectorAll('[data-mnav]').forEach((a) => {
+          const key = a.dataset.mnav;
+          if (t.nav[key]) a.textContent = t.nav[key];
+        });
+
+        $('navPdfLabel').textContent = t.nav.pdf;
+        $('mobilePdfBtn').textContent = t.hero.ctaPdf;
+        $('themeBtn').setAttribute('aria-label', t.nav.themeLabel);
+        $('menuToggleLabel').textContent = $('mobileDrawer').classList.contains('is-open') ? t.nav.closeMenu : t.nav.menu;
+
+        $('heroKicker').textContent = t.hero.kicker;
+        $('heroTitle').innerHTML = `${escapeHtml(t.hero.titleBefore)}<span class="hl">${escapeHtml(t.hero.titleAccent)}</span>${escapeHtml(t.hero.titleAfter)}`;
+        $('heroLead').textContent = t.hero.lead;
+        $('heroDeckLabel').textContent = t.hero.deckLabel;
+        $('heroCtaPdf').textContent = t.hero.ctaPdf;
+        $('heroCtaApps').textContent = t.hero.ctaApps;
+        $('heroCtaAnalytics').textContent = t.hero.ctaAnalytics;
+        $('heroDeckNote').textContent = t.hero.deckNote;
+
+        $('anchorStrip').innerHTML = t.hero.anchors.map((a) => `
+          <div class="anchor-item">
+            <div class="anchor-val">${escapeHtml(a.value)}</div>
+            <div class="anchor-label">${escapeHtml(a.label)}</div>
+          </div>`).join('');
+
+        $('lpChapter').textContent = t.launchpad.chapter;
+        $('launchpadHeading').textContent = t.launchpad.title;
+        $('lpIntro').textContent = t.launchpad.intro;
+
+        $('storyChapter').textContent = t.story.chapter;
+        $('storyHeading').textContent = t.story.title;
+        $('storyIntro').textContent = t.story.intro;
+        $('currentlyLabel').textContent = t.story.currentlyLabel;
+
+        $('sysChapter').textContent = t.systems.chapter;
+        $('systemsHeading').textContent = t.systems.title;
+        $('sysIntro').textContent = t.systems.intro;
+
+        $('capChapter').textContent = t.capabilities.chapter;
+        $('capHeading').textContent = t.capabilities.title;
+        $('capIntro').textContent = t.capabilities.intro;
+        $('eduLabel').textContent = t.capabilities.eduLabel;
+        $('eduValue').textContent = t.capabilities.eduValue;
+
+        $('contactChapter').textContent = t.contact.chapter;
+        $('contactHeading').textContent = t.contact.lead;
+        $('contactSub').textContent = t.contact.sub;
+        $('copyEmailBtn').textContent = t.contact.copyEmail;
+        $('contactAnalyticsBtn').textContent = t.contact.openAnalytics;
+
+        $('footerCopy').textContent = `© ${new Date().getFullYear()} ${DATA.profile.name} · ${DATA.profile.location}`;
+        $('footAnalytics').textContent = t.footer.analytics;
+        $('footPrev').textContent = t.footer.prevTheme;
+        $('footLegacy').textContent = t.footer.legacyTheme;
+
+        renderLaunchpad();
+        renderStory();
+        renderSystems();
+        renderCapabilities();
+        renderContact();
+        renderPrintCv();
+        observeReveals();
+        state.hasRendered = true;
+      }
+
+      /* ── Language switch ── */
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.langBtn;
+          if (next === state.lang) return;
+          state.lang = next;
+          try { localStorage.setItem('bp-lang', next); } catch (e) {}
+          renderAll();
+        });
+      });
+
+      /* ── Theme toggle ── */
+      const root = document.documentElement;
+      const getTheme = () => root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      $('themeBtn').addEventListener('click', () => {
+        const next = getTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('bp-theme', next); } catch (e) {}
+      });
+
+      /* ── Print / Export CV PDF ── */
+      const doPrint = () => {
+        closeDrawer();
+        window.print();
+      };
+      $('navPdfBtn').addEventListener('click', doPrint);
+      $('heroPdfBtn').addEventListener('click', doPrint);
+      $('mobilePdfBtn').addEventListener('click', doPrint);
+
+      /* ── Copy email ── */
+      $('copyEmailBtn').addEventListener('click', () => {
+        const t = DATA.ui[state.lang].contact;
+        copyText(DATA.profile.email, $('copyEmailBtn'), t.copiedEmail, t.copyEmail);
+      });
+
+      /* ── Mobile menu drawer (Escape & focus restoration) ── */
+      const drawer = $('mobileDrawer');
+      const menuBtn = $('menuToggle');
+      function openDrawer() {
+        drawer.hidden = false;
+        drawer.classList.add('is-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        $('menuToggleLabel').textContent = DATA.ui[state.lang].nav.closeMenu;
+      }
+      function closeDrawer(restoreFocus) {
+        if (!drawer.classList.contains('is-open')) return;
+        drawer.classList.remove('is-open');
+        drawer.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+        $('menuToggleLabel').textContent = DATA.ui[state.lang].nav.menu;
+        if (restoreFocus) menuBtn.focus();
+      }
+      menuBtn.addEventListener('click', () => {
+        if (drawer.classList.contains('is-open')) closeDrawer(false);
+        else openDrawer();
+      });
+      drawer.addEventListener('click', (e) => {
+        if (e.target.closest('a')) closeDrawer(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer(true);
+      });
+
+      /* ── Scroll spy for active nav section ── */
+      const navLinks = [...document.querySelectorAll('#desktopNav a[href^="#"]')];
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+        });
+      }, { rootMargin: '-22% 0px -65% 0px' });
+      ['launchpad', 'story', 'systems', 'capabilities', 'contact'].forEach((id) => {
+        const el = $(id);
+        if (el) spy.observe(el);
+      });
+
+      renderAll();
+    })();
+  </script>
 </body>
 </html>
